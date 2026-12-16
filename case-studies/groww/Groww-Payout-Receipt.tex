@@ -1,0 +1,86 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,graphicx}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\title{Historical Accuracy of Mutual Fund Redemption Receipts: A Groww Case Study}
+\author{\IEEEauthorblockN{Prudhvi Kolla}\IEEEauthorblockA{Independent Researcher\\Houston, TX, USA}}
+\maketitle
+\begin{abstract}An investor's current bank profile may differ from the account that received an earlier redemption. This paper formulates receipt accuracy as a temporal consistency requirement. A prototype binds the displayed destination to a verified payout record and withholds the destination when evidence is missing. A constructed profile change demonstrates a failure that a static test misses. A coverage analysis shows how incomplete historical data can reverse the projected business value of the feature.\end{abstract}
+\begin{IEEEkeywords}Temporal consistency, data provenance, mutual funds, financial privacy.\end{IEEEkeywords}
+\section{Introduction}
+Groww explains that redemption proceeds are directed to the bank account associated with the folio \cite{r1}. A separate help entry describes a completed redemption in terms of a bank credit \cite{r2}. Completion alone does not identify which statement the investor should inspect after a change of bank.
+
+The key distinction is between a mutable preference and a historical fact. Storing a new default account is a valid profile operation. Replacing the destination on an older receipt as a consequence of that change is an error in the proposed data model.
+
+The accompanying prototype \cite{r3} operates on fictional records. This independent design study uses publicly available documentation. It does not establish the prevalence of the problem or the design of every authenticated screen.
+
+\section{Decision Model}
+Let R denote a completed redemption and t its payout time. Let A(R,t) be the destination established by the transfer record. For any later viewing time v, the receipt should identify the same destination unless a verified correction has superseded that record.
+
+\begin{equation}D(R,v)=A(R,t),\quad v\ge t\end{equation}
+\begin{table}[!t]\caption{Constructed timeline for redemption R17}\centering\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lcc}\hline
+Event & Profile suffix & Receipt suffix\\\hline
+Dec. 9, payout & 4031 & 4031\\
+Dec. 16, profile edit & 7712 & 4031\\
+Dec. 21, receipt view & 7712 & 4031\\
+\hline\end{tabular}\end{table}
+Consider an INR 8,400 payout. A profile lookup and a payout snapshot agree when both end in 4031. After the investor changes the profile to 7712, the lookup changes the historical destination. The snapshot remains stable. A test that reads only the initial receipt would pass both implementations.
+
+\section{Missing Evidence and Effective Coverage}
+The prototype distinguishes pending transfers, confirmed destinations and completed orders with no destination evidence. In the last case it offers a trace request containing the order reference. A lock-screen notification excludes the amount, order reference and bank digits. A deployed service must exclude these fields from the notification payload as well.
+
+Let availability be the share of payouts that can be joined to authoritative evidence. Let reach be the fraction within that group that encounters the receipt. Effective coverage is their product. The sensitivity calculation holds the assumed three-percentage-point reduction in destination enquiries fixed among covered orders.
+
+\begin{table}[!t]\caption{Coverage sensitivity at 30,000 monthly orders}\centering\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lcc}\hline
+Coverage & Contacts avoided/mo. & Annual net (INR)\\\hline
+25\% & 225 & -241,500\\
+50\% & 450 & -39,000\\
+75\% & 675 & 163,500\\
+\hline\end{tabular}\end{table}
+If half the payouts have reliable records and half of those customers see the receipt, effective coverage is 25\%. At INR 75 per avoided enquiry and INR 444,000 in annual costs, the result is a projected shortfall of INR 241,500. The break-even coverage is approximately 54.8\%.
+
+\section{Proposed Field Evaluation}
+\subsection{Study Design}
+A usability task would provide two fictional bank statements and ask which one should contain the credit. The participant would repeat the task after a profile change and after removing the verified destination. Opening the right statement is the intended behavior in the first condition. Requesting a trace without guessing is the intended behavior in the second.
+
+The trial would assign investors to receipt designs and count destination inquiries within seven days per completed redemption. Unresolved missing credits and wrong-account reports would be tracked separately. Any unverified destination would trigger a pause.
+
+\subsection{Historical Integrity}
+A snapshot is meaningful only if it identifies the destination that actually received the payout. An investor may request redemption just before a change to the folio. A destination copied at order creation can therefore be wrong even if it is immutable. Verification should compare the receipt with the record at settlement, preserving corrections and their provenance.
+
+For the unknown-destination condition, the review should count unsupported guesses and inability to request a trace as separate failures. A system that never displays a bank would make no false assertions but could still perform poorly. Report coverage, correct identification among supported records and the share of unresolved traces together.
+
+The proposed comparison follows the controlled-experiment framework described by Kohavi et al. \cite{r4}. Before enrollment, specify one primary outcome, a minimum detectable effect and a fixed observation period. Analyze the difference in rates by original assignment and report uncertainty at the level of randomization.
+
+\subsection{Economic Assumptions}
+The scenario assumes 30,000 completed redemptions each month, 75\% coverage and a change in the rate of where-is-my-money contacts from 8\% to 5\% among covered records. Each avoided event is valued at INR 75. Monthly overhead is INR 28,000 and setup is INR 108,000. Under these assumptions the first-year net capacity value is INR 163,500.
+
+\subsection{Sensitivity Analysis}
+The sensitivity analysis varies the reduction in the event rate from zero to the full assumed reduction. Coverage, unit cost and operating expense remain fixed. The intermediate point represents one half of the assumed rate improvement. Fig. 1 reports the resulting annual estimates.
+
+\begin{figure}[!t]\centering\footnotesize
+\begin{tabular}{lrc}
+No reduction & -444,000 & \makebox[60pt][r]{\rule{58.0pt}{5pt}}\vrule\makebox[60pt][l]{}\\
+Half reduction & -140,250 & \makebox[60pt][r]{\rule{18.32pt}{5pt}}\vrule\makebox[60pt][l]{}\\
+Full reduction & 163,500 & \makebox[60pt][r]{}\vrule\makebox[60pt][l]{\rule{21.36pt}{5pt}}\\
+\end{tabular}\caption{First-year net capacity value under alternative assumptions (INR).}\end{figure}
+The break-even reduction is 2.19 percentage points, equivalent to 73.1\% of the assumed improvement. At half the assumed improvement the first-year shortfall is INR 140,250. This is a sensitivity calculation and does not assign a probability to any outcome.
+
+\section{Limitations}
+An account suffix is a display aid, not a unique identifier. Two accounts can share the same digits. A secure trace or a verified bank name may be required. Corrections should retain their source and timestamp. Backfilling old receipts from a current profile would reintroduce the original error.
+
+The estimates use assumed inputs rather than company financial data. Capacity released is an opportunity cost estimate. Realized cash savings would require a change in paid hours, outsourced work or another measurable expenditure.
+
+\section{Conclusion}
+The first implementation decision is whether verified historical payout data are sufficiently available. If coverage falls below the economic threshold, a trace-only workflow deserves a separate pilot.
+
+\begin{thebibliography}{00}
+\bibitem{r1} Groww, ``I still did not receive money in my account,'' Groww Help. [Online]. Available: \url{https://groww.in/help/mutual-funds/order/i-still-did-not-receive-money-in-my-account--34}
+\bibitem{r2} Groww, ``What is this transaction (Redeem Completed)?'' Groww Help. [Online]. Available: \url{https://groww.in/help/payments-%26-withdrawals/payments/what-is-this-transaction-2}
+\bibitem{r3} P. Kolla, ``Groww: The old salary account,'' interactive prototype, 2026. [Online]. Available: \url{https://prudhvi-netizen.github.io/case-studies/groww/}
+\bibitem{r4} R. Kohavi, R. Longbotham, D. Sommerfield, and R. M. Henne, ``Controlled experiments on the web: Survey and practical guide,'' Data Mining and Knowledge Discovery, vol. 18, pp. 140--181, 2009. [Online]. Available: \url{https://doi.org/10.1007/s10618-008-0114-1}
+\end{thebibliography}
+\end{document}

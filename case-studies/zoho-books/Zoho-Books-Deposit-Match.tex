@@ -1,0 +1,83 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,graphicx}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\title{Resolving Equal-Value Deposit Matches With Settlement Evidence: A Zoho Books Case Study}
+\author{\IEEEauthorblockN{Prudhvi Kolla}\IEEEauthorblockA{Independent Researcher\\Houston, TX, USA}}
+\maketitle
+\begin{abstract}An exact amount match can assign a bank deposit to the wrong receipt when a settlement nets to the same amount as a direct transfer. We propose a reference-based review rule for competing matches and examine a constructed audit with disproportionate sampling. The raw error estimate is 5.5\%, whereas weighting by ledger volume yields 1.45\%. A separate cost analysis shows that additional review work can eliminate the expected operating benefit.\end{abstract}
+\begin{IEEEkeywords}Bank reconciliation, record linkage, stratified sampling, accounting software.\end{IEEEkeywords}
+\section{Introduction}
+Zoho Books documents matching multiple transactions and adding adjustments during bank reconciliation \cite{r1}. A difficult decision arises when the same deposit can be explained by a single open transfer or several receipts net of a fee. Both outcomes balance the bank line, yet only one may identify the correct payer.
+
+A wrong match can survive a routine balance check. If a marketplace settlement closes an unrelated direct transfer, an open item remains against the wrong counterparty. The resulting follow-up may occur days after the bank deposit was reconciled.
+
+The accompanying prototype \cite{r2} operates on fictional records. This independent design study uses publicly available documentation. It does not establish the prevalence of the problem or the design of every authenticated screen.
+
+\section{Decision Model}
+For settlement S, let r denote its component receipts and f its documented fee. The net amount N is computed only when an imported settlement record supports the membership of the receipts and the fee. The difference required to balance a deposit cannot serve as evidence of a fee.
+
+\begin{equation}N(S)=\sum_{i\in S}r_i-f\end{equation}
+\begin{table}[!t]\caption{Alternative explanations for an INR 9,800 deposit}\centering\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lccc}\hline
+Candidate & Gross (INR) & Fee (INR) & Net (INR)\\\hline
+Transfer T24 & 9,800 & 0 & 9,800\\
+Settlement S17 & 10,000 & 200 & 9,800\\
+\hline\end{tabular}\end{table}
+The settlement includes receipts for INR 6,000 and INR 4,000. A bank reference matching S17 supports reviewing the settlement, provided the fee is documented. A reference matching T24 supports reviewing the direct payment. Missing or inconsistent evidence leaves the decision with the bookkeeper.
+
+\section{Audit Design and Selection Bias}
+Restricting the search to imported settlement groups limits coincidental matches. With 20 receipts there are 1,048,575 nonempty subsets before adjustments. Searching every subset for an exact total invites plausible but unrelated combinations. The proposed rule also requires a common merchant, currency and settlement period.
+
+An audit based only on reversed matches misses errors that no reviewer noticed. Two independent bookkeepers would inspect the bank statement and original settlement report without seeing either the previous selection or the proposed suggestion. Disagreements would go to an adjudicator with access to the original evidence.
+
+\begin{table}[!t]\caption{Constructed audit with oversampling of ties}\centering\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lccc}\hline
+Stratum & Ledger share & Audited & Errors\\\hline
+Ties & 5\% & 100 & 10\\
+Ordinary & 95\% & 100 & 1\\
+\hline\end{tabular}\end{table}
+Pooling the observations gives 11 errors in 200 reviews, or 5.5\%. Weighting the two stratum rates by their shares of the ledger gives 0.05 $\times$ 10\% + 0.95 $\times$ 1\% = 1.45\%. The first estimate describes the audit sample. The second describes the hypothetical ledger under representative sampling within each stratum.
+
+\section{Proposed Field Evaluation}
+\subsection{Study Design}
+A comparison should include direct matches, competing candidates, adjustments with evidence and unresolved deposits. The primary audit must preserve the selection probability of each stratum. Timing should include opening source records and resolving discrepancies. Evaluating only time spent on the suggestion screen could conceal added work later in the close cycle.
+
+Assignment by organization would separate the workflows for one close cycle. Reviewers would measure independently verified corrections within 30 days per eligible deposit and record additional review time. A false confident recommendation would require investigation before further use.
+
+\subsection{Verification and Latency}
+The reference set should distinguish a verified match, a verified mismatch and an unresolved record. Forcing unresolved cases into one of two labels makes the adjudicator appear more certain than the underlying statement allows. Report the unresolved share alongside error rates and quantify the effect of treating every unresolved recommendation as an error.
+
+Some mistakes surface only after a later settlement arrives. Use the same observation window for every comparison group and retain the original entry version. A patch that reduces immediate reversals while moving corrections past the month-end cutoff may create an apparent gain with no improvement in ledger accuracy.
+
+The proposed comparison follows the controlled-experiment framework described by Kohavi et al. \cite{r3}. Before enrollment, specify one primary outcome, a minimum detectable effect and a fixed observation period. Analyze the difference in rates by original assignment and report uncertainty at the level of randomization.
+
+\subsection{Economic Assumptions}
+The scenario assumes 6,000 eligible deposits each month, 80\% coverage and a change in the rate of corrections after matching from 6\% to 3\% among covered records. Each avoided event is valued at INR 240. Monthly overhead is INR 22,000 and setup is INR 96,000. Under these assumptions the first-year net capacity value is INR 54,720.
+
+\subsection{Sensitivity Analysis}
+The sensitivity analysis varies the reduction in the event rate from zero to the full assumed reduction. Coverage, unit cost and operating expense remain fixed. The intermediate point represents one half of the assumed rate improvement. Fig. 1 reports the resulting annual estimates.
+
+\begin{figure}[!t]\centering\footnotesize
+\begin{tabular}{lrc}
+No reduction & -360,000 & \makebox[60pt][r]{\rule{58.0pt}{5pt}}\vrule\makebox[60pt][l]{}\\
+Half reduction & -152,640 & \makebox[60pt][r]{\rule{24.59pt}{5pt}}\vrule\makebox[60pt][l]{}\\
+Full reduction & 54,720 & \makebox[60pt][r]{}\vrule\makebox[60pt][l]{\rule{8.82pt}{5pt}}\\
+\end{tabular}\caption{First-year net capacity value under alternative assumptions (INR).}\end{figure}
+The break-even reduction is 2.60 percentage points, equivalent to 86.8\% of the assumed improvement. At half the assumed improvement the first-year shortfall is INR 152,640. This is a sensitivity calculation and does not assign a probability to any outcome.
+
+\section{Limitations}
+The operational model uses only eligible deposits. An annual projected margin of INR 54,720 across 72,000 eligible deposits permits INR 0.76 in additional review cost per deposit. An extra rupee per deposit would turn the projected margin into a loss of INR 17,280.
+
+The estimates use assumed inputs rather than company financial data. Capacity released is an opportunity cost estimate. Realized cash savings would require a change in paid hours, outsourced work or another measurable expenditure.
+
+\section{Conclusion}
+The bank reference should determine which candidate receives scrutiny. Additional review should be targeted to ambiguous deposits if its measured cost exceeds the modeled margin. Neither equality of amounts nor a low reversal count establishes correctness.
+
+\begin{thebibliography}{00}
+\bibitem{r1} Zoho, ``Match and categorize transactions,'' Zoho Books Help. [Online]. Available: \url{https://www.zoho.com/in/books/help/banking/matching-transactions.html}
+\bibitem{r2} P. Kolla, ``Zoho Books: Two ways to make ₹9,800,'' interactive prototype, 2026. [Online]. Available: \url{https://prudhvi-netizen.github.io/case-studies/zoho-books/}
+\bibitem{r3} R. Kohavi, R. Longbotham, D. Sommerfield, and R. M. Henne, ``Controlled experiments on the web: Survey and practical guide,'' Data Mining and Knowledge Discovery, vol. 18, pp. 140--181, 2009. [Online]. Available: \url{https://doi.org/10.1007/s10618-008-0114-1}
+\end{thebibliography}
+\end{document}

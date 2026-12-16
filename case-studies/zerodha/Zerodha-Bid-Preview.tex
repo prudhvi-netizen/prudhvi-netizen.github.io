@@ -1,0 +1,84 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,graphicx}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\title{Communicating Incremental Fund Blocks in Modified IPO Bids: A Zerodha Case Study}
+\author{\IEEEauthorblockN{Prudhvi Kolla}\IEEEauthorblockA{Independent Researcher\\Houston, TX, USA}}
+\maketitle
+\begin{abstract}The amount displayed in a revised initial public offering mandate can exceed the incremental funds required from an applicant. This paper examines the resulting interpretation problem using a Zerodha bid modification. A prototype presents the revised amount and the expected change only when the earlier block is verified. A worked example shows why separate measures of comprehension cannot identify the better design. We derive bounds for joint comprehension and propose an applicant-level evaluation that treats misunderstanding as a release constraint.\end{abstract}
+\begin{IEEEkeywords}Financial interfaces, initial public offerings, user comprehension, decision support.\end{IEEEkeywords}
+\section{Introduction}
+Zerodha describes how a modified bid can produce a new mandate for the full amount while increasing the existing block by only the difference \cite{r1}. An applicant moving from Kite to a payment application must distinguish two quantities within a single decision. The total authorizes the revised bid. The change describes the additional amount expected to become unavailable.
+
+The same amount can have different meanings in two applications. The review step concerns the change in a bid, whereas the payment application presents a request for authorization. A preview must prepare the applicant for both decisions without treating an expected block as a bank balance.
+
+The accompanying prototype \cite{r2} operates on fictional records. This independent design study uses publicly available documentation. It does not establish the prevalence of the problem or the design of every authenticated screen.
+
+\section{Decision Model}
+Let B denote the confirmed earlier block and M the revised mandate, both in rupees (INR). The displayed change is defined only for records from the same application. A positive difference estimates an additional block. A negative difference cannot establish when funds will become available.
+
+\begin{equation}\Delta = M-B\end{equation}
+\begin{table}[!t]\caption{Bid modification at a fixed price}\centering\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lcc}\hline
+Quantity & Previous & Revised\\\hline
+Lots & 2 & 3\\
+Price per lot (INR) & 12,000 & 12,000\\
+Mandate (INR) & 24,000 & 36,000\\
+\hline\end{tabular}\end{table}
+An applicant increasing a bid from two lots to three at INR 12,000 per lot sees a revised request for INR 36,000. The additional block is INR 12,000. Labeling the latter as the amount to approve would teach the applicant to reject the correct request. Displaying only the former leaves the liquidity question unanswered.
+
+\section{Comprehension Under Partial Information}
+The proposed control displays only the revised amount. Variant A places the revised mandate first and the expected increase second. Variant B reverses that order. After viewing one randomly assigned screen, each participant predicts the next payment request and the additional block without seeing the preview again.
+
+For events T and E representing correct total and incremental answers, respectively, the lower bound on the joint rate is the larger of zero and the sum of the marginal rates minus one. Its upper bound is the smaller marginal rate. The interval follows directly from counting the overlap of the two sets.
+
+\begin{table}[!t]\caption{Illustrative comprehension bounds per 100 responses}\centering\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lccc}\hline
+Version & Total correct & Change correct & Both correct\\\hline
+A & 92 & 78 & 70--78\\
+B & 85 & 84 & 69--84\\
+\hline\end{tabular}\end{table}
+The intervals overlap. A higher score on the total question cannot establish that A improves joint comprehension. If paired observations were to show 76 joint successes for A and 81 for B, the descriptive difference would favor B by five percentage points. These counts are constructed examples and provide no estimate of a population effect.
+
+\section{Proposed Field Evaluation}
+\subsection{Study Design}
+A controlled test should present the two amounts in the language used by the participant. After the preview disappears, the participant should explain what amount is being authorized and whether the money has been debited. Scoring should preserve the original paired responses. Recording only the two marginal totals would discard the association needed for the primary outcome.
+
+Applicants would be randomly assigned to a preview. The study would measure mandate-related inquiries within 24 hours per modified application, alongside handoff completion and joint comprehension. A misleading amount would suspend the trial.
+
+\subsection{Treatment Fidelity}
+When a participant sees a different amount in the payment application, the mismatch may reflect an intervening edit. Log the bid version at preview and at the handoff. Retain version mismatches in the assigned group for the primary analysis. Report them separately as diagnostic failures, since silently excluding them could make the preview appear more reliable than it is.
+
+Set a comprehension threshold before starting. A reduction in help contacts could reflect fewer attempts to complete the change. Report the proportion of assigned applicants reaching a confirmed mandate alongside the support rate. A version that lowers support volume by discouraging completion would fail the intended objective.
+
+The proposed comparison follows the controlled-experiment framework described by Kohavi et al. \cite{r3}. Before enrollment, specify one primary outcome, a minimum detectable effect and a fixed observation period. Analyze the difference in rates by original assignment and report uncertainty at the level of randomization.
+
+\subsection{Economic Assumptions}
+The scenario assumes 20,000 bid modifications each month, 70\% coverage and a change in the rate of avoidable help contacts from 10\% to 6\% among covered records. Each avoided event is valued at INR 80. Monthly overhead is INR 26,000 and setup is INR 90,000. Under these assumptions the first-year net capacity value is INR 135,600.
+
+\subsection{Sensitivity Analysis}
+The sensitivity analysis varies the reduction in the event rate from zero to the full assumed reduction. Coverage, unit cost and operating expense remain fixed. The intermediate point represents one half of the assumed rate improvement. Fig. 1 reports the resulting annual estimates.
+
+\begin{figure}[!t]\centering\footnotesize
+\begin{tabular}{lrc}
+No reduction & -402,000 & \makebox[60pt][r]{\rule{58.0pt}{5pt}}\vrule\makebox[60pt][l]{}\\
+Half reduction & -133,200 & \makebox[60pt][r]{\rule{19.22pt}{5pt}}\vrule\makebox[60pt][l]{}\\
+Full reduction & 135,600 & \makebox[60pt][r]{}\vrule\makebox[60pt][l]{\rule{19.56pt}{5pt}}\\
+\end{tabular}\caption{First-year net capacity value under alternative assumptions (INR).}\end{figure}
+The break-even reduction is 2.99 percentage points, equivalent to 74.8\% of the assumed improvement. At half the assumed improvement the first-year shortfall is INR 133,200. This is a sensitivity calculation and does not assign a probability to any outcome.
+
+\section{Limitations}
+The preview must also handle a stale mandate, an unrelated application with an identical price and a later edit on another device. In each case, the safe output is the current verified total without an inferred difference. A reduction is reported as a change in the request, with release timing left unspecified.
+
+The estimates use assumed inputs rather than company financial data. Capacity released is an opportunity cost estimate. Realized cash savings would require a change in paid hours, outsourced work or another measurable expenditure.
+
+\section{Conclusion}
+Joint comprehension should guide the release decision. If applicants can explain both correctly but abandon the flow after the handoff, the next experiment should address status visibility rather than wording.
+
+\begin{thebibliography}{00}
+\bibitem{r1} Zerodha, ``Why has my blocked amount not changed when I modified my IPO bid?'' Zerodha Support. [Online]. Available: \url{https://support.zerodha.com/category/trading-and-markets/ipo/delete-modify-bid/articles/modified-ipo-bid-on-console-blocked-amount-in-bank-has-not-changed}
+\bibitem{r2} P. Kolla, ``Zerodha: The second mandate,'' interactive prototype, 2026. [Online]. Available: \url{https://prudhvi-netizen.github.io/case-studies/zerodha/}
+\bibitem{r3} R. Kohavi, R. Longbotham, D. Sommerfield, and R. M. Henne, ``Controlled experiments on the web: Survey and practical guide,'' Data Mining and Knowledge Discovery, vol. 18, pp. 140--181, 2009. [Online]. Available: \url{https://doi.org/10.1007/s10618-008-0114-1}
+\end{thebibliography}
+\end{document}

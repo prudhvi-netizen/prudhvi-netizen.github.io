@@ -1,0 +1,91 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,graphicx}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\title{Reconciling Partial Refunds With Merchant Return Approvals: A Razorpay Case Study}
+\author{\IEEEauthorblockN{Prudhvi Kolla}\IEEEauthorblockA{Independent Researcher\\Houston, TX, USA}}
+\maketitle
+\begin{abstract}A processed refund establishes the state of one transaction but may leave part of a merchant-approved return unexplained. We present a read-only reconciliation method that compares the approved amount with verified processed and pending records. A deterministic test suite passed 12,500 executions across ten synthetic patterns. Under illustrative staffing assumptions, the first-year break-even point is 63.6 seconds saved per covered initial reply. The software checks establish rule consistency within the test set. Customer outcomes require a merchant pilot.\end{abstract}
+\begin{IEEEkeywords}Payment reconciliation, partial refunds, software testing, service operations.\end{IEEEkeywords}
+\section{Introduction}
+Razorpay permits several partial refunds against one captured payment \cite{r1}. Operators can inspect refund details \cite{r2} and retrieve multiple records through the payments interface \cite{r3}. The question considered here requires an additional input from the merchant. How much of the approved return remains unexplained by the payment records?
+
+The analysis concerns one merchant and one captured payment per order. Returns involving multiple tenders, disputed orders and partial currency conversions are outside the prototype. A support response is a proposed explanation and cannot trigger a new payment.
+
+The accompanying prototype \cite{r6} operates on fictional records. This independent design study uses publicly available documentation. It does not establish the prevalence of the problem or the design of every authenticated screen.
+
+\section{Decision Model}
+Let A denote the approved amount, P the sum of distinct processed refunds and Q the sum of distinct pending refunds. Failed attempts do not contribute to either sum. The unexplained amount G is evaluated only after verifying the approval and refund states.
+
+\begin{equation}G=A-P-Q\end{equation}
+\begin{table}[!t]\caption{Illustrative order with INR 1,500 approved}\centering\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lccc}\hline
+Second record & P (INR) & Q (INR) & G (INR)\\\hline
+Missing & 900 & 0 & 600\\
+Pending & 900 & 600 & 0\\
+Processed & 1,500 & 0 & 0\\
+Duplicate payout & 2,100 & 0 & -600\\
+\hline\end{tabular}\end{table}
+The original purchase was INR 2,400, including INR 900 in retained goods. Subtracting only the first processed refund from the purchase would overstate the unexplained amount by INR 900. A negative gap calls for review. A zero gap with a pending record still requires monitoring.
+
+\section{Implementation and Synthetic Evaluation}
+Razorpay documents duplicate and out-of-order webhook delivery \cite{r4}. The prototype counts identical snapshots once and suppresses drafts when a refund identifier has conflicting states. A production implementation would verify each event, refresh the current snapshot and check merchant, payment, currency and return-line identity.
+
+The executable suite combines 25 shirt prices, 25 belt prices, ten histories and two input orders \cite{r5}. Each execution checks the decision label and whether the agent is allowed to draft a response. Reversing a one-record input repeats the same case. The counts therefore describe executions, not independent observations.
+
+\begin{table}[!t]\caption{Deterministic checks grouped by expected outcome}\centering\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lcc}\hline
+Pattern group & Executions & Failures\\\hline
+Missing, pending, failed & 3,750 & 0\\
+Retry or two processed & 2,500 & 0\\
+Repeated notification & 1,250 & 0\\
+Four unsafe inputs & 5,000 & 0\\
+\hline\end{tabular}\end{table}
+All checks passed. No assertion established bank credit, the accuracy of individual return-line matching or agreement with a customer's interpretation. Two items of equal price can still produce a correct total for the wrong return. The interface therefore leaves case closure with an operator.
+
+\section{Proposed Field Evaluation}
+\subsection{Study Design}
+A silent comparison should precede customer-facing use. Finance reviewers would inspect every disagreement and a random sample of apparent matches. For the subsequent trial, all contacts for an order would remain in their assigned group. Analysis would include orders for which the operator ignored the tool. Applying an additional adoption discount to an intention-to-treat estimate would double-count nonuse.
+
+Random assignment within each merchant would permit comparison of repeat contacts within seven days per order. Total handling time, incorrect responses and unresolved cases would serve as secondary outcomes. A duplicate payout linked to the workflow would stop the trial.
+
+\subsection{Review Burden}
+Count time spent outside the ticketing system, including requests to finance and subsequent investigation of a bank reference. A shorter first reply can transfer work to a different team. Queue time and active handling time should be reported separately because only the latter enters the staffing model.
+
+False reassurance is a second source of risk. A merchant might observe fewer repeat contacts because customers stopped pursuing small unresolved balances. Review a random sample of closed orders against an independent returns ledger and report unresolved amounts at seven days.
+
+The proposed comparison follows the controlled-experiment framework described by Kohavi et al. \cite{r7}. Before enrollment, specify one primary outcome, a minimum detectable effect and a fixed observation period. Analyze the difference in rates by original assignment and report uncertainty at the level of randomization.
+
+\subsection{Economic Assumptions}
+The assumed repeat-contact rate falls from 24\% to 16\% among covered cases. Saving 90 seconds per initial response yields INR 52,800 in first-year net capacity. Saving 60 seconds yields a loss of INR 7,200. These values depend on whether the merchant can redeploy staff time.
+
+\subsection{Sensitivity Analysis}
+The sensitivity analysis holds repeat-contact rates fixed at 24\% for the baseline and 16\% for the pilot. The independent variable is net time saved on the initial response after allowing for additional manual checks. Fig. 1 reports the resulting annual estimates.
+
+\begin{figure}[!t]\centering\footnotesize
+\begin{tabular}{lrc}
+60 seconds & -7,200 & \makebox[60pt][r]{\rule{7.91pt}{5pt}}\vrule\makebox[60pt][l]{}\\
+75 seconds & 22,800 & \makebox[60pt][r]{}\vrule\makebox[60pt][l]{\rule{25.05pt}{5pt}}\\
+90 seconds & 52,800 & \makebox[60pt][r]{}\vrule\makebox[60pt][l]{\rule{58.0pt}{5pt}}\\
+\end{tabular}\caption{First-year net capacity value under alternative assumptions (INR).}\end{figure}
+Each additional second saved across 1,500 monthly cases contributes INR 2,000 of annual capacity at the assumed hourly rate. The INR 60,000 difference between the endpoint scenarios follows from a 30-second change. The marginal value would fall in direct proportion to the number of covered orders.
+
+\section{Limitations}
+For 1,500 covered orders per month, an eight-point reduction in repeat contacts avoids 120 follow-ups. At eight minutes each, this releases 16 hours. Monthly operating costs of INR 12,000 and setup of INR 60,000 spread over twelve months require 42.5 hours at INR 400 per hour. The remaining 26.5 hours imply 63.6 seconds per initial reply.
+
+The estimates use assumed inputs rather than company financial data. Capacity released is an opportunity cost estimate. Realized cash savings would require a change in paid hours, outsourced work or another measurable expenditure.
+
+\section{Conclusion}
+The business decision is sensitive to manual review. Adding five minutes of review to one case in ten reduces a 90-second saving to 60 seconds, below the modeled threshold. A pilot should measure end-to-end time before committing to integration.
+
+\begin{thebibliography}{00}
+\bibitem{r1} Razorpay, ``About refunds,'' Razorpay Docs. [Online]. Available: \url{https://razorpay.com/docs/payments/refunds/}
+\bibitem{r2} Razorpay, ``View refunds,'' Razorpay Docs. [Online]. Available: \url{https://razorpay.com/docs/payments/refunds/view}
+\bibitem{r3} Razorpay, ``Refunds API,'' Razorpay Docs. [Online]. Available: \url{https://razorpay.com/docs/api/refunds/}
+\bibitem{r4} Razorpay, ``Validate and test webhooks,'' Razorpay Docs. [Online]. Available: \url{https://razorpay.com/docs/webhooks/validate-test/}
+\bibitem{r5} P. Kolla, ``Refund reconciliation test runner,'' source code, GitHub, 2026. [Online]. Available: \url{https://github.com/prudhvi-netizen/prudhvi-netizen.github.io/blob/main/case-studies/razorpay/test-refunds.cjs}
+\bibitem{r6} P. Kolla, ``Razorpay: The missing ₹600,'' interactive prototype, 2026. [Online]. Available: \url{https://prudhvi-netizen.github.io/case-studies/razorpay/}
+\bibitem{r7} R. Kohavi, R. Longbotham, D. Sommerfield, and R. M. Henne, ``Controlled experiments on the web: Survey and practical guide,'' Data Mining and Knowledge Discovery, vol. 18, pp. 140--181, 2009. [Online]. Available: \url{https://doi.org/10.1007/s10618-008-0114-1}
+\end{thebibliography}
+\end{document}

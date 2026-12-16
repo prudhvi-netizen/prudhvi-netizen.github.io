@@ -1,0 +1,84 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,graphicx}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\title{Selecting a Time Window for Repeat UPI Payment Review: A PhonePe Case Study}
+\author{\IEEEauthorblockN{Prudhvi Kolla}\IEEEauthorblockA{Independent Researcher\\Houston, TX, USA}}
+\maketitle
+\begin{abstract}Two payments of equal value at one merchant may represent either a retry or two intended purchases. We examine when an application should invite the payer to review the pair. A cost-sensitive comparison of three time windows on six constructed pairs shows that reversing the relative costs of missed retries and unwanted prompts reverses the preferred window. A history-based prototype uses payer intent and transaction state to guide review without initiating a dispute.\end{abstract}
+\begin{IEEEkeywords}Unified Payments Interface, cost-sensitive classification, payment disputes, human judgment.\end{IEEEkeywords}
+\section{Introduction}
+PhonePe described automated complaint routing, pending-transaction resolution and refund confirmation in its 2022 announcement on the Unified Payments Interface (UPI) \cite{r1}. The decision examined here occurs before complaint routing. A user who has paid twice must decide whether the two entries belong to a single purchase.
+
+A false suggestion can add friction to a legitimate second purchase. A missed suggestion may leave a payer uncertain about which payment to question. The resulting costs depend on context. A repeat ticket purchase and a stalled attempt at a canteen counter need not justify the same threshold.
+
+The accompanying prototype \cite{r2} operates on fictional records. This independent design study uses publicly available documentation. It does not establish the prevalence of the problem or the design of every authenticated screen.
+
+\section{Decision Model}
+For a given inclusive time window w, let F denote false suggestions and N missed retries. The costs of these outcomes are represented by a and b, respectively. The rule selects the candidate with the smallest loss among the windows considered.
+
+\begin{equation}L(w)=aF(w)+bN(w)\end{equation}
+\begin{table}[!t]\caption{Constructed same-merchant payment pairs}\centering\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lcc}\hline
+Label & Elapsed times (min) & Count\\\hline
+One purchase & 1, 3, 8 & 3\\
+Separate purchases & 2, 5, 9 & 3\\
+\hline\end{tabular}\end{table}
+The comparison fixes payer, verified merchant and amount. Distinct transaction references are required. The illustrative pair comprises a pending INR 280 transaction at 10:41 and a successful payment of the same amount at 10:43. A matching rule can identify this pair but cannot establish purchase intent.
+
+\section{Window Selection and Error Costs}
+The prototype places the suggestion in transaction history. A payer can identify one purchase, two purchases or uncertainty. A pending first attempt retains its reference for status review. Two successes for a reported single purchase are presented for inspection. A returned first payment leaves one completed purchase.
+
+Table II reports loss for two opposing cost ratios. The narrower rule catches one of three retries and produces one false prompt. A ten-minute window detects all three retries and produces three false prompts. In this example precision remains one half, even as recall rises from one third to one.
+
+\begin{table}[!t]\caption{Loss under alternative error costs}\centering\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lcccc}\hline
+Window (min) & F & N & a=1, b=4 & a=4, b=1\\\hline
+2 & 1 & 2 & 9 & 6\\
+5 & 2 & 1 & 6 & 9\\
+10 & 3 & 0 & 3 & 12\\
+\hline\end{tabular}\end{table}
+The ten-minute rule minimizes loss when missed retries are expensive. The two-minute rule wins when interruptions are more costly. The five-minute setting in the prototype illustrates the boundary condition and carries no claim of optimality. The toy distribution is deliberately balanced and cannot determine prevalence in production.
+
+\section{Proposed Field Evaluation}
+\subsection{Study Design}
+A blinded reviewer should compare the final transaction statuses with the intent labels supplied by consenting users. Report false suggestions per thousand eligible pairs and the share of confirmed retries detected. Estimates should account for differences in sampling fractions between prompted and unprompted pairs. A decline in complaints alone could also indicate that assistance became harder to find.
+
+The experiment would assign payers to a history view and measure rerouted requests within 48 hours per eligible pair. A sample of dismissed prompts would be reviewed to identify categories dominated by legitimate purchases.
+
+\subsection{Sampling and Attribution}
+A user may reopen the same pending payment several times. Treat these views as one episode and retain the original assignment. Distinguish an incorrectly routed request from a valid escalation caused by a later change in payment state. Otherwise increased use of the review feature could inflate the apparent number of routing failures.
+
+Merchant mix matters when the cost of a false suggestion differs across settings. For example, a ticket counter may have many consecutive purchases at a posted price. The review should report category-specific outcomes before pooling and should avoid selecting a separate threshold for each small subgroup after inspecting the results.
+
+The proposed comparison follows the controlled-experiment framework described by Kohavi et al. \cite{r3}. Before enrollment, specify one primary outcome, a minimum detectable effect and a fixed observation period. Analyze the difference in rates by original assignment and report uncertainty at the level of randomization.
+
+\subsection{Economic Assumptions}
+The scenario assumes 50,000 repeat-payment pairs each month, 60\% coverage and a change in the rate of misrouted support cases from 7\% to 5\% among covered records. Each avoided event is valued at INR 65. Monthly overhead is INR 19,000 and setup is INR 72,000. Under these assumptions the first-year net capacity value is INR 168,000.
+
+\subsection{Sensitivity Analysis}
+The sensitivity analysis varies the reduction in the event rate from zero to the full assumed reduction. Coverage, unit cost and operating expense remain fixed. The intermediate point represents one half of the assumed rate improvement. Fig. 1 reports the resulting annual estimates.
+
+\begin{figure}[!t]\centering\footnotesize
+\begin{tabular}{lrc}
+No reduction & -300,000 & \makebox[60pt][r]{\rule{58.0pt}{5pt}}\vrule\makebox[60pt][l]{}\\
+Half reduction & -66,000 & \makebox[60pt][r]{\rule{12.76pt}{5pt}}\vrule\makebox[60pt][l]{}\\
+Full reduction & 168,000 & \makebox[60pt][r]{}\vrule\makebox[60pt][l]{\rule{32.48pt}{5pt}}\\
+\end{tabular}\caption{First-year net capacity value under alternative assumptions (INR).}\end{figure}
+The break-even reduction is 1.28 percentage points, equivalent to 64.1\% of the assumed improvement. At half the assumed improvement the first-year shortfall is INR 66,000. This is a sensitivity calculation and does not assign a probability to any outcome.
+
+\section{Limitations}
+Measuring only people who open a suggestion would omit silent misses. A field evaluation should also sample unprompted pairs outside the selected window, request consent for intent labeling and report results by merchant category. Individual transaction help must remain available regardless of classification.
+
+The estimates use assumed inputs rather than company financial data. Capacity released is an opportunity cost estimate. Realized cash savings would require a change in paid hours, outsourced work or another measurable expenditure.
+
+\section{Conclusion}
+The matching threshold should depend on measured error costs. If suggestions routinely interrupt intentional purchases, a manual pair comparison may preserve access to help at lower cost.
+
+\begin{thebibliography}{00}
+\bibitem{r1} PhonePe, ``PhonePe enables Online Dispute Resolution (ODR) platform for UPI,'' Oct. 13, 2022. [Online]. Available: \url{https://www.phonepe.com/press/phonepe-enables-online-dispute-resolution-odr-platform-for-upi/}
+\bibitem{r2} P. Kolla, ``PhonePe: Two scans, one lunch,'' interactive prototype, 2026. [Online]. Available: \url{https://prudhvi-netizen.github.io/case-studies/phonepe/}
+\bibitem{r3} R. Kohavi, R. Longbotham, D. Sommerfield, and R. M. Henne, ``Controlled experiments on the web: Survey and practical guide,'' Data Mining and Knowledge Discovery, vol. 18, pp. 140--181, 2009. [Online]. Available: \url{https://doi.org/10.1007/s10618-008-0114-1}
+\end{thebibliography}
+\end{document}

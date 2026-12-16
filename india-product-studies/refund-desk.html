@@ -3,13 +3,19 @@
 <title>The missing ₹600 · Prudhvi Kolla</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f6f0;color:#162f30;font:17px/1.58 system-ui,sans-serif}main,nav{width:min(1060px,91%);margin:auto}nav,.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}nav{padding:22px 0;border-bottom:1px solid #bdcbc6;font-size:14px}a{color:#066257;text-underline-offset:4px}header{padding:48px 0 25px}h1,h2{font:normal clamp(43px,7.6vw,88px)/1.03 Georgia,serif;letter-spacing:-.045em;margin:14px 0 23px}h2{font-size:clamp(32px,4vw,48px)}h3{font-size:19px;margin:0 0 12px}p{max-width:72ch;margin:10px 0 18px}header p{font:22px/1.48 Georgia,serif;max-width:62ch}.tag{color:#984316;font:bold 12px/1.5 system-ui;letter-spacing:.13em;text-transform:uppercase}.desk{background:#102f31;color:#fff;padding:clamp(15px,3vw,32px);border-radius:15px}.desk .tag{color:#a8e1cc}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{padding:22px;background:white;color:#162f30;border-radius:9px;min-width:0}button,input,select{font:inherit;border:1px solid #98b7ad;border-radius:6px;background:white;color:#163e39;padding:9px;max-width:100%}button,select{cursor:pointer}button{font-weight:600;font-size:14px}button:hover{background:#eff7f0}button:disabled{opacity:.5;cursor:default}input{width:100%;margin-top:4px;font-size:16px}label,small,footer{font-size:14px}label{display:block;font-weight:550}.desk .grid{margin:18px 0}.panel .row{border-bottom:1px solid #dae2de;padding:10px 0;font-size:15px}.panel p{font-size:16px}.stamp{background:#fff1dc;color:#753609;padding:12px;border-radius:5px;font-size:15px}.ok{background:#d7f2e5;color:#104d39}.receipt{border-left:3px solid #deb97a;padding-left:15px}.desk select{font-size:16px}section{margin:52px 0}summary{cursor:pointer;font-weight:600}details{margin:15px 0}#model{background:#e5eee8;padding:clamp(14px,3vw,28px);border-radius:12px}.big{display:block;font:normal 39px/1.3 Georgia;overflow-wrap:anywhere}footer{padding:24px 0 52px;border-top:1px solid #bbc9c1}ol{padding-left:23px}li{margin:12px 0}#checks{font-size:14px}*:focus-visible{outline:3px solid #d78c27;outline-offset:3px}@media(max-width:720px){.grid{grid-template-columns:1fr}.panel{padding:15px}.desk select{width:100%}header{padding-top:28px}section{margin:34px 0}header p{font-size:20px}}@media print{.desk,#model{background:white;color:#163e39}button,nav{display:none}.panel{break-inside:avoid}}
+
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;text-align:left}
+th,td{padding:10px;border-bottom:1px solid #bdcbc6}th{font-size:14px}.profit{background:#c4e5d6;color:#124e41}.loss{background:#fae6d6;color:#783b22}.scroll{overflow:auto}.lead{padding:20px;border-top:1px solid #9eaba9;border-bottom:1px solid #9eaba9}.lead a{font:600 15px system-ui}#run{background:#124b46;color:white}#proof{background:#fff;padding:clamp(15px,3vw,30px);border-radius:14px}#proof summary{padding:10px 0}#needed{font-weight:650}#summary{font-size:18px}#benchrows td{font-size:14px}h2{max-width:27ch}
+@media(max-width:620px){th,td{padding:6px;font-size:12px}.scroll table{min-width:335px}}
 </style></head><body>
-<nav><a href="./index.html">← India product studies</a><a href="India-Product-Studies.pdf">Casebook PDF</a><a href="#model">Try the business case ↓</a></nav>
+<nav><a href="./index.html">← India product studies</a><a href="India-Product-Studies.pdf">All five cases</a><a href="#model">Business case ↓</a></nav>
 <main><header><div class="tag">Razorpay · Independent product study / 01</div>
 <h1>The missing ₹600</h1>
 <p>“I sent back the shirt and the belt. Why did I get only ₹900?”</p>
 <p>The shop approved ₹1,500. Its support agent can see a successful ₹900 refund. The next sentence the agent types depends on what happened to the other ₹600.</p>
-<small>Fictional order · Working prototype with sample records · No money moves</small></header>
+<small>Fictional order · Working prototype with sample records · No money moves</small><div class="lead"><b>Decision · Pilot a read-only check before buying an integration.</b>
+<p>For the example shop, a minute makes the difference. If the first reply saves 60 seconds, the project loses ₹7,200 in year one. At 90 seconds it returns ₹52,800 in staff capacity after costs. Both estimates assume repeat contacts fall from 24% to 16%.</p>
+<div class="row"><a href="#desk">01 · Try the desk</a><a href="#proof">02 · Run the checks</a><a href="#model">03 · Stress-test costs</a><a href="Refund-Desk.pdf">Read the decision memo ↗</a></div></div></header>
 <div class="desk" id="desk">
 <div class="row"><div><div class="tag">Support desk / Order 1842</div><b>Change the refund history</b></div>
 <select id="scenario" aria-label="Refund history"><option>Missing second refund</option><option>Second refund pending</option><option>Failed attempt</option><option>Successful retry</option><option>Duplicate notification</option><option>Two successful attempts</option><option>Approval unavailable</option><option>Conflicting updates</option></select></div>
@@ -29,9 +35,20 @@
 <div class="row">Customer paid <b>₹2,400</b></div><div class="row">Shop agreed to return <b>₹1,500</b></div><div class="row">Gateway processed so far <b>₹900</b></div>
 <p>Subtracting ₹900 from the purchase gives ₹1,500. That would overstate the remaining refund by ₹900, the value of what the shopper kept. The shop’s approval is the starting point.</p></div></div>
 <p>For Razorpay, the commercial question is whether this makes merchants keep using its support tools. Offer a read-only integration to a few merchants first. Track weekly use by eligible teams and ask for a paid extension after the pilot. Merchant time saved alone tells us little about willingness to pay.</p></section>
+<section id="proof"><div class="tag">Reproducible test / sample data</div><h2>Would a repeated notification change the answer?</h2>
+<p>Suppose the shop receives the ₹900 update twice. Adding the messages gives ₹1,800. Counting the refund once leaves ₹600 to explain. That distinction matters most when an agent is about to tell a customer that everything is settled.</p>
+<p>Run the same decision function used by the desk across 25 shirt prices, 25 belt prices and ten refund histories. Each runs forward and backward. The checks compare the decision and permission to draft against hand-written expectations.</p>
+<div class="row"><button id="run">Run 12,500 checks</button><button disabled id="download">Save results as CSV</button></div>
+<p id="summary" aria-live="polite">Ready to run locally. No customer records needed.</p>
+<div class="scroll"><table><thead><tr><th>History</th><th>Expected decision</th><th>Passed</th></tr></thead><tbody id="benchrows"></tbody></table></div>
+<details><summary>What the checks miss</summary><p>There are 10 patterns, with repeated inputs where order makes no difference. These checks say nothing about how common a pattern is, how well agents write, or how quickly a bank credits funds. A wrong pair of items can sum to the right total. Before a live pilot, match individual return lines and independently review a sample of cases that appear balanced.</p>
+<p>In the <a href="https://github.com/prudhvi-netizen/prudhvi-netizen.github.io/tree/main/india-product-studies">project folder</a>, run <code>node test-refunds.cjs --csv</code> to repeat the checks and six cost calculations.</p></details></section>
 <section id="model"><div class="row"><div class="tag">Merchant economics / editable assumptions</div><button id="restore">Restore example</button></div><h2>Would this pay for itself?</h2>
 <p>Start with support cases involving split refunds. Keep the rates equal to see whether faster first replies alone justify the expense. All starting values are hypothetical.</p>
 <div class="grid"><div class="grid" id="fields"></div><div class="panel" aria-live="polite" id="out"></div></div>
+<h3 style="margin-top:28px">Which assumption carries the investment?</h3>
+<p>Read across for the reduction in repeat contacts in percentage points (pp). Read down for time saved per first reply. Cells show first-year net capacity value. Edit the inputs above to change the range.</p>
+<div class="scroll"><table id="matrix"></table></div><p id="needed" aria-live="polite"></p>
 <p><b>What would change my mind?</b> At the original settings, faster first replies alone leave a ₹24,000 first-year shortfall. Each percentage point off the repeat rate frees another two hours a month, worth ₹9,600 a year. The break-even rate is 21.5%, down from 24%. That gives the pilot a concrete target.</p>
 <details><summary>How the estimate works</summary><p>Monthly hours freed = eligible cases × adoption × [minutes saved on first contact + (old repeat rate − new repeat rate) × minutes per follow-up] ÷ 60. Rates are fractions. The model counts at most one repeat per case.</p><p>Monthly capacity value = hours freed × loaded hourly cost. Subtract monthly running costs and spread setup over 12 months for the first-year comparison. Payback uses setup divided by monthly value after running cost. Include exception handling in the time estimates. Time saved only becomes cash savings if it actually reduces spend.</p></details></section>
 <section><div class="tag">Launch decision</div><h2>What would earn a rollout?</h2>
@@ -42,7 +59,7 @@
 <details><summary>What a live integration would need</summary>
 <p>Read the shop’s approved return amount and all pages of refund records for the same merchant, currency and payment. Store paise as integers. Verify webhook signatures, ignore repeated event IDs and refresh the canonical record by refund ID after an update. Delivery order can vary. Suppress drafts on stale, conflicting or incomplete data.</p>
 <p>The demo uses fixed snapshots and refuses conflicting states. It cannot verify a bank credit, infer which item a payment covered, or detect two different items of equal value from totals alone. Production needs return-line identifiers, scoped access, audit logs and a separate queue for disputes and multi-payment orders.</p></details></section>
-<footer><b>Source notes</b><p>Razorpay documents <a href="https://razorpay.com/docs/payments/refunds/">partial refunds and their states</a>, <a href="https://razorpay.com/docs/api/refunds/">fetching refunds for a payment</a> and <a href="https://razorpay.com/docs/webhooks/validate-test/">duplicate and out-of-order events</a>. The support workflow is a proposal. No access to private merchant data, verified adoption figures or affiliation with Razorpay is implied.</p><a href="#desk">Back to the order ↑</a></footer></main>
+<footer><b>Source notes</b><p>Razorpay already supports <a href="https://razorpay.com/docs/payments/refunds/view">viewing refund details</a>. It documents <a href="https://razorpay.com/docs/payments/refunds/">partial refunds and their states</a>, <a href="https://razorpay.com/docs/api/refunds/">fetching refunds for a payment</a> and <a href="https://razorpay.com/docs/webhooks/validate-test/">duplicate and out-of-order events</a>. The support workflow is a proposal. No access to private merchant data, verified adoption figures or affiliation with Razorpay is implied.</p><a href="#desk">Back to the order ↑</a></footer></main>
 <script>
 const $=id=>document.getElementById(id), money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n);
 const A=['R1',900,'processed'],B=['R2',600,'pending'],C=['R2',600,'failed'],D=['R3',600,'processed'];
@@ -82,8 +99,8 @@ function calc([n,p,b,t,m,f,h,c,s]){
 }
 function model(){
  const v=spec.map((_,i)=>$('v'+i).valueAsNumber);
- if(v.some((x,i)=>!Number.isFinite(x)||x<0||x>spec[i][2]||(i===0&&!Number.isInteger(x)))){$('out').textContent='Check the inputs. Use whole case counts, non-negative costs and percentages from 0 to 100.';return}
- const r=calc(v);
+ $('matrix').innerHTML='';$('needed').textContent='';if(v.some((x,i)=>!Number.isFinite(x)||x<0||x>spec[i][2]||(i===0&&!Number.isInteger(x)))){$('out').textContent='Check the inputs. Use whole case counts, non-negative costs and percentages from 0 to 100.';return}
+ const r=calc(v);sensitivity(v);
  $('out').innerHTML='<small>First-year capacity value after costs</small><b class="big">'+money(r.year)+'</b>'+[['Monthly repeats avoided',r.repeat.toFixed(1)],['Hours freed per month',r.hours.toFixed(1)],['Monthly value after running cost',money(r.net)],['Setup payback',!r.pay?'No setup cost':isFinite(r.pay)?r.pay.toFixed(1)+' months':'No payback'],['Monthly cases to break even in year one',isFinite(r.threshold)?Math.ceil(r.threshold):'Unavailable']].map(([k,v])=>'<div class="row">'+k+'<b>'+v+'</b></div>').join('')+'<p>'+(r.year>0?'Worth testing at these assumptions.':'Hold expansion at these assumptions.')+' This values staff time. Payroll savings are unproven.</p>';
 }
 function init(){
@@ -93,4 +110,44 @@ $('fields').oninput=model;$('restore').onclick=init;init();show(true);
 const checks=['Missing refund','In progress','Failed attempt','Amounts match','In progress','Review required','Review required','Review required'].map((s,i)=>[ $('scenario').options[i].text,assess(sets[i],i===6?NaN:1500).state===s]);
 checks.push(['Duplicate leaves reply unchanged',assess(sets[1],1500).draft===assess(sets[4],1500).draft],['No approval above capture',!assess([A],2401).draft],['First-year example',Math.abs(calc(spec.map(x=>x[1])).year-52800)<.01],['No adoption means no payback',calc([100,0,30,10,1,8,400,100,100]).pay===Infinity]);
 $('tests').textContent=checks.filter(x=>x[1]).length+' of '+checks.length+' sample checks passed';$('checks').innerHTML=checks.map(([k,v])=>'<div>'+(v?'Pass · ':'Fail · ')+k+'</div>').join('');
+function runSuite(evaluate) {
+ const results=[], csv=['pattern,shirt_inr,belt_inr,order,expected,actual,pass'];
+ const labels=['Missing second','Pending','Failed','Successful retry','Duplicate delivery','Over approval','No approval','Conflicting snapshot','Both processed','Unknown status'];
+ const expected=['Missing refund','In progress','Failed attempt','Amounts match','In progress','Review required','Review required','Review required','Amounts match','Review required'];
+ for(let k=0;k<labels.length;k++){
+  const item={name:labels[k],state:expected[k],total:0,passed:0};
+  for(let x=40;x<=1000;x+=40)for(let y=20;y<=500;y+=20){
+   const a=['A',x,'processed'],b=['B',y,'pending'],c=['B',y,'failed'],d=['C',y,'processed'];
+   const rows=[[a],[a,b],[a,c],[a,c,d],[a,a,b],[a,d,['D',y,'processed']],[a],[a,b,c],[a,d],[a,['B',y,'unknown']]][k];
+   for(let reverse=0;reverse<2;reverse++){
+    const r=evaluate(reverse?rows.slice().reverse():rows,k===6?NaN:x+y);
+    const pass=r.state===expected[k]&&(k===5||k===6||k===7||k===9?!r.draft:!!r.draft);
+    item.total++;if(pass)item.passed++;
+    csv.push([item.name,x,y,reverse?'reverse':'forward',expected[k],r.state,Number(pass)].join(','));
+   }
+  }
+  results.push(item);
+ }
+ return {results,csv:csv.join('\n')};
+}
+function sensitivity(v){
+ const [n,p,b,t,m,f,h,c,s]=v,caseCount=n*p/100;
+ const value=(minutes,pts)=>calc([n,p,b,b-pts,minutes,f,h,c,s]).year;
+ const fmt=x=>(x<0?'−':'')+money(Math.abs(x));
+ const minutes=[0,m/2,m],points=[0,(b-t)/2,b-t];
+ $('matrix').innerHTML='<thead><tr><th>Minutes saved</th>'+points.map(d=>'<th>'+Number(d.toFixed(2))+' pp</th>').join('')+'</tr></thead><tbody>'+minutes.map(x=>'<tr><th>'+Number(x.toFixed(2))+' min</th>'+points.map(y=>{let val=value(x,y);return '<td class="'+(val>0?'profit':'loss')+'">'+fmt(val)+'</td>'}).join('')+'</tr>').join('')+'</tbody>';
+ const need=caseCount*h?((c+s/12)*60/(caseCount*h)-(b-t)*f/100)*60:null;
+ $('needed').textContent=need===null?'No capacity can be valued at this coverage, hourly cost or volume.':need<=0?'The modeled reduction in repeat contacts covers costs without faster first replies.':'At the selected repeat rate, the first reply must save at least '+Math.ceil(need*10)/10+' seconds per covered case to break even.';
+}
+let report='';
+$('run').onclick=()=>{
+ const {results,csv}=runSuite(assess);report=csv;
+ const total=results.reduce((a,x)=>a+x.passed,0);
+ $('summary').textContent=total.toLocaleString('en-IN')+' / 12,500 checks passed';
+ $('benchrows').innerHTML=results.map(x=>'<tr><td>'+x.name+'</td><td>'+x.state+'</td><td>'+x.passed+' / '+x.total+'</td></tr>').join('');
+ $('download').disabled=false;
+};
+$('download').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([report],{type:'text/csv'}));a.download='refund-checks.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
 </script></body></html>

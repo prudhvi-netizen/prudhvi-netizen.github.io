@@ -1,0 +1,12 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const html=fs.readFileSync(__dirname+'/refund-desk.html','utf8');
+const fn=(start,end)=>html.slice(html.indexOf(start),html.indexOf(end,html.indexOf(start)));
+const money=n=>'₹'+n.toLocaleString('en-IN');
+const {assess,runSuite,calc}=new Function('money',fn('function assess','function show')+fn('function calc','function model')+fn('function runSuite','function sensitivity')+';return {assess,runSuite,calc}')(money);
+const {csv,results}=runSuite(assess);
+assert.equal(csv.split('\n').length,12501);
+for(const item of results)assert.equal(item.passed,1250,item.name);
+const near=(a,b)=>assert(Math.abs(a-b)<0.01);
+for(const [minutes,rate,amount] of [[1.5,16,52800],[1.5,20,14400],[1.5,24,-24000],[0,16,-127200],[1.06,16,0],[1.5,21.5,0]])near(calc([2000,75,24,rate,minutes,8,400,12000,60000]).year,amount);
+console.table(results);
+if(process.argv.includes('--csv'))fs.writeFileSync('refund-checks.csv',csv);

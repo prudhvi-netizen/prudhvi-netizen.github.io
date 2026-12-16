@@ -1,5 +1,9 @@
 # Where did the money go?
 
+**Featured case** · [The missing ₹600](Refund-Desk.pdf) · [Run the decision checks](https://prudhvi-netizen.github.io/india-product-studies/refund-desk.html#proof)
+
+Run `node test-refunds.cjs --csv` from this directory to verify 10 synthetic refund patterns across 12,500 executions and 6 financial scenarios. The optional CSV contains simulated orders only.
+
 Five independent product studies by Prudhvi Kolla. [Read the full portfolio](India-Product-Studies.pdf) or [open the interactive collection](https://prudhvi-netizen.github.io/india-product-studies/).
 
 All records are fictional and all financial inputs are assumptions. No integration, payment authorisation or real customer data is required. Download any demo HTML and open it in a modern browser. Each file works offline.

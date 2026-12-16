@@ -11,9 +11,9 @@
 <p>A bank statement has one advantage over a product dashboard. It gives you a number you can argue with.</p>
 <p>Take an IPO bid. You increase it by ₹12,000 and your phone asks you to approve ₹36,000. Which number should you trust? Both can be right. The screen has about ten seconds to explain why.</p>
 <p>Here are five changes I’d test in Indian software products. Each example lets you change one detail and see how the answer changes.</p>
-<p><a href="./refund-desk.html"><strong>Try the Razorpay prototype →</strong></a><br>Investigate a missing ₹600 and test whether the fix pays for itself.</p><nav><a href="#c0">Zerodha</a><a href="#c1">PhonePe</a><a href="#c2">Groww</a><a href="#c3">Razorpay</a><a href="#c4">Zoho Books</a></nav>
+<p><b>Choose a company below to try its working prototype and edit the business assumptions.</b></p><p><a href="India-Product-Studies.pdf">Download the complete casebook and pilot plans (PDF)</a></p><nav><a href="#c0">Zerodha</a><a href="#c1">PhonePe</a><a href="#c2">Groww</a><a href="#c3">Razorpay</a><a href="#c4">Zoho Books</a></nav>
 </header>
-<article id="c0"><div class="tag">01 &nbsp; Zerodha / Kite</div>
+<article id="c0"><p><a href="bid-preview.html"><b>Try Zerodha →</b> Interactive prototype and economics</a></p><div class="tag">01 &nbsp; Zerodha / Kite</div>
 <h2>Why am I approving the whole amount again?</h2>
 <p>Imagine you’ve bid for two lots at ₹12,000 each. The bank has already blocked ₹24,000. You add a third lot. The next UPI request says ₹36,000. With ₹15,000 available, you might close the app to move money from another account.</p>
 <p>Zerodha’s help centre explains the arithmetic. In its example, approving the replacement mandate only increases the block by the difference. Until approval, the earlier block stays in place. That explanation belongs beside the button that sends someone to their UPI app.</p>
@@ -23,7 +23,7 @@
 <p><strong>The awkward case is a stale balance.</strong> Kite may know the original bid without knowing what the bank actually blocked. I’d show the difference only when the earlier mandate is confirmed and tied to the same application. Otherwise show the revised bid alone and say the previous block is unverified. Never tell someone they have enough cash.</p>
 <p>Before building the bank integration, I’d put two mock-ups in front of first-time applicants. Give half the group the revised total alone. Give the others the comparison. Ask each person to write down both the amount they expect to see in UPI and the additional amount they expect to lose access to. Count a pass only when both answers are right. A faster approval with the wrong mental calculation would worry me.</p>
 <small><a href="https://support.zerodha.com/category/trading-and-markets/ipo/delete-modify-bid/articles/modified-ipo-bid-on-console-blocked-amount-in-bank-has-not-changed">Zerodha Support · Modified bids and blocked amounts</a></small></article>
-<article id="c1"><div class="tag">02 &nbsp; PhonePe / UPI</div>
+<article id="c1"><p><a href="payment-pair.html"><b>Try PhonePe →</b> Interactive prototype and economics</a></p><div class="tag">02 &nbsp; PhonePe / UPI</div>
 <h2>Two payments for one lunch</h2>
 <p>The bill is ₹280. Your first scan hangs. The cashier has a queue, so you pay again. Later, both entries appear in your history. Which one do you open to ask for help?</p>
 <p>PhonePe described bank-routed complaints, pending payment updates and refund confirmations in its 2022 dispute-resolution announcement. I’d use those existing transaction records to show two attempts together. The useful detail is what happened to <em>each</em> ₹280.</p>
@@ -32,7 +32,7 @@
 <p>Start in transaction history. A warning during checkout could slow down every customer buying two identical tickets. In history, match the same verified merchant, amount and payer within a short window, then ask whether the entries were for the same purchase. Keep both transaction references. A matching price alone is weak evidence.</p>
 <p>In a trial, sample pairs at a canteen and at a ticket counter. Ask customers who opt in whether they intended one purchase or two. Track how often the suggestion is wrong at each location. If the ticket counter produces mostly legitimate pairs, narrow the rule there. Never start a dispute from a match alone.</p>
 <small><a href="https://www.phonepe.com/press/phonepe-enables-online-dispute-resolution-odr-platform-for-upi/">PhonePe · UPI dispute resolution announcement, October 2022</a></small></article>
-<article id="c2"><div class="tag">03 &nbsp; Groww / Mutual funds</div>
+<article id="c2"><p><a href="payout-receipt.html"><b>Try Groww →</b> Interactive prototype and economics</a></p><div class="tag">03 &nbsp; Groww / Mutual funds</div>
 <h2>The old salary account</h2>
 <p>Someone changes jobs, starts using a new bank and eventually redeems an old investment. They check the account they use every day. Nothing. They check again after lunch.</p>
 <p>Two Groww help articles are worth reading together. One says a completed redemption means the bank account has been credited. The other explains that the money goes to the account linked to the fund folio. The second detail is the one I’d want on the receipt.</p>
@@ -41,8 +41,8 @@
 <p>Moving the current bank nickname onto an old receipt is an easy mistake. A person can update their bank after the redemption. I’d store a masked snapshot from the payout record, with its date, and keep the account number out of lock-screen notifications. If that record is unavailable, the support request should carry the order reference automatically.</p>
 <p>Test this with a fictional folio linked to one bank and a profile showing another. Ask people which statement they would open first. Then change the profile bank and repeat the task on the same receipt. If the answer changes, the design is still pointing people at the wrong evidence.</p>
 <small>Groww Help · <a href="https://groww.in/help/payments-%26-withdrawals/payments/what-is-this-transaction-2">What completed means</a> · <a href="https://groww.in/help/mutual-funds/order/i-still-did-not-receive-money-in-my-account--34">Where the redemption goes</a></small></article>
-<article id="c3"><div class="tag">04 &nbsp; Razorpay / Merchant support</div>
-<h2>“We already refunded you.” How much?</h2><a href="./refund-desk.html">Open the support desk and cost calculator →</a>
+<article id="c3"><p><a href="refund-desk.html"><b>Try Razorpay →</b> Interactive prototype and economics</a></p><div class="tag">04 &nbsp; Razorpay / Merchant support</div>
+<h2>“We already refunded you.” How much?</h2>
 <p>A shopper returns a ₹900 shirt and a ₹600 belt from a ₹2,400 order. The shop issues a separate refund for each item. Support looks up the payment, sees a processed refund and closes the conversation. The shopper writes back about the belt.</p>
 <p>Razorpay supports partial refunds and tracks each refund separately. That makes a small change possible in the merchant’s reply workflow. Let the agent copy a breakdown for the entire payment, with one line for each refund. Keep item names out unless the shop has supplied a reliable mapping.</p>
 <aside><small>Draft reply · ₹900 processed · Change the ₹600 refund</small>
@@ -50,7 +50,7 @@
 <p>The ₹900 left on the order after both refunds is the price of what the customer kept. Calling it “refund outstanding” would create a fresh complaint. Only show an amount due when the returns system supplies an approved total. A gateway record alone cannot establish that promise.</p>
 <p>I’d pilot the reply with merchants who split returns. Randomly offer it on half of eligible support threads. Compare repeat contacts about the same payment within seven days. Audit a sample of closed threads for incorrect amounts or claims of bank credit. If either rises, withdraw the shortcut even if agents answer faster.</p>
 <small><a href="https://razorpay.com/docs/payments/refunds/">Razorpay Docs · Partial refunds, states and tracking</a></small></article>
-<article id="c4"><div class="tag">05 &nbsp; Zoho Books / Reconciliation</div>
+<article id="c4"><p><a href="deposit-match.html"><b>Try Zoho Books →</b> Interactive prototype and economics</a></p><div class="tag">05 &nbsp; Zoho Books / Reconciliation</div>
 <h2>Two ways to explain ₹9,800</h2>
 <p>A shop’s bank feed shows a deposit of ₹9,800. There’s an open payment for exactly ₹9,800. There are also two receipts for ₹6,000 and ₹4,000, and a settlement report showing a ₹200 fee. Either route gets the difference down to zero.</p>
 <p>Zoho Books already supports matching several transactions and adding adjustments. I’d focus on the moment two plausible matches compete. A neat arithmetic match is persuasive enough to make someone skip the reference check.</p>
@@ -79,3 +79,4 @@ buttons[i===0?1:0].click();
 });
 </script>
 </html>
+

@@ -1,3 +1,15 @@
+# Independent product papers
+
+| Company | Paper | Demo |
+|---|---|---|
+| Zerodha | [Can applicants predict both amounts?](Zerodha-Bid-Preview.pdf) | [Try it](https://prudhvi-netizen.github.io/india-product-studies/bid-preview.html) |
+| PhonePe | [How often will a warning be wrong?](PhonePe-Payment-Pair.pdf) | [Try it](https://prudhvi-netizen.github.io/india-product-studies/payment-pair.html) |
+| Groww | [Which account belongs on an old receipt?](Groww-Payout-Receipt.pdf) | [Try it](https://prudhvi-netizen.github.io/india-product-studies/payout-receipt.html) |
+| Razorpay | [When does faster support pay for itself?](Razorpay-Refund-Desk.pdf) | [Try it](https://prudhvi-netizen.github.io/india-product-studies/refund-desk.html) |
+| Zoho Books | [How many errors stay hidden after close?](Zoho-Books-Deposit-Match.pdf) | [Try it](https://prudhvi-netizen.github.io/india-product-studies/deposit-match.html) |
+
+[Fillable practice workbook](PM-Practice-Workbook.pdf)
+
 # Where did the money go?
 
 **Featured case** · [The missing ₹600](Refund-Desk.pdf) · [Run the decision checks](https://prudhvi-netizen.github.io/india-product-studies/refund-desk.html#proof)

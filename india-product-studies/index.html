@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-IN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where did the money go? | Prudhvi Kolla</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:800px;padding:0 5%;color:#222722;background:#fbfaf6;font:18px/1.62 Georgia,serif}header,article{padding:48px 0;border-bottom:1px solid #a5afa5}h1,h2{font-weight:400;line-height:1.08;letter-spacing:-.035em;margin:20px 0}h1{font-size:clamp(42px,7vw,72px)}h2{font-size:clamp(31px,4vw,46px)}a{color:#08594f;text-underline-offset:4px}small,nav,footer,aside,button,.tag{font:15px/1.55 system-ui,sans-serif}.tag{color:#944012;font-weight:700;text-transform:uppercase;letter-spacing:.09em;font-size:13px}nav{display:flex;gap:10px 20px;flex-wrap:wrap}aside{padding:22px;background:#e5f0e9;border-left:4px solid #116256;margin:25px 0}button{padding:8px 12px;border:1px solid #356254;border-radius:6px;background:transparent;color:#164f42;cursor:pointer;margin:6px 4px 6px 0}button[aria-pressed=true]{background:#164f42;color:white}output{display:block;padding-top:10px;min-height:82px}small{display:block;color:#495951}footer{padding:32px 0 65px}strong{font-weight:bold}@media print{header,article{break-after:page;padding:6px}article:last-of-type{break-after:auto}body{font-size:12pt;padding:0}footer,nav{display:none}h2{font-size:26pt}}
+</style>
+<header id="top"><div class="tag">Prudhvi Kolla &nbsp; / &nbsp; Product notes from India</div>
+<h1>Where did the money go?</h1>
+<p>A bank statement has one advantage over a product dashboard. It gives you a number you can argue with.</p>
+<p>Take an IPO bid. You increase it by ₹12,000 and your phone asks you to approve ₹36,000. Which number should you trust? Both can be right. The screen has about ten seconds to explain why.</p>
+<p>Here are five changes I’d test in Indian software products. Each example lets you change one detail and see how the answer changes.</p>
+<nav><a href="#c0">Zerodha</a><a href="#c1">PhonePe</a><a href="#c2">Groww</a><a href="#c3">Razorpay</a><a href="#c4">Zoho Books</a></nav>
+</header>
+<article id="c0"><div class="tag">01 &nbsp; Zerodha / Kite</div>
+<h2>Why am I approving the whole amount again?</h2>
+<p>Imagine you’ve bid for two lots at ₹12,000 each. The bank has already blocked ₹24,000. You add a third lot. The next UPI request says ₹36,000. With ₹15,000 available, you might close the app to move money from another account.</p>
+<p>Zerodha’s help centre explains the arithmetic. In its example, approving the replacement mandate only increases the block by the difference. Until approval, the earlier block stays in place. That explanation belongs beside the button that sends someone to their UPI app.</p>
+<aside><small>Proposed bid preview · Choose a revised quantity</small>
+<button>2 lots</button><button>3 lots</button><button>4 lots</button>
+<output></output></aside>
+<p><strong>The awkward case is a stale balance.</strong> Kite may know the original bid without knowing what the bank actually blocked. I’d show the difference only when the earlier mandate is confirmed and tied to the same application. Otherwise show the revised bid alone and say the previous block is unverified. Never tell someone they have enough cash.</p>
+<p>Before building the bank integration, I’d put two mock-ups in front of first-time applicants. Give half the group the revised total alone. Give the others the comparison. Ask each person to write down both the amount they expect to see in UPI and the additional amount they expect to lose access to. Count a pass only when both answers are right. A faster approval with the wrong mental calculation would worry me.</p>
+<small><a href="https://support.zerodha.com/category/trading-and-markets/ipo/delete-modify-bid/articles/modified-ipo-bid-on-console-blocked-amount-in-bank-has-not-changed">Zerodha Support · Modified bids and blocked amounts</a></small></article>
+<article id="c1"><div class="tag">02 &nbsp; PhonePe / UPI</div>
+<h2>Two payments for one lunch</h2>
+<p>The bill is ₹280. Your first scan hangs. The cashier has a queue, so you pay again. Later, both entries appear in your history. Which one do you open to ask for help?</p>
+<p>PhonePe described bank-routed complaints, pending payment updates and refund confirmations in its 2022 dispute-resolution announcement. I’d use those existing transaction records to show two attempts together. The useful detail is what happened to <em>each</em> ₹280.</p>
+<aside><small>Second payment succeeded · Change the first payment</small>
+<button>Pending</button><button>Also succeeded</button><button>Returned</button><output></output></aside>
+<p>Start in transaction history. A warning during checkout could slow down every customer buying two identical tickets. In history, match the same verified merchant, amount and payer within a short window, then ask whether the entries were for the same purchase. Keep both transaction references. A matching price alone is weak evidence.</p>
+<p>In a trial, sample pairs at a canteen and at a ticket counter. Ask customers who opt in whether they intended one purchase or two. Track how often the suggestion is wrong at each location. If the ticket counter produces mostly legitimate pairs, narrow the rule there. Never start a dispute from a match alone.</p>
+<small><a href="https://www.phonepe.com/press/phonepe-enables-online-dispute-resolution-odr-platform-for-upi/">PhonePe · UPI dispute resolution announcement, October 2022</a></small></article>
+<article id="c2"><div class="tag">03 &nbsp; Groww / Mutual funds</div>
+<h2>The old salary account</h2>
+<p>Someone changes jobs, starts using a new bank and eventually redeems an old investment. They check the account they use every day. Nothing. They check again after lunch.</p>
+<p>Two Groww help articles are worth reading together. One says a completed redemption means the bank account has been credited. The other explains that the money goes to the account linked to the fund folio. The second detail is the one I’d want on the receipt.</p>
+<aside><small>Proposed receipt · Select the available account evidence</small>
+<button>Confirmed at payout</button><button>Current details only</button><output></output></aside>
+<p>Moving the current bank nickname onto an old receipt is an easy mistake. A person can update their bank after the redemption. I’d store a masked snapshot from the payout record, with its date, and keep the account number out of lock-screen notifications. If that record is unavailable, the support request should carry the order reference automatically.</p>
+<p>Test this with a fictional folio linked to one bank and a profile showing another. Ask people which statement they would open first. Then change the profile bank and repeat the task on the same receipt. If the answer changes, the design is still pointing people at the wrong evidence.</p>
+<small>Groww Help · <a href="https://groww.in/help/payments-%26-withdrawals/payments/what-is-this-transaction-2">What completed means</a> · <a href="https://groww.in/help/mutual-funds/order/i-still-did-not-receive-money-in-my-account--34">Where the redemption goes</a></small></article>
+<article id="c3"><div class="tag">04 &nbsp; Razorpay / Merchant support</div>
+<h2>“We already refunded you.” How much?</h2>
+<p>A shopper returns a ₹900 shirt and a ₹600 belt from a ₹2,400 order. The shop issues a separate refund for each item. Support looks up the payment, sees a processed refund and closes the conversation. The shopper writes back about the belt.</p>
+<p>Razorpay supports partial refunds and tracks each refund separately. That makes a small change possible in the merchant’s reply workflow. Let the agent copy a breakdown for the entire payment, with one line for each refund. Keep item names out unless the shop has supplied a reliable mapping.</p>
+<aside><small>Draft reply · ₹900 processed · Change the ₹600 refund</small>
+<button>Pending</button><button>Failed</button><button>Processed</button><output></output></aside>
+<p>The ₹900 left on the order after both refunds is the price of what the customer kept. Calling it “refund outstanding” would create a fresh complaint. Only show an amount due when the returns system supplies an approved total. A gateway record alone cannot establish that promise.</p>
+<p>I’d pilot the reply with merchants who split returns. Randomly offer it on half of eligible support threads. Compare repeat contacts about the same payment within seven days. Audit a sample of closed threads for incorrect amounts or claims of bank credit. If either rises, withdraw the shortcut even if agents answer faster.</p>
+<small><a href="https://razorpay.com/docs/payments/refunds/">Razorpay Docs · Partial refunds, states and tracking</a></small></article>
+<article id="c4"><div class="tag">05 &nbsp; Zoho Books / Reconciliation</div>
+<h2>Two ways to explain ₹9,800</h2>
+<p>A shop’s bank feed shows a deposit of ₹9,800. There’s an open payment for exactly ₹9,800. There are also two receipts for ₹6,000 and ₹4,000, and a settlement report showing a ₹200 fee. Either route gets the difference down to zero.</p>
+<p>Zoho Books already supports matching several transactions and adding adjustments. I’d focus on the moment two plausible matches compete. A neat arithmetic match is persuasive enough to make someone skip the reference check.</p>
+<aside><small>Bank deposit ₹9,800 · Which reference is available?</small>
+<button>None</button><button>Settlement ID</button><button>Direct transfer ID</button><output></output></aside>
+<p>Searching every combination of receipts would bury the bookkeeper in coincidences. Limit the comparison to receipts already grouped in an imported settlement and a direct payment in the same currency and date window. Show the fee only when it appears in the report. Leave the final posting to the bookkeeper.</p>
+<p>Replay a month of reconciled deposits with the final selections hidden. Give an accountant the statement and settlement files to establish the correct matches independently. Compare first-choice accuracy and time per deposit against the existing workflow. If the extra comparison slows down ordinary deposits, show it only when the two routes tie.</p>
+<small><a href="https://www.zoho.com/in/books/help/banking/matching-transactions.html">Zoho Books India · Matching transactions and adding adjustments</a></small></article>
+<footer><strong>Research note · December 2026</strong><p>These independent proposals use public help articles and company announcements. The amounts, screens and scenarios are illustrative. I haven’t verified every signed-in screen or measured customer outcomes. Each study describes a test that could change the recommendation.</p>
+<a href="#top">Back to the five studies ↑</a></footer>
+<script>
+const examples=[
+['₹24,000 total. Your bid is unchanged.','Expect a ₹36,000 request in UPI. With ₹24,000 already blocked, the expected increase is ₹12,000.','Expect a ₹48,000 request in UPI. With ₹24,000 already blocked, the expected increase is ₹24,000.'],
+['10:41 · ₹280 pending. 10:43 · ₹280 paid. The first payment is still open. Check its status here.','10:41 · ₹280 paid. 10:43 · ₹280 paid. Were these for one purchase? Review both references before reporting a problem.','10:41 · ₹280 returned to your bank. 10:43 · ₹280 paid. One payment remains.'],
+['₹8,400 credited on 9 December to the account ending 4031. This was the bank recorded for this payout.','₹8,400 redemption completed. We can’t verify the receiving account here. Request payout details for order R17.'],
+['We processed ₹900. A second refund of ₹600 is still pending.','We processed ₹900. The ₹600 refund failed. Our team needs to check that refund separately.','We processed two refunds, ₹900 and ₹600. They total ₹1,500 and may appear as separate entries.'],
+['Both routes balance. Compare the bank reference with the payment record and the settlement report before matching.','S17 matches the settlement report. Review ₹6,000 + ₹4,000 less the documented ₹200 fee. Leave the direct payment open.','T24 matches the ₹9,800 direct payment. Review that payment first. The two settlement receipts remain open.']
+];
+document.querySelectorAll('aside').forEach((box,i)=>{
+const buttons=box.querySelectorAll('button');
+buttons.forEach((button,j)=>button.onclick=()=>{
+buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+box.querySelector('output').textContent=examples[i][j];
+});
+buttons[i===0?1:0].click();
+});
+</script>
+</html>

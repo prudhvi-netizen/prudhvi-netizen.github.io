@@ -35,6 +35,10 @@ function validate(r){
 function summarize(logs,market){
  const seen=new Map(),scores=[]
  const arms=[0,1].map(()=>({miss:0,reject:0,times:[]}))
+ const tasks=markets[market].tasks.map(([before,after],id)=>({
+  field:markets[market].fields[before.findIndex((v,k)=>v!==after[k])],valid:allowed[id],
+  arms:[{n:0,errors:0},{n:0,errors:0}]
+ }))
  const signals={}
  for(const r of logs){
   const rows=validate(r)
@@ -47,6 +51,8 @@ function summarize(logs,market){
   seen.set(r.token,key);signals[r.signal]=(signals[r.signal]||0)+1
   let delta=0
   for(const row of rows){
+   const cell=tasks[row.id].arms[+row.diff]
+   cell.n++;if(!row.correct)cell.errors++
    const arm=arms[+row.diff];arm.times.push(row.ms)
    if(!row.correct){
     if(row.accept){arm.miss++;delta+=row.diff?-1:1}
@@ -59,7 +65,15 @@ function summarize(logs,market){
   a.times.sort((x,y)=>x-y);const i=a.times.length/2
   a.median=i?(a.times[i]+a.times[i-1])/2000:null
  }
- return {n:seen.size,arms,better:scores.filter(d=>d>0).length,worse:scores.filter(d=>d<0).length,signals}
+ function standardized(valid){
+  const rows=tasks.filter(t=>t.valid===valid)
+  if(rows.some(t=>t.arms.some(c=>!c.n)))return null
+  return [0,1].map(k=>rows.reduce((sum,t)=>sum+t.arms[k].errors/t.arms[k].n,0)/rows.length)
+ }
+ const balanced=standardized(false),friction=standardized(true)
+ const raw=arms[1].miss-arms[0].miss
+ const reversal=balanced!==null&&raw*(balanced[1]-balanced[0]) < -1e-10
+ return {tasks,balanced,friction,reversal,n:seen.size,arms,better:scores.filter(d=>d>0).length,worse:scores.filter(d=>d<0).length,signals}
 }
 if(typeof module!=='undefined')module.exports={markets,allowed,schedule,validate,summarize}
 function target(fixed,wrong,extra,cost){
@@ -67,3 +81,19 @@ function target(fixed,wrong,extra,cost){
  return Math.ceil((fixed+extra*cost)/wrong)
 }
 if(typeof module!=='undefined')module.exports.target=target
+
+// Deliberately unbalanced, fictional sessions. Never pool with participant data.
+function stress(market){
+ const used=Array.from({length:4},()=>[0,0])
+ return Array.from({length:20},(_,i)=>{
+  const eligible=Array.from({length:8},(_,s)=>s).filter(s=>schedule(s).find(x=>x.id===0).diff===(i<16))
+  const seed=eligible[i%4]
+  const answers=schedule(seed).map(({id,diff})=>{
+   const n=++used[id][+diff]
+   const accept=allowed[id]||n<=[[0,4],[0,0],[12,4],[0,0]][id][+diff]
+   return {accept,ms:2100+150*i+id*100}
+  })
+  return {v:1,token:i.toString(16).padStart(32,'0'),market,seed,answers,signal:'none'}
+ })
+}
+if(typeof module!=='undefined')module.exports.stress=stress

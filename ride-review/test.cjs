@@ -26,3 +26,34 @@ assert.equal(target(1200,30,60,2),44)
 assert.equal(target(1201,30,60,2),45)
 assert.throws(()=>target(0,0,0,0))
 console.log('Verified 256 answer patterns across two markets, duplicate handling and break-even logic')
+const {stress}=require('./study')
+for(const market of Object.keys(markets)){
+ const inputs=stress(market),r=summarize(inputs,market)
+ assert.deepEqual(r.arms.map(a=>a.miss),[12,8])
+ assert.deepEqual(r.balanced,[.375,.625])
+ assert.equal(r.reversal,true)
+ assert.equal(summarize([inputs[0]],market).balanced,null)
+ assert.deepEqual(summarize(inputs.concat(inputs),market),r)
+}
+const {initial,step,events}=require('./consent')
+let tested=0
+function enumerate(s,depth){
+ if(!depth)return
+ for(const event of events){
+  const next=step(s,event)
+  assert(next.sent===null||next.sent===next.approved)
+  if(s.sent!==null)assert.equal(s.sent,next.sent)
+  if(s.state==='pending'&&event!=='check')assert.equal(next.state,'pending')
+  if(s.state==='done')assert.equal(next.state,'done')
+  tested++;enumerate(next,depth-1)
+ }
+}
+enumerate(initial(),6)
+const replay=(list,guard)=>list.reduce((s,e)=>step(s,e,guard),initial())
+const edit=['approve','change','submit']
+assert.equal(replay(edit,false).sent,2)
+assert.equal(replay(edit,true).sent,null)
+assert.equal(replay([...edit,'approve','submit'],true).sent,2)
+assert.equal(replay(['approve','withdraw','submit'],true).sent,null)
+assert.equal(replay(['approve','timeout','retry','check'],true).state,'done')
+console.log(tested,'simulated event sequences verified through six steps')

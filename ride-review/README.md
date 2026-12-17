@@ -41,3 +41,31 @@ Primary measure is incorrect approvals divided by invalid drafts for each versio
 ## Reproduce
 
 Run `node ride-review/test.cjs` from the repository root. The tests exercise all 256 market, assignment and response combinations, duplicate handling, conflicting files and cost rounding. Files are processed locally and can be edited. Analytics represent voluntarily shared sessions, not verified unique users. AI tools assisted with implementation and analysis.
+
+## [After approval](https://prudhvi-netizen.github.io/ride-review/consent.html)
+
+Even a perfect confirmation screen fails if the submitted details differ from the approved details. The interactive comparison starts with a deliberately flawed reusable approval and a version-specific alternative. Both operate on scripted data. Neither describes how the companies implement approvals.
+
+| Incident | Acceptance criterion |
+| --- | --- |
+| Terminal or passenger changes | Clear prior approval. Submit only after review of the revised details. |
+| Permission withdrawn before submission | Block submission. A completed booking needs a separate cancellation process. |
+| Response lost | Hold edits and retries pending reconciliation. The demo assumes a successful provider lookup. |
+| Duplicate submission | Retain the first booking. Never send a second one in the same simulated session. |
+
+The tests enumerate all 137,256 nonempty sequences of up to six events from seven controls. They check revision equality on submission, stable submission identity and the pending and completed states. This is bounded model testing. Real integrations must handle persistence, races, concurrent users, failed lookups and atomic authorization on the server.
+
+## [When the headline reverses](https://prudhvi-netizen.github.io/ride-review/analysis.html#mix)
+
+A synthetic stress test illustrates why the team should check assignment balance. No participant observations are used.
+
+| Wrong approvals | Final details | Highlight |
+| --- | ---: | ---: |
+| First invalid task | 0 of 4 | 4 of 16 |
+| Second invalid task | 12 of 16 | 4 of 4 |
+| Raw total | 12 of 20 | 8 of 20 |
+| Average of the two task rates | 37.5% | 62.5% |
+
+The highlight appears better in aggregate even though it performs worse on both invalid tasks. Equal weighting is a sensitivity check, not a claim about real traffic. The dashboard withholds that comparison if either design has no observations for a required task. It separately checks rejection of valid changes.
+
+Before recruiting, allocate sessions in randomized blocks spanning all eight schedules if possible. The current prototype assigns independently, so inspect the realized counts and account for noncompletion. For a later production trial, agree on task weights and primary outcomes before data collection. Avoid extrapolating any of these illustrative rates to revenue.

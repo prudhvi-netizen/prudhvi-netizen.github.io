@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>After approval · Prudhvi Kolla</title><link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="consent.css"></head>
+<body><header><a href="../">Prudhvi Kolla</a><span>AI PRODUCT MANAGEMENT</span><a href="analysis.html#mix">Decision analysis ↗</a></header><main>
+<div class="hero"><div><small>RELEASE REVIEW &nbsp; / &nbsp; SIMULATION</small><h1>They said yes.<br>Then the ride changed.</h1><p>Should a booking assistant still submit the ride? Run the same events against two approval rules. No real bookings, payments or model calls.</p></div>
+<aside><small>SHIP DECISION</small><h2>Approve one revision.</h2><p>Invalidate approval after a material change. If the provider stops responding, check the booking status before trying again.</p></aside></div>
+<section><small>01 &nbsp; / &nbsp; REPLAY AN INCIDENT</small>
+<label>Scenario<select id="market"><option value="dubai">Dubai · Airport terminal changes</option><option value="berlin">Berlin · Passenger changes</option></select></label>
+<div class="row"><button id="stale">Replay a late edit</button><button class="alt" id="lost">Lost response</button><button class="alt" id="stop">Permission withdrawn</button><button class="alt" id="reset">Reset</button></div>
+<div class="pair" id="cards" aria-live="polite"></div>
+<div id="prompt"></div><details open><summary>Build your own sequence</summary><p>Each step applies to both designs. Reset before starting a different incident.</p><div class="row" id="controls"></div></details>
+<h3>Decision log</h3><div class="scroll"><table><thead><tr><th>Step</th><th>Event</th><th>Reusable approval</th><th>Revision check</th></tr></thead><tbody id="log"></tbody></table></div>
+<p><button id="save" class="alt">Download replay ↓</button></p></section>
+<section><small>02 &nbsp; / &nbsp; WHAT THE TEAM WOULD BUILD</small><h2>Make the release boundary explicit.</h2>
+<div class="pair"><article><h3>Engineering</h3><p>Bind approval to the customer, ride and immutable details. Recheck atomically at submission. Reuse a single request key for the same approved ride and reconcile unknown outcomes with the provider.</p></article><article><h3>Operations</h3><p>Monitor submissions with mismatched approval, duplicate bookings, unresolved timeouts and support contacts. Pause automation on any unauthorized submission. Route unresolved cases to a person.</p></article></div>
+<p>These are proposed requirements. The browser models one ride at a time, treats all edits as material and assumes the lost response followed a successful booking. There is no provider integration, concurrent execution or live incident evidence.</p>
+<p>Compare the customer experience <a href="dubai.html">in Dubai</a> and <a href="berlin.html">in Berlin</a>. Both studies use original, fictional examples. The reusable rule is a comparison design and makes no claim about either company’s implementation.</p></section>
+</main><footer>Independent prototype · Prudhvi Kolla</footer><script src="consent.js"></script><script src="incident.js"></script></body></html>

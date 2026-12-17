@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Confirmation study · Prudhvi Kolla</title><link rel="stylesheet" href="style.css"></head>
+<body><header><a href="../">Prudhvi Kolla</a><span>RESEARCH DESK</span><a href="dubai.html">Dubai</a><a href="berlin.html">Berlin</a></header><main>
+<h1>Did the highlight help?</h1><p>Compare final details alone with a screen that highlights what changed. Each person sees both designs. Use one first session per participant, with consent. Reports are processed in memory.</p>
+<label>Study<select id="market"><option value="dubai">Dubai · Rider</option><option value="berlin">Berlin · Coordinator</option></select></label>
+<div class="row"><label class="pick">Open session reports<input type="file" id="files" multiple accept=".json"></label><button id="example" class="alt">Try synthetic example</button><button id="clear" class="alt">Clear</button></div><p class="fine">Each selection replaces the previous set. Up to 200 files, 8 KiB each. Repeated sessions with the same ID count once. Different sessions by one person cannot be detected.</p>
+<section id="report"><small id="status" role="status">NO REPORTS LOADED</small>
+<div id="body" hidden><h2 id="title"></h2><div id="measures" class="metrics"></div><p id="result"></p><p id="paired"></p><p id="signals"></p>
+<p class="fine">Values read from final-only → highlighted. Each session includes one invalid and one valid draft per design. Time is the median across all decisions for that design, including interruptions. Local files are editable. Counts are exploratory.</p>
+<h2>When would this pay for itself?</h2>
+<p>Estimate a monthly break-even target using your own assumptions. Simulated task error rates are deliberately excluded from this calculation.</p>
+<div class="pair"><article>
+<label>Monthly design and support cost<input id="fixed" type="number" value="1200" min="0" max="1000000"></label>
+<label>Cost per wrong ride avoided<input id="wrong" type="number" value="30" min="1" max="100000"></label>
+<label>Extra valid rides corrected each month<input id="extra" type="number" value="60" min="0" max="1000000"></label>
+<label>Cost of one unnecessary correction<input id="cost" type="number" value="2" min="0" max="100000"></label></article>
+<aside><small>ILLUSTRATIVE ASSUMPTIONS</small><h2 id="target"></h2><p id="math"></p><p>Validate with actual recovery costs, contribution margin and drop-off before funding a rollout.</p></aside></div>
+<button id="download">Download analysis ↓</button></div></section>
+<p><a href="https://github.com/prudhvi-netizen/prudhvi-netizen.github.io/tree/main/ride-review">Research protocol and interview questions ↗</a></p></main>
+<script src="study.js"></script><script src="analysis.js"></script></body></html>

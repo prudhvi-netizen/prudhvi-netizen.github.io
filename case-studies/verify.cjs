@@ -12,5 +12,6 @@ for(const dir of dirs){
  execFileSync(process.execPath,[dir==='gateway'?'verify.cjs':'test.cjs'],{cwd:join(__dirname,dir),stdio:'inherit'})
 }
 execFileSync(process.execPath,[join(__dirname,'../release-atlas/test.cjs')],{stdio:'inherit'})
-console.log('All ten experiment suites passed.')
+execFileSync(process.execPath,[join(__dirname,'../ride-review/test.cjs')],{stdio:'inherit'})
+console.log('All portfolio checks passed.')
 

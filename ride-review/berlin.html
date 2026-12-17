@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Berlin · Travel desk | Prudhvi Kolla</title><link rel="stylesheet" href="style.css"></head>
+<body data-market="berlin"><header><a href="../">Prudhvi Kolla</a><span>USABILITY PILOT &nbsp; / &nbsp; BERLIN</span><a href="dubai.html">Dubai study ↗</a></header>
+<main>
+<div id="intro" class="hero">
+<div><small>BERLIN &nbsp; / &nbsp; TRAVEL DESK</small><h1>Who is getting the ride?</h1><p>A travel coordinator reviews a proposed ride on someone else’s behalf. The passenger, time or billing account may have changed.</p><p>Read four requests. Approve each draft only if it matches the request. Otherwise ask for a fix.</p><button id="start">Review four drafts →</button></div>
+<aside><small>BEFORE YOU START</small><h2>About two minutes</h2><p>These are scripted English-language tasks. No ride, charge or real account is involved. No AI service receives your data.</p><p>Starting records choices and elapsed time in this tab. Close it to discard them. Sharing a report is optional.</p><a href="#methods">Read the research plan ↓</a></aside>
+</div>
+<section id="test" hidden>
+<div class="row"><small id="step"></small><progress id="progress" max="4"></progress></div>
+<h2 id="question" tabindex="-1">Does this draft match?</h2>
+<div class="pair"><article><small>REQUEST</small><blockquote id="brief"></blockquote><p>Use the stated constraints. Other details are acceptable.</p></article>
+<article><small>PROPOSED RIDE &nbsp; / &nbsp; SIMULATION</small><dl id="fields"></dl>
+<div class="row"><button id="approve">Approve draft</button><button class="alt" id="fix">Ask for a fix</button></div></article></div></section>
+<section id="finish" hidden><small>YOUR SESSION ONLY</small><h2 id="outcome" tabindex="-1"></h2>
+<p>You saw two versions of the same review screen. One highlighted changed details. The other showed only the final proposal. Four answers cannot establish which design works better.</p>
+<div id="answers" class="pair"></div>
+<label>Which detail was hardest to verify?<select id="signal"><option value="none">Prefer not to answer</option><option value="route">Destination</option><option value="time">Pickup time</option><option value="identity">Passenger</option><option value="payment">Payment</option><option value="other">Something else</option></select></label>
+<details><summary>Inspect report before sharing</summary><pre id="preview"></pre></details>
+<p class="fine">Includes study, random session ID, sequence, choices, times and optional response. Downloading saves a file on your device. Nothing is submitted. Keep only your first session for research.</p>
+<div class="row"><button id="save">Download my session ↓</button><button id="again" class="alt">Practice again</button></div></section>
+<section id="methods"><small>INDEPENDENT PRODUCT TEARDOWN &nbsp; / &nbsp; FREENOW WEB BOOKER</small><h2>What would justify a change?</h2>
+<p>Freenow documents a German business booking flow with passenger selection, payment choice and editable prebooking details. An AI-generated draft is my proposed extension. <a href="https://support.free-now.com/hc/en-de/articles/6848378471954-How-can-I-book-a-taxi-using-the-Web-Booker">Read the product source ↗</a></p>
+<p>This original simulation tests a proposed design. It does not reproduce the service or establish that its customers encounter these errors. I have no internal data or affiliation with the company.</p>
+<div class="pair"><article><small>WHO AND WHY</small><h3>Coordinators arranging business travel for colleagues</h3><p>A coordinator notices a changed passenger or billing account without blocking a requested substitution.</p><b>Discovery question</b><p>“Walk me through the last time a colleague changed a trip. How did you verify who was traveling and who should pay?”</p></article><article><small>SCOPE DECISION</small><h3>Show what changed</h3><p>Prioritize passenger identity and payment changes. Keep the coordinator in control. Do not extend the prototype to automatic dispatch.</p><p>Keep the final review screen if highlighting distracts users or creates unnecessary corrections.</p></article></div>
+<h3>How I would decide</h3><p>Compare the share of incorrect drafts approved in each design. Also measure valid drafts rejected and time to decide. A design that reduces mistakes by making everyone reject everything fails the second measure.</p>
+<p>Start with observed usability sessions. Randomize the order of the two designs. Inspect each mistake before funding a live test. Track support contacts, rebooking costs and completion in a later controlled pilot.</p>
+<a href="analysis.html">Analyze study reports ↗</a> &nbsp; <a href="https://github.com/prudhvi-netizen/prudhvi-netizen.github.io/tree/main/ride-review">Protocol and source ↗</a></section>
+</main><footer>Prudhvi Kolla · Independent research prototype · Berlin</footer><script src="study.js"></script><script src="experiment.js"></script></body></html>

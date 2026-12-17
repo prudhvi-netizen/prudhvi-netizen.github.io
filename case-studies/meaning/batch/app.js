@@ -47,23 +47,27 @@ function run(text,title){
  filter='';$('miss').checked=false
  $('msg').textContent=title;$('report').hidden=false;draw()
 }
-$('sample').onclick=()=>{current=null;$('file').value='';run(sample,'Illustrative hand-written examples · 13 requests')}
+$('sample').onclick=()=>{current=null;$('gate').value='0.68';$('veto').checked=false;$('file').value='';run(sample,'Illustrative hand-written examples · 13 requests')}
 $('file').onchange=async e=>{
  const file=current=e.target.files[0]
  if(!file)return
  try{
   if(file.size>1e6)throw Error('File exceeds 1 MB')
-  const text=await file.text()
+  $('report').hidden=true
+  $('msg').textContent='Checking local file…'
+  const bytes=await file.arrayBuffer()
+  let text
+  try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes)}catch{throw Error('Save this CSV as UTF-8 and try again.')}
   if(current===file)run(text,'Local batch · '+file.name)
  }catch(err){if(current===file){$('msg').textContent=err.message;$('report').hidden=true}}
 }
 $('template').onclick=()=>save('sample.csv',sample)
 $('gate').oninput=$('veto').onchange=$('miss').onchange=draw
 $('reset').onclick=()=>{filter='';draw()}
-fetch('../meaning.bin').then(r=>r.arrayBuffer()).then(b=>{
+verifiedModel('../meaning.bin').then(b=>{
  classify=loadIndex(b)
  labels=JSON.parse(new TextDecoder().decode(b.slice(4,4+new DataView(b).getUint32(0,true)))).labels.concat('oos')
  $('labels').textContent=labels.join(', ')
  $('file').disabled=$('sample').disabled=false
  $('sample').click()
-}).catch(()=>{$('msg').textContent='Model unavailable. Reload to retry.'})
+}).catch(()=>{$('msg').textContent='Could not verify the model. Use HTTPS or localhost and reload. No predictions available.'})

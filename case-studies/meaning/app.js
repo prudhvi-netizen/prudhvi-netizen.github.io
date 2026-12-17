@@ -35,4 +35,4 @@ function replay(){
 el('gate').oninput=el('penalty').oninput=replay
 replay()
 el('matrix').innerHTML='<i class="ok"></i>'.repeat(501)+'<i class="skip"></i>'.repeat(498)+'<i class="bad"></i>'
-fetch('meaning.bin').then(r=>r.arrayBuffer()).then(bytes=>{classify=loadIndex(bytes);update()}).catch(()=>el('verdict').textContent='Model unavailable. Reload to retry.')
+verifiedModel('meaning.bin').then(bytes=>{classify=loadIndex(bytes);update()}).catch(()=>el('verdict').textContent='Could not verify the model. Use HTTPS or localhost and reload. No predictions available.')

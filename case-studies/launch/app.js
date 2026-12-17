@@ -12,13 +12,16 @@ function draw(){
  }).join('')+'</g></svg>'
  const diff=5500-r.cost
  el('reason').textContent=best?'This mix costs '+fmt(r.cost)+' units, '+fmt(Math.abs(diff))+(diff>=0?' below':' above')+' the full manual estimate.'+(params.slots<5500?' The team lacks capacity for full manual review.':''):'The smallest queue within the error limit still needs '+fmt(r.review)+' reviews. The diagram shows that scenario. Reduce pilot volume before relaxing the error limit.'
+ el('buffer').textContent=best?'At this setting, '+fmt(r.reviewSlack)+' review slots remain. '+(r.correct>r.errorSlack?'With review volume fixed, '+fmt(r.errorSlack+1)+' additional wrong routes would exceed the limit.':r.accepted?'The error limit covers every local suggestion.':'All requests go to people.'):'Even the smallest eligible queue exceeds capacity by '+fmt(extra)+' slots. Other thresholds may need more.'
  const cells=options.map(x=>[x.gap,x.correct,x.wrong,x.review,x.cost,x.reasons.join(' + ')||(x===best?'Lowest cost':'Fits')])
  el('rows').innerHTML=cells.map((a,i)=>'<tr class="'+(options[i]===best?'best':'')+'"><td>'+a.map(v=>typeof v==='number'?fmt(v):v).join('</td><td>')+'</td></tr>').join('')
  el('export').onclick=()=>{
- const msg=['# Launch review',el('decision').textContent,el('reason').textContent,'Available reviews / '+params.slots+' · Error limit / '+params.limit+' · Error cost / '+params.penalty,'Gap | Correct | Wrong | Review | Cost | Status','---|---|---|---|---|---',...cells.map(a=>a.join(' | ')),'Read-only pilot only. Validate on a fresh sample. No production savings measured.','https://prudhvi-netizen.github.io/case-studies/launch/']
+ const msg=['# Launch review',el('decision').textContent,el('reason').textContent,el('buffer').textContent,'Available reviews / '+params.slots+' · Error limit / '+params.limit+' · Error cost / '+params.penalty,'Gap | Correct | Wrong | Review | Cost | Status','---|---|---|---|---|---',...cells.map(a=>a.join(' | ')),'Read-only pilot only. Validate on a fresh sample. No production savings measured.','https://prudhvi-netizen.github.io/case-studies/launch/']
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([msg.join('\n')],{type:'text/plain'}));a.download='launch-review.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
  }
 }
 for(const id of ids)el(id).oninput=draw
-for(const [id,values] of Object.entries({reset:[2500,100,20],tight:[1600,100,20],risk:[4600,100,100]}))el(id).onclick=()=>{ids.forEach((n,i)=>el(n).value=values[i]);draw()}
+el('reset').onclick=()=>{ids.forEach((n,i)=>el(n).value=[2500,100,20][i]);draw()}
+el('tight').onclick=()=>{el('slots').value=1600;draw()}
+el('risk').onclick=()=>{el('penalty').value=100;draw()}
 draw()

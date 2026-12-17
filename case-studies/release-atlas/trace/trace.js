@@ -6,7 +6,7 @@ const testPath=p=>/(^|\/)(__tests__|tests?|spec)\/|[.-](spec|test)\.[cm]?[jt]sx?
 function scan(code){
  const tokens=(code.match(/\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\x60(?:\\[\s\S]|[^\x60\\])*\x60|[\w$]+|[^\s]/g)||[]).filter(s=>!/^\/[/*]/.test(s))
  const refs=new Set()
- let computed=0
+ let computed=0, external=0
  for(let i=0;i<tokens.length;i++){
   const t=tokens[i]
   if(tokens[i-1]==='.')continue
@@ -18,14 +18,16 @@ function scan(code){
    continue
   }
   if(/^\.{1,2}\//.test(value.slice(1)))refs.add(value.slice(1,-1))
+  else external++
  }
- return {refs,computed}
+ return {refs,computed,external}
 }
 function graph(files){
  const users=new Map([...files.keys()].map(p=>[p,new Set()]))
  const gaps=[]
  for(const [file,code] of files){
-  const {refs,computed}=scan(code)
+  const {refs,computed,external}=scan(code)
+  if(external)gaps.push({file,reason:external+' package or alias reference(s) outside the relative scan'})
   if(computed)gaps.push({file,reason:computed+' nonliteral import(s)'})
   for(const ref of refs){
    const parts=file.split('/').slice(0,-1)
@@ -35,8 +37,10 @@ function graph(files){
    }
    const base=parts.join('/')
    const candidates=[base,...extensions.flatMap(ext=>[base+ext,base+'/index'+ext])]
-   if(/\.jsx?$/.test(base))candidates.push(base.replace(/\.js/,'.ts'))
-   const hits=candidates.filter(x=>users.has(x))
+   const suffix=base.match(/\.(jsx?|[mc]js)$/)?.[1]
+   const substitutes={js:['ts','tsx'],jsx:['tsx'],mjs:['mts'],cjs:['cts']}
+   if(suffix)for(const ext of substitutes[suffix])candidates.push(base.slice(0,-suffix.length)+ext)
+   const hits=[...new Set(candidates)].filter(x=>users.has(x))
    if(hits.length!==1)gaps.push({file,ref,reason:hits.length?'ambiguous':'unresolved'})
    else users.get(hits[0]).add(file)
   }

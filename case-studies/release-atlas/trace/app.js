@@ -7,8 +7,8 @@ function render(start){
  const {files,edges,gaps}=report
  const tests=files.filter(x=>x.test)
  $('summary').textContent=(files.length-1)+' dependents · '+tests.length+' test candidates · '+gaps.length+' folder gaps'
- $('warn').textContent=gaps.length?'Review unresolved references below. The impact map may be incomplete.':''
- $('gaps').textContent=gaps.map(x=>[x.file,x.ref,x.reason].join(' ')).join('\n')||'No gaps detected by the scanner.'
+ $('warn').textContent=gaps.length?'Check unresolved imports and skipped packages or aliases below. The impact map may be incomplete.':''
+ $('gaps').textContent=gaps.map(x=>[x.file,x.ref,x.reason].join(' ')).join('\n')||'No gaps detected in scanned imports. Confirm coverage in CI.'
  const coords=new Map(),heights=[],nodes=files.slice(0,36)
  for(const {path,hops} of nodes){
   const row=heights[hops]||0

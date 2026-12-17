@@ -13,6 +13,7 @@ function loadIndex(bytes){
       let w='^'+word+'$'
       for(let j=0;j<w.length-2;j++)add('c'+w.slice(j,j+3),.35)
     })
+    if(!words.length)return {reason:'No words to classify'}
     const norm=Math.sqrt([...features.values()].reduce((a,b)=>a+b*b,0))||1
     const values=meta.bias.slice()
     for(let [key,weight] of features){
@@ -33,9 +34,18 @@ function loadIndex(bytes){
     }
     const [i,j]=values.map((_,i)=>i).sort((a,b)=>values[b]-values[a])
     const margin=values[i]-values[j]
-    const veto=/\b(?:not|never|no|without|unless|if|instead|except|but|or)\b|n['’]t\b/i.test(q)
+    const veto=/\b(?:not|never|no|dont|cannot|cant|wont|isnt|arent|wasnt|werent|shouldnt|wouldnt|couldnt|didnt|doesnt|do\s+n[’']?t|without|unless|if|instead|except|but|or)\b|n['’]t\b/i.test(q)
     return {candidate:meta.labels[i],runner:meta.labels[j],margin,veto,accepted:margin>=meta.threshold}
   }
   return classify
+}
+async function verifiedModel(url){
+  const response=await fetch(url,{cache:'no-cache'})
+  if(!response.ok)throw Error('Model download failed')
+  const bytes=await response.arrayBuffer()
+  const digest=await crypto.subtle.digest('SHA-256',bytes)
+  const hex=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')
+  if(hex!=='bbf206d26d0445d027e07e5a73dfc42a38299efce62775f1eb6af250f97087f7')throw Error('Model checksum mismatch')
+  return bytes
 }
 if(typeof module!=='undefined')module.exports=loadIndex

@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Better model, same launch decision · Prudhvi Kolla</title>
+<meta name="description" content="Train a banking classifier, compare it on an untouched internal split and decide whether to ship. Try both models locally.">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="compare.css"></head>
+<body><header><a href="../../../">Prudhvi Kolla</a><small>PRODUCT DECISION &nbsp; / &nbsp; 02</small><a href="../">Original study</a><a href="#live">Try both ↓</a></header>
+<main><div class="hero"><div><small>BANKING SUPPORT &nbsp; / &nbsp; MODEL COMPARISON</small><h1>Twice the precision. Still on hold.</h1>
+<p>Should a support team use a new classifier to suggest a queue for PIN changes, card declines and exchange rates? The new model made fewer mistakes overall. For transfer exceptions it made one more.</p>
+<a class="primary" href="#live">Compare the models ↓</a></div>
+<aside><small>INTERNAL HOLDOUT &nbsp; / &nbsp; 2,023 REQUESTS</small><h2>37.6% → 79.3%</h2>
+<p>Correct suggestions as a share of all suggestions</p>
+<div class="rail"><div class="before"></div></div><div class="legend">General assistant <span>35 of 93</span></div>
+<div class="rail"><div class="after"></div></div><div class="legend">Banking model <span>69 of 87</span></div>
+<p class="note">Exploratory fallback. No threshold met both selection requirements. No account access or customer deployment.</p></aside></div>
+<section id="live"><small>01 &nbsp; / &nbsp; LIVE COMPARISON</small><h2>Would you route this ticket?</h2>
+<p>Start with a blocked PIN. Then switch to a routine change. Both models run on your device. Use fictional text only. Never type a real PIN or account number.</p>
+<p id="state" role="status">Verifying model files…</p>
+<div id="demo" hidden><div class="controls" id="examples"></div>
+<label>Fictional support request<input id="query" type="text" maxlength="300" value="my pin is blocked" autocomplete="off" spellcheck="false"></label>
+<div class="pair" id="response" aria-live="polite"></div>
+<p class="note">The general model checks the gap between its top two topics. The banking model compares three independently trained scores against zero. These numbers have different scales. Neither is a probability. Examples were chosen after evaluation. No request is submitted.</p></div></section>
+<section><small>02 &nbsp; / &nbsp; DECISION RECORD</small><h2>What improved? What got worse?</h2>
+<label>Evaluation set<select id="split"><option value="holdout">Internal holdout · 2,023</option><option value="select">Threshold selection · 1,965</option><option value="public">Public replay · 3,080</option></select></label>
+<p id="context"></p><div class="scroll"><table><thead><tr><th>Measure</th><th>General</th><th>Banking</th><th>Requirement</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="takeaway" role="status"></p>
+<p class="note">Precision counts correct suggestions divided by all suggestions. Recovery counts correct suggestions divided by eligible requests. The 95% Wilson intervals describe sampling uncertainty under a binomial approximation. They do not account for repeated phrasing or domain shift.</p>
+<h3>Frequent mistakes on the selected split</h3><div class="pair" id="errors"></div>
+<p class="note">Source category → suggested queue. Each list shows up to six common confusions. Requests outside the three queues should go to a person even if the predicted topic sounds related.</p>
+<article><small>OPERATIONS &nbsp; / &nbsp; WHAT IF?</small><h3>How much staff time is at stake?</h3>
+<p>Compare the two models on the selected batch. Adjust the assumptions to match a support desk. These times are hypothetical.</p>
+<label>Seconds saved per correct suggestion <output id="gainV"></output><input id="gain" type="range" min="0" max="60" value="15"></label>
+<label>Seconds to correct a mistake <output id="repairV"></output><input id="repair" type="range" min="0" max="300" step="5" value="60"></label>
+<label>Extra minutes per transfer mistake <output id="extraV"></output><input id="extra" type="range" min="0" max="120" value="10"></label>
+<h3 id="minutes" aria-live="polite"></h3><p id="limit"></p>
+<p class="note">Each wrong suggestion incurs the correction time. Transfer mistakes also incur the extra time. Deferrals use manual triage as the reference. This excludes customer harm, deployment costs and queue delays. A time advantage cannot override the safety rule.</p></article><br>
+<button id="memo">Download decision memo ↓</button></section>
+<section><small>03 &nbsp; / &nbsp; THRESHOLD SELECTION</small><h2>Could a stricter cutoff save the pilot?</h2>
+<p>Before fitting, I set two conditions for choosing a threshold. At least 95% of suggestions must be correct. All six types of transfer exceptions must go to a person. None of the 41 tested cutoffs met both conditions.</p>
+<article><label>Explore the selection split only <output id="cut"></output><input type="range" min="0" max="40" value="30" id="slider"></label>
+<div class="tiles" id="stats"></div><p id="explain" aria-live="polite"></p></article>
+<p class="note">This slider cannot change the published holdout result. The <a href="https://github.com/prudhvi-netizen/prudhvi-netizen.github.io/blob/a5d2742019c226c337803f33c6d36f57511ca9b5/case-studies/bank-review/challenger/PLAN.md">plan committed before training</a> specified zero as the fallback for exploratory reporting. It also required at least 50% recovery for a pilot.</p></section>
+<section><small>04 &nbsp; / &nbsp; NEXT INVESTMENT</small><h2>Fund a clarification test first.</h2><div class="pair"><article><h3>Support operations</h3><p>Ask agents to distinguish routine rate inquiries from disputes about a rate already applied. Check whether they need different queues and record the time it takes to correct a misroute.</p></article><article><h3>Engineering and design</h3><p>Prototype a single question. “Are you checking a rate or asking about an existing transaction?” Offer human help immediately. Do not ask for account details.</p></article></div>
+<p>Keep manual triage. On fresh, separately labeled requests compare time to correct assignment, repeated contacts and abandonment. Hold if any transfer exception reaches a suggestion. The classifier cannot approve a banking action.</p>
+<details><summary>Data, model and limitations</summary><p>The BANKING77 training file contains 10,003 rows. After excluding 40 normalized text overlaps with CLINC150 or BANKING77 test, grouped hashing assigned 5,975 rows to training, 1,965 to selection and 2,023 to holdout. Three linear support vector classifiers use words, word pairs and character trigrams.</p><p>The official test has already informed the original case study, so it is a secondary check. All splits are public benchmark data. Scores are not measured agent productivity or customer impact.</p></details>
+<a href="https://github.com/prudhvi-netizen/prudhvi-netizen.github.io/tree/main/case-studies/bank-review/challenger">Training code, tests and reproduction instructions ↗</a></section>
+</main><footer>Independent study · Prudhvi Kolla · <a href="https://aclanthology.org/2020.nlp4convai-1.5/">BANKING77</a> · <a href="https://aclanthology.org/D19-1131/">CLINC150</a></footer>
+<script src="../../meaning/model.js"></script><script src="engine.js"></script><script src="report.js"></script><script src="app.js"></script></body></html>

@@ -8,7 +8,7 @@
 <h1>A blocked PIN isn’t a PIN change.</h1>
 <p>A support team wants faster triage. Can a general assistant reliably suggest the right queue for card declines, PIN changes and exchange rates?</p><a class="primary" href="#demo">Test the classifier ↓</a></div>
 <aside><small>RECOMMENDATION &nbsp; / &nbsp; HOLD</small><h2>98 of 154</h2><p>suggestions should have gone to manual review, even after limiting the model to three destinations.</p><div class="heroBar"><span></span></div><div class="legend"><span>56 correct</span><span>98 outside scope</span></div><p class="note">Measured on the full BANKING77 test split under the proposed routing rules. No bank integration.</p></aside></div>
-<section id="demo"><small>01 &nbsp; / &nbsp; LIVE MODEL</small><h2>Two requests. One prediction.</h2>
+<section><small>FOLLOW-UP STUDY</small><h2>Would a banking model do better?</h2><p>On 2,023 held-out requests, a specialist made 40 fewer mistakes overall and one more transfer mistake. Test both models and examine the trade-off.</p><a class="primary" href="challenger/">Compare the models →</a></section><section id="demo"><small>01 &nbsp; / &nbsp; LIVE MODEL</small><h2>Two requests. One prediction.</h2>
 <p>These examples are illustrative. Compare the score gap on a legitimate PIN change with the gap on a blocked PIN. The second request needs a different workflow.</p>
 <p id="load" role="status">Verifying the 121 KiB model…</p>
 <div id="play" hidden><div class="pair" id="samples"></div>

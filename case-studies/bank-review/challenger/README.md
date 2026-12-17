@@ -1,0 +1,34 @@
+# Banking support • Should we pilot queue suggestions?
+
+Prudhvi Kolla · [Run both models](https://prudhvi-netizen.github.io/case-studies/bank-review/challenger/) · [Protocol committed before fitting](https://github.com/prudhvi-netizen/prudhvi-netizen.github.io/blob/a5d2742019c226c337803f33c6d36f57511ca9b5/case-studies/bank-review/challenger/PLAN.md)
+
+**Keep manual triage.** In 2,023 held-out requests the specialist made 34 more correct suggestions and 40 fewer mistakes than the general model. Three transfer exceptions reached ordinary queues, up from two. A support lead would have to investigate those three before a pilot. No selection cutoff qualified. All specialist results use the exploratory fallback.
+
+## What to investigate
+
+Eight of 18 specialist errors were disputes about rates already applied to card payments or withdrawals. A question about an existing transaction might separate these from quote requests. Even perfectly deferring all eight would leave 69 correct out of 79 suggestions (87.3%). That falls short of 95%, and the transfer failures would remain. Test the distinction with agents before funding another model.
+
+The demo calculates the change in staff seconds as additional correct suggestions × seconds saved + avoided errors × correction seconds − additional transfer mistakes × extra seconds. At 15, 60 and 600 seconds respectively that gives 2,310 seconds on the holdout. The break-even transfer surcharge is 48.5 minutes. These inputs are assumptions. Measure them with blinded, timed review of the same ticket mix before making a business case.
+
+## Reproduce from the repository root
+
+Use Node.js 20+ and Python with NumPy 2.3.5 and scikit-learn 1.8.0 in a clean environment.
+
+```sh
+set -e
+d=$(mktemp -d)
+bank=https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/9d081458ff52e53cf7e848f414e6e9344e4e6696/banking_data
+curl -fsSL "$bank/train.csv" -o "$d/train.csv"
+curl -fsSL "$bank/test.csv" -o "$d/test.csv"
+curl -fsSL https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/data_full.json -o "$d/clinc.json"
+cd case-studies/bank-review/challenger
+OPENBLAS_NUM_THREADS=1 python train.py "$d/train.csv" "$d/test.csv" "$d/clinc.json"
+node test.cjs
+git diff --stat -- weights.json report.js
+```
+
+Training verifies source hashes and split disjointness, then compares Python scores to browser inference within 0.0001. Exact binary reproducibility may vary by platform. Run node case-studies/verify.cjs from the root for offline regression checks without training. Serve the repository root on localhost for Web Crypto.
+
+The general classifier uses its existing 0.68 margin and three mapped queues. The specialist uses three balanced one-vs-rest linear SVMs with binary TF-IDF features. Their scores are uncalibrated. A cutoff grid runs only on the selection split. Normalized text grouping cannot remove all near duplicates. The official test previously informed this project. No live banking data, customer research or measured financial returns are claimed.
+
+Data credit goes to [Casanueva et al., BANKING77](https://aclanthology.org/2020.nlp4convai-1.5/) and [Larson et al., CLINC150](https://aclanthology.org/D19-1131/). See the linked repositories in the reproduction commands for source terms. Independent portfolio project with AI assistance in implementation and analysis.

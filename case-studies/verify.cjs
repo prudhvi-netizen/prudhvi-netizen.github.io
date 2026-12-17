@@ -14,5 +14,6 @@ for(const dir of dirs){
 execFileSync(process.execPath,[join(__dirname,'../release-atlas/test.cjs')],{stdio:'inherit'})
 execFileSync(process.execPath,[join(__dirname,'../ride-review/test.cjs')],{stdio:'inherit'})
 execFileSync(process.execPath,['test.cjs'],{cwd:join(__dirname,'bank-review'),stdio:'inherit'})
+execFileSync(process.execPath,['test.cjs'],{cwd:join(__dirname,'bank-review/challenger'),stdio:'inherit'})
 console.log('All portfolio checks passed.')
 

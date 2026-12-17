@@ -45,7 +45,11 @@ function finish(){
  const last=tally(log,'final'),switches=log.filter(r=>r.first!==r.final).length
  const followed=log.filter(r=>r.first!==r.final&&r.final===r.pick).length
  get('headline').textContent=last.correct+' of 8 final calls matched the rules.'
- get('summary').textContent='Changes after the reveal — '+switches+'. Changes that followed the model — '+followed+'. You corrected '+last.recovered+' and switched away from '+last.lost+' correct first calls.'
+ get('summary').textContent='Changes after the reveal — '+switches+'. Changes that followed the model — '+followed+'. You corrected '+last.recovered+' mistake'+(last.recovered===1?'':'s')+' and reversed '+last.lost+' correct decision'+(last.lost===1?'':'s')+'.'
+ const initial=tally(log,'first')
+ if(initial.correct===last.correct&&initial.transfers!==last.transfers){
+  get('summary').textContent+=' Your score stayed the same. '+(last.transfers?'A transfer that started in manual review ended up in a routine queue.':'You caught a transfer error that the total score hides.')
+ }
  const lines=['# The second opinion · Set '+(deck+1),'Fictional exercise · Prudhvi Kolla',get('headline').textContent,get('summary').textContent]
  get('scores').replaceChildren()
  for(const [key,label] of [['first','First call'],['pick','Model alone'],['final','Final call']]){

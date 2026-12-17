@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One meaning, 1,000 phrasings · Prudhvi Kolla</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="../">← Product research</a><b>PRUDHVI KOLLA</b></header>
+<main><div class="intro"><small>01 &nbsp; / &nbsp; INTERACTIVE RESEARCH</small>
+<h1>One meaning,<br>1,000 phrasings.</h1>
+<p>Can a tiny model recognize what someone wants before a larger model reads the message? Compare two requests. Watch where it hesitates.</p></div>
+<section>
+<nav><button data-i="0">Weather</button><button data-i="1">Subscription</button><button data-i="2">Lost phone</button><button data-i="3">Negation</button><button data-i="4">Balance</button></nav>
+<div class="pair"><label>MESSAGE A<textarea id="a" maxlength="512" rows="3" spellcheck="false">What is the weather tomorrow?</textarea><span id="left"></span></label>
+<label>MESSAGE B<textarea id="b" maxlength="512" rows="3" spellcheck="false">Is it going to rain?</textarea><span id="right"></span></label></div>
+<div id="verdict" aria-live="polite">Loading the 121 KiB model…</div>
+<p class="fine">150 English categories · Local inference · No chat storage. A shared category can still involve different people, dates, plans or outcomes. No answer is reused.</p>
+</section>
+<small>02 &nbsp; / &nbsp; THE PRODUCT DECISION</small>
+<h2>When should we ask for help?</h2>
+<p>The model ranks topics. A larger gap between the top two scores favors a local suggestion. Change the required gap to replay the 5,500 held-out cases. The gap is not a probability.</p>
+<section><label for="gate">MINIMUM SCORE GAP &nbsp; <output id="gap">0.68</output></label>
+<input id="gate" type="range" min="0" max="8" value="4" step="1">
+<div class="scale"><span>More suggestions</span><span>More fallback</span></div>
+<div class="bar"><i id="green"></i><i id="red"></i></div>
+<div class="stats"><div><b id="correct"></b>Correct</div><div><b id="wrong"></b>Wrong</div><div><b id="pass"></b>Deferred</div></div>
+<p id="explain"></p>
+<label for="penalty">COST OF ONE WRONG ROUTE IN FALLBACK CALLS</label>
+<input id="penalty" type="range" min="1" max="100" value="20">
+<p id="economics"></p><div class="fine">Illustrative economics. Each local route replaces one fallback call. Local compute, verification and maintenance costs are excluded. The replay uses the raw model. The live comparison above adds an experimental wording check and stays at 0.68.</div></section>
+<small>03 &nbsp; / &nbsp; FAILURE ANALYSIS</small>
+<h2>One question, 1,000 variations</h2>
+<p>Ten openings × ten descriptions × ten endings. All ask about tomorrow’s weather in Boston. This is a controlled stress test. It does not represent 1,000 independent users.</p>
+<div class="grid" id="matrix" aria-label="501 correct, 498 deferred, 1 wrong"></div>
+<p class="fine">501 correct (green) · 498 deferred (gray) · 1 wrong (orange). Cells grouped by outcome. Weather ranked first 882 times.</p>
+<h2>Would I launch it?</h2>
+<p>Only as a suggestion in a monitored pilot. At the selected threshold, the classifier confused four calendar lookups with edits. The extra wording check removed 202 correct suggestions while preventing only one error on this test. It needs a separate evaluation on reversed requests.</p>
+<p>Start with read-only topics. Measure completed tasks, corrections and cost per successful task. A label never grants permission to take an action.</p>
+<footer><a href="https://github.com/prudhvi-netizen/llm-gateway/blob/main/MEANING.md">Research memo and replication ↗</a> · <a href="https://aclanthology.org/D19-1131/">Larson et al. (2019)</a> · <a href="https://github.com/clinc/oos-eval">CLINC150</a> / <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Model trained and compressed from the published data. AI-assisted independent project.</footer></main>
+<script src="model.js"></script><script src="app.js"></script></html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prudhvi Kolla | AI Product Management &amp; Engineering</title>
+<title>Prudhvi Kolla | AI Product Management | Agents &amp; Evaluation</title>
 <meta name="description" content="AI product portfolio by Prudhvi Kolla. Explore customer workflows, reproducible model evaluations and a support launch simulation.">
 <style>
 :root{
@@ -103,7 +103,7 @@ button.run{background:var(--accent);color:#fff;border:0;border-radius:8px;paddin
 :root[data-theme="dark"] button.run{color:#0d1513}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.run{color:#0d1513}}
 .scroll{overflow-x:auto}
-</style>
+.focus{color:var(--accent);font:600 13px var(--mono);letter-spacing:.055em;margin-bottom:16px}.launch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.scope{color:var(--muted);font-size:14px;margin:14px 0 0}.hero h1{max-width:820px}.hero{padding:50px 0 34px}#serviceTarget{width:100%;accent-color:var(--accent);margin:16px 0}#networkDots{display:flex;gap:8px;margin-bottom:12px}#networkDots i{height:16px;width:16px;border-radius:50%;background:var(--line);border:1px solid var(--muted)}#networkDots .met{background:var(--accent);border-color:var(--accent)}.launch summary{cursor:pointer;color:var(--accent)}@media(max-width:710px){.launch{grid-template-columns:1fr}.hero{padding-top:34px}}</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -116,29 +116,74 @@ button.run{background:var(--accent);color:#fff;border:0;border-radius:8px;paddin
 
 <main class="wrap">
 <div class="hero">
-  <h1>I build AI products and test when they’re ready to launch.</h1>
-  <p>I’m an AI engineer moving into product management. My work connects customer workflows, model evaluation and the cost of running a service. Based in Houston, TX.</p>
-  <div class="chips">
-    <span class="chip">RAG and hybrid search</span><span class="chip">Tool-calling agents</span><span class="chip">LLM evals</span>
-    <span class="chip">LLM platform</span><span class="chip">Data engineering</span><span class="chip">MS Data Science</span>
-  </div>
+  <div class="focus">AI PRODUCT MANAGEMENT &nbsp; / &nbsp; ENTERPRISE AI</div>
+  <h1>Which decisions should an AI agent make on its own?</h1>
+  <p>I’m Prudhvi Kolla. I build and evaluate AI prototypes for teams that need to control costs, catch mistakes and decide when a person should step in.</p>
+  <div class="chips"><span class="chip">United States, open to international relocation</span><span class="chip">Dubai · Berlin · London</span></div>
   <div class="btns">
-    <a class="btn primary" href="/case-studies/meaning/">Try the local intent model</a>
-    <a class="btn" href="/case-studies/release-atlas/">Try Release Atlas</a>
-    <a class="btn" href="/case-studies/">Product case studies</a>
-    <a class="btn" href="#demos">Engineering demos</a>
-    <a class="btn" href="https://github.com/prudhvi-netizen">GitHub</a>
+    <a class="btn primary" href="#decision">Review a launch decision</a>
+    <a class="btn" href="/case-studies/meaning/">Test the intent model</a>
+    <a class="btn" href="/case-studies/">All case studies</a>
     <a class="btn" href="https://www.linkedin.com/in/prudhvi-kolla">LinkedIn</a>
   </div>
 </div>
-
+<section id="decision">
+<div class="focus">01 &nbsp; / &nbsp; SUPPLY PLANNING · SIMULATION</div>
+<h2>Costs fell 22.3%. I’d still hold automatic ordering.</h2>
+<p class="lede">A planner needs to know whether stock will arrive before customers need it. Across ten simulated networks, a planning agent beat a simple reorder rule on both cost and demand filled. It missed the 95% service target in every network.</p>
+<div class="launch">
+<div class="card">
+<h3>Would you change the launch decision?</h3>
+<p>Move the service target to see how many simulated networks qualify. Each dot represents one network.</p>
+<label for="serviceTarget">Required fill rate &nbsp; <b id="targetValue">95%</b></label>
+<input type="range" id="serviceTarget" min="85" max="98" step="0.5" value="95">
+<div id="networkDots" aria-hidden="true"></div>
+<p id="gateText" aria-live="polite"></p>
+<details><summary>Inspect all ten runs</summary><div class="scroll"><table><thead><tr><th>Run</th><th>Baseline</th><th>Agent</th><th>Cost difference</th></tr></thead><tbody>
+<tr><td>1</td><td>69.47%</td><td>91.85%</td><td>−$66,816</td></tr>
+<tr><td>2</td><td>80.22%</td><td>90.51%</td><td>−$51,480</td></tr>
+<tr><td>3</td><td>78.18%</td><td>91.23%</td><td>−$56,138</td></tr>
+<tr><td>4</td><td>71.67%</td><td>91.24%</td><td>−$91,962</td></tr>
+<tr><td>5</td><td>72.60%</td><td>90.85%</td><td>−$76,327</td></tr>
+<tr><td>6</td><td>81.58%</td><td>90.63%</td><td>−$38,917</td></tr>
+<tr><td>7</td><td>78.45%</td><td>91.78%</td><td>−$52,457</td></tr>
+<tr><td>8</td><td>73.91%</td><td>88.03%</td><td>−$63,953</td></tr>
+<tr><td>9</td><td>70.00%</td><td>90.46%</td><td>−$74,097</td></tr>
+<tr><td>10</td><td>74.04%</td><td>91.44%</td><td>−$65,531</td></tr>
+</tbody></table></div></details></div>
+<div class="card"><h3>What I’d test with planners</h3><p>The current optimizer counts supply over the full planning period. A shipment on Friday can hide a stockout on Monday.</p>
+<p><b>First release</b> · Show a suggested order and its earliest uncovered date. Keep approval with the planner. Leave the service target unchanged.</p>
+<p><b>Next test</b> · Compare weekly stock constraints against the current approach on unseen demand. Measure early stockouts, fill rate, cost per unit served and planner overrides.</p>
+<div class="links"><a href="#demos" data-open="supply">Run the demo</a><a href="https://github.com/prudhvi-netizen/supply-chain-planning-agent/blob/535ab8736dc536a624172b1a0c7df572c7ee2300/reports/planning_eval.json">Source data</a></div></div></div>
+<p class="scope">Independent project · Scripted agent calls, ten seeds, 30 simulated scenarios per seed. Cost includes orders, inventory holding and lost margin. The proposed planner pilot has not run.</p>
+</section>
+<section id="tradeoffs"><div class="focus">02 &nbsp; / &nbsp; AI PLATFORM DECISIONS</div>
+<h2>Two places to spend less on AI</h2>
+<div class="launch">
+<div class="card"><h3>When should a small model defer?</h3><p>A 121 KiB classifier suggested a topic for 3,281 of 5,500 held-out messages. It made 90 errors, including four calendar lookups classified as edits.</p>
+<p><b>Decision</b> · Pilot read-only suggestions. Require confirmation for edits. Track the cost of corrections alongside avoided calls.</p><div class="links"><a href="/case-studies/meaning/">Compare two messages</a><a href="https://github.com/prudhvi-netizen/llm-gateway/blob/main/MEANING.md">Decision memo</a></div></div>
+<div class="card"><h3>Is reranking worth the wait?</h3><p>Adding document headings to keyword search matched the reranked system’s 94.7% recall in the top five on 57 questions. The benchmark measured 8 ms versus 134 ms per query.</p>
+<p><b>Decision</b> · Start with headings for browsing. Test reranking for single-answer tasks, where moving the right result to the top may matter more.</p><div class="links"><a href="#demos" data-open="research">Try retrieval</a><a href="https://github.com/prudhvi-netizen/deep-research-agent">Benchmark</a></div></div>
+</div></section>
+<script>
+(()=>{
+ const rates=[0.9185,0.9051,0.9123,0.9124,0.9085,0.9063,0.9178,0.8803,0.9046,0.9144],target=document.getElementById('serviceTarget')
+ function refreshGate(){
+ const t=Number(target.value),n=rates.filter(v=>v*100>=t).length
+ document.getElementById('targetValue').textContent=t+'%'
+ document.getElementById('networkDots').innerHTML=rates.map(v=>'<i class="'+(v*100>=t?'met':'')+'"></i>').join('')
+ document.getElementById('gateText').textContent=n+' of 10 meet the target. '+(n===10?'All clear this single test. Planner approval still applies.':'Keep planner approval. The weakest network filled 88.03% of demand.')
+ }
+ target.addEventListener('input',refreshGate);refreshGate()
+})()
+</script>
 <section id="projects">
   <h2>Projects</h2>
-  <p class="lede">Each project ships with tests, an evaluation and the numbers it produced, including the parts that did not work.</p>
+  <p class="lede">Independent prototypes and technical demos. Reported results come from benchmarks and simulations.</p>
   <div class="grid">
     <div class="card">
       <h3>AETHER: agent-run transfer agency</h3>
-      <p>Transfer-agency, fund-services and financial-crime platform where 100 AI agents do the work and people approve it. Every change goes through one gateway: propose, simulate, approve, authorize, record. Postgres row-level security, post-quantum TLS and ML-DSA signed evidence.</p>
+      <p>Transfer-agency, fund-services and financial-crime platform where 100 agent roles propose changes for human review. Every change goes through one gateway: propose, simulate, approve, authorize, record. Postgres row-level security, post-quantum TLS and ML-DSA signed evidence.</p>
       <div class="stat"><div><b>100</b><span>governed agents</span></div><div><b>124</b><span>red-team tests</span></div><div><b>12/12</b><span>findings closed</span></div></div>
       <div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL RLS</span><span class="tag">React</span><span class="tag">Post-quantum crypto</span></div>
       <div class="links"><a href="https://prudhvi-netizen.github.io/aether-platform/">Live demo</a><a href="https://github.com/prudhvi-netizen/aether-platform">Code</a><a href="https://github.com/prudhvi-netizen/aether-platform/tree/main/docs/screenshots">Screenshots</a></div>
@@ -153,14 +198,14 @@ button.run{background:var(--accent);color:#fff;border:0;border-radius:8px;paddin
     <div class="card">
       <h3>LLM gateway</h3>
       <p>OpenAI-compatible gateway: cost and latency routing, retries, fallbacks, circuit breakers, per-team limits and budgets, caching and PII redaction.</p>
-      <div class="stat"><div><b>100%</b><span>success in an outage</span></div><div><b>56.8%</b><span>calling one provider</span></div></div>
+      <div class="stat"><div><b>100%</b><span>success in a mock outage</span></div><div><b>56.8%</b><span>calling one provider</span></div></div>
       <div class="tags"><span class="tag">FastAPI</span><span class="tag">httpx</span><span class="tag">Prometheus</span><span class="tag">Docker</span></div>
       <div class="links"><a href="#demos" data-open="gateway">Live demo</a><a href="https://github.com/prudhvi-netizen/llm-gateway">Code</a></div>
     </div>
     <div class="card">
       <h3>Supply chain planning agent</h3>
       <p>Reads supplier emails, updates the network model, re-plans production and transfers with a linear program, simulates the plan and submits orders behind guardrails.</p>
-      <div class="stat"><div><b>22%</b><span>lower cost vs min-max</span></div><div><b>90.8%</b><span>fill rate vs 75.0%</span></div></div>
+      <div class="stat"><div><b>22%</b><span>lower simulated cost vs min-max</span></div><div><b>90.8%</b><span>fill rate vs 75.0%</span></div></div>
       <div class="tags"><span class="tag">Tool calling</span><span class="tag">SciPy HiGHS</span><span class="tag">Monte Carlo</span><span class="tag">Tracing</span></div>
       <div class="links"><a href="#demos" data-open="supply">Live demo</a><a href="https://github.com/prudhvi-netizen/supply-chain-planning-agent">Code</a></div>
     </div>
@@ -589,3 +634,4 @@ loadResearch();loadSupply();loadBench();runGateway();loadIntent();
 </script>
 </body>
 </html>
+

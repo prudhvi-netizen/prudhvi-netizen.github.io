@@ -1,4 +1,17 @@
-# Reproduce the portfolio checks
+# AI product experiments · Reliability and evidence
+
+**Project owner · [Prudhvi Kolla](https://prudhvi-netizen.github.io/)**  
+[Portfolio](https://prudhvi-netizen.github.io/#featured) · [All ten experiments](https://prudhvi-netizen.github.io/case-studies/) · [Test runner](verify.cjs)
+
+## What would change a launch decision?
+
+| Product | Decision today | Evidence needed to expand |
+| --- | --- | --- |
+| Release Atlas | Suggest tests to run first. Keep the full suite. | Replay historical failures. Compare time to first failure and count critical failures missed by the shortlist. |
+| Meaning | Suggest a topic and ask before taking action. | Evaluate unseen wording pairs with independent labels. Count reversed instructions and extra reviews separately. |
+| Launch Simulator | Start with a read-only pilot. At 1,600 reviews, hold the full rollout. | Measure rework and available review capacity across peak shifts. Reprice mistakes by severity before choosing a threshold. |
+
+## Run all ten suites
 
 From a checkout of this repository, run `node case-studies/verify.cjs` with Node 24. No installation, network access or API key is required. The command exits on the first failed suite. It checks the ten experiments locally. Run it again after any change.
 
@@ -13,3 +26,7 @@ The launch checks compare all nine rows with a frozen extract from the [evaluati
 The browser checks the model file against its expected SHA-256 digest before inference. Serve the site on HTTPS or localhost. A failed check disables model predictions. For a new model, rerun evaluation and review the expected counts and digest together.
 
 The remaining suites exercise retrieval policy choices, staffing, gateway replay, approval changes, stock allocation, queue ordering and farm selection. A passing suite checks specified behavior on fixtures. It cannot certify business outcomes, uptime or browser compatibility.
+
+## Project credits
+
+Prudhvi Kolla owns this independent portfolio. AI tools assisted with implementation, testing and analysis. The linked datasets, research and software retain their original attribution and licenses.

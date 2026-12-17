@@ -1,5 +1,8 @@
 # Search decision lab
 
+**Project owner · [Prudhvi Kolla](https://prudhvi-netizen.github.io/)**  
+[Open the experiment](https://prudhvi-netizen.github.io/case-studies/retrieval/) · [Review the checks and limitations](https://github.com/prudhvi-netizen/prudhvi-netizen.github.io/blob/main/case-studies/RELIABILITY.md)
+
 [Interactive benchmark](https://prudhvi-netizen.github.io/case-studies/retrieval/)
 
 Open index.html offline. Change the goal from browsing to early relevance. Lower the latency budget below 133.5 ms. Inspect the newly missed question q49 against BM25, then export the JSON record.

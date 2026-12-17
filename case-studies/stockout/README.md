@@ -1,5 +1,8 @@
 # When a month of stock arrives too late
 
+**Project owner · [Prudhvi Kolla](https://prudhvi-netizen.github.io/)**  
+[Open the experiment](https://prudhvi-netizen.github.io/case-studies/stockout/) · [Review the checks and limitations](https://github.com/prudhvi-netizen/prudhvi-netizen.github.io/blob/main/case-studies/RELIABILITY.md)
+
 [Try the simulator](https://prudhvi-netizen.github.io/case-studies/stockout/)
 
 The sample starts with 300 available units over four weeks and 300 units of demand. Ninety sales disappear before inventory arrives. The planner has $300 to buy emergency units. A 95% target requires $370. Try funding the target, then move 50 inbound units from week three to week one. This lets an operator compare paying for extra supply with renegotiating delivery dates.

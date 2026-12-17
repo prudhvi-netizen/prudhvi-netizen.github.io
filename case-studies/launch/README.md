@@ -1,5 +1,8 @@
 # When the model is cheap and review is scarce
 
+**Project owner · [Prudhvi Kolla](https://prudhvi-netizen.github.io/)**  
+[Open the experiment](https://prudhvi-netizen.github.io/case-studies/launch/) · [Review the checks and limitations](https://github.com/prudhvi-netizen/prudhvi-netizen.github.io/blob/main/case-studies/RELIABILITY.md)
+
 The product owner can vary the minimum score gap for a local assistant. Each deferred message consumes a review slot. A misroute consumes an assumed number of review-cost equivalents, which can include lost time or later remediation. Those later costs do not draw on the same shift's capacity. The candidate policies include nine score gaps and manual review.
 
 The [source table](https://github.com/prudhvi-netizen/llm-gateway/blob/9ccc29e1f00738587186daa4059baa73eea19e44/reports/meaning.json) records a single held-out split of 5,500 requests. These are measured counts, not a forecast. The economic model assumes perfect reviewers, no fixed charges and negligible local compute. Delay and unequal severity are excluded. Keep the original requests intact.

@@ -25,3 +25,30 @@ const {timeCase}=require('./engine')
 assert.deepEqual(timeCase(r.holdout,15,60,600),{net:2310,limit:2910})
 assert.equal(timeCase(r.holdout,15,60,2910).net,0)
 assert.equal(timeCase(r.public,15,60,600).limit,null)
+const policies=require('./policy'),audit=require('./audit')
+for(const [key,buckets] of Object.entries(audit)){
+ const ref=r[key].candidate
+ assert.equal(buckets.reduce((sum,b)=>sum+b.right+b.wrong,0),ref.issued)
+ for(const b of buckets)assert.equal(Object.values(b.errors).reduce((a,x)=>a+x,0),b.wrong)
+ for(let keep=0;keep<=100;keep+=5)for(let stop=0;stop<=100;stop+=5){
+  const rows=policies(buckets,ref.eligible,keep,stop)
+  assert.equal(new Set(rows.map(p=>p.choices.join())).size,27)
+  for(const p of rows){
+   assert.ok(p.transfers<=p.wrong&&p.asks<=ref.issued&&p.right<=ref.ok)
+   if(p.meets)assert.ok(p.precision>=.95-1e-10&&p.recovery>=.5-1e-10&&!p.transfers)
+  }
+  const direct=rows.find(p=>p.code===13)
+  assert.deepEqual([direct.right,direct.transfers,direct.precision],[ref.ok,ref.exceptions,ref.precision])
+  assert.equal(rows.find(p=>p.code===0).precision,null)
+ }
+}
+const hold=(a,b)=>policies(audit.holdout,72,a,b)
+assert.equal(hold(100,100)[0].asks,56)
+assert.equal(hold(100,100)[0].code,8)
+assert.equal(hold(80,100).find(x=>x.code===8).meets,true)
+assert.equal(hold(79,100).find(x=>x.code===8).meets,false)
+assert.equal(hold(100,99).some(p=>p.meets),false)
+assert.equal(hold(85,95).some(p=>p.meets),false)
+assert.equal(hold(100,100).find(x=>x.code===4).precision,45/56)
+assert.equal(policies(audit.select,82)[0].precision,45/47)
+console.log('35,721 policy scenarios checked across three samples.')

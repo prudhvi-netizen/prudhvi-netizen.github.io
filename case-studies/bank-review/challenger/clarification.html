@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>What is one question worth? · Prudhvi Kolla</title>
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="policy.css">
+</head><body>
+<header><a href="../../../">Prudhvi Kolla</a><small>BANKING SUPPORT / 03</small><a href="./">Model comparison</a><a href="#lab">Compare policies ↓</a></header>
+<main>
+<div class="hero"><div><small>PRODUCT EXPERIMENT / CUSTOMER EFFORT</small>
+<h1>What is one question worth?</h1>
+<p>A support lead could narrow the pilot to rates and PIN changes. That simple rule clears every target on one sample. On the next, it treats a transfer cancellation as a PIN change.</p>
+<a class="primary" href="#try">Try the proposed fix ↓</a></div>
+<aside><small>SAME RULE / DIFFERENT SAMPLE</small><h2>95.7% → 80.4%</h2>
+<p>Share of correct suggestions when card declines stay with people.</p>
+<div class="legend">Selection <span>45 correct / 47</span></div><div class="bar"><div class="first"></div></div>
+<div class="legend">Internal holdout <span>45 correct / 56</span></div><div class="bar"><div class="second"></div></div>
+<p class="note">Exploratory replay on previously examined BANKING77 splits. No customer trial.</p></aside></div>
+<section><small>01 / FAILURE ANALYSIS</small><h2>Where did the extra errors come from?</h2>
+<p>The same model suggested the same number of correct rate and PIN queues in total. The number of wrong suggestions rose from two to eleven. Eight were customers disputing rates already applied to a transaction.</p>
+<div class="scroll"><table><thead><tr><th>Suggested queue</th><th>Selection errors</th><th>Holdout errors</th><th>Of those, transfers</th></tr></thead><tbody>
+<tr><td>Rate quote</td><td>0 / 21</td><td>8 / 27</td><td>0</td></tr>
+<tr><td>PIN change</td><td>2 / 26</td><td>3 / 29</td><td>1</td></tr>
+<tr><td>Card decline</td><td>6 / 31</td><td>7 / 31</td><td>2</td></tr>
+</tbody></table></div>
+<p class="note">Each fraction counts errors among suggestions for that queue. The third row shows the queue excluded from the narrower pilot.</p>
+<p>Keeping all three queues and catching every rate error would still leave 10 wrong suggestions out of 79. At 87.3% precision, that falls short of the 95% target.</p></section>
+<section id="try"><small>02 / INTERACTION PROTOTYPE</small><h2>Give the customer a way out.</h2>
+<p>Try a disputed rate, then try a transfer that the model mistook for a PIN request. These are illustrative scenarios. No personal information is needed.</p>
+<label>Suggested queue <select id="topic"><option>Rate quote</option><option>PIN change</option><option>Card decline</option></select></label>
+<article class="chat"><p id="quote"></p><h3 id="question"></h3><div class="controls" id="options"></div><p role="status" id="result"></p></article>
+<p class="note">The prototype tests wording and fallback behavior. It does not run the classifier or send a ticket. A silent, uncertain or negative reply should return to manual triage.</p></section>
+<section id="lab"><small>03 / POLICY COMPARISON</small><h2>How many people have to answer?</h2>
+<p>For each suggested queue, choose between a person, a direct suggestion or a confirmation question. That gives 27 policies. Requests without a model suggestion always stay with people.</p>
+<label>Replay sample <select id="sample"><option value="holdout">Internal holdout · 2,023</option><option value="select">Selection · 1,965</option><option value="public">Public replay · 3,080</option></select></label>
+<article>
+<div class="controls"><button id="perfect">Perfect answers</button><button id="stress">Imperfect answers</button></div>
+<p>These sliders apply only to queues that ask a question. They describe hypothetical customer behavior.</p>
+<label>Correct suggestions retained <output id="kept"></output><input id="retain" type="range" min="0" max="100" value="100"></label>
+<label>Wrong suggestions stopped <output id="stopped"></output><input id="catchRate" type="range" min="0" max="100" value="100"></label>
+<div id="decision" role="status"></div>
+</article>
+<p>Each policy needs at least 95% precision, recovery of at least half the eligible requests and zero transfer exceptions suggested. The table puts qualifying scenarios first, then minimizes questions and favors more correct suggestions.</p>
+<div class="scroll" tabindex="0" aria-label="Policy comparison"><table><thead><tr><th>Rates</th><th>PIN</th><th>Card</th><th>Asked</th><th>Precision</th><th>Recovery</th><th>Transfers</th><th>Targets</th></tr></thead><tbody id="policies"></tbody></table></div>
+<p class="note">Green rows meet the numerical conditions under your assumptions. “Human” suppresses the suggestion. “Ask” keeps a share of correct suggestions and stops a share of errors. Fractional transfers are expected counts. A nonzero expected count fails the rule. Values shown are rounded after evaluation.</p>
+<button id="export">Export 27 policies as CSV ↓</button>
+</section>
+<section><small>04 / INVESTMENT DECISION</small><h2>Test the wording before a pilot.</h2>
+<p>Even with perfect replies on the holdout, the least demanding qualifying policy asks 56 questions and returns card declines to a person. It must preserve at least 36 of 45 correct suggestions to meet the recovery floor. A single mistaken confirmation on the transfer cancellation breaks the safety rule.</p>
+<div class="pair"><article><h3>First, test comprehension</h3><p>Give participants fictional tasks in random order. Include a rate quote, a disputed charge, a blocked PIN and a canceled transfer. Record the first answer, time to answer, requests for help and abandonment. Ask participants what they thought would happen next.</p></article>
+<article><h3>Then, test routing in shadow</h3><p>Freeze one policy before collecting fresh requests. Have two reviewers independently label the intended queue and resolve disagreements. Keep routing manual. Stop on any transfer error and preserve the original request for authorized review under the study’s privacy rules.</p></article></div>
+<p>Compare time to correct assignment against manual triage, including time spent answering and correcting. Report abandonment separately. A perfect simulation cannot establish safety in production.</p>
+<details><summary>Methods and evidence</summary><p>The original banking model used a fallback score of zero after all 41 thresholds failed selection. This analysis reuses its suggestions. It assumes uniform retention and interception across prompted queues, with no additional classification after an answer. Actual behavior may vary by queue, language and accessibility needs. All three samples have been seen. This is an exploratory design exercise.</p>
+<a href="audit.js">Queue counts and error categories</a> · <a href="https://github.com/prudhvi-netizen/prudhvi-netizen.github.io/tree/main/case-studies/bank-review/challenger">Code and reproduction steps</a></details></section>
+</main><footer>Independent study · Prudhvi Kolla · <a href="https://aclanthology.org/2020.nlp4convai-1.5/">BANKING77 dataset</a></footer>
+<script src="report.js"></script><script src="audit.js"></script><script src="policy.js"></script><script src="interaction.js"></script>
+</body></html>

@@ -48,3 +48,4 @@ for split,part in groups.items():
     for row,scores in zip(part,winners):row['check']=scores.tolist()
 data=dict(fit=len(rows),excluded=len(train)-len(rows)-len(groups['select'])-len(groups['holdout']),groups=groups)
 subprocess.run(['node','evaluate.cjs'],input=pack(data),text=True,check=True)
+subprocess.run(["node","clarify.cjs"],input=pack(data),text=True,check=True)

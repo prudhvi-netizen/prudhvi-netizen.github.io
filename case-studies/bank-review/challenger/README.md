@@ -32,3 +32,13 @@ Training verifies source hashes and split disjointness, then compares Python sco
 The general classifier uses its existing 0.68 margin and three mapped queues. The specialist uses three balanced one-vs-rest linear SVMs with binary TF-IDF features. Their scores are uncalibrated. A cutoff grid runs only on the selection split. Normalized text grouping cannot remove all near duplicates. The official test previously informed this project. No live banking data, customer research or measured financial returns are claimed.
 
 Data credit goes to [Casanueva et al., BANKING77](https://aclanthology.org/2020.nlp4convai-1.5/) and [Larson et al., CLINC150](https://aclanthology.org/D19-1131/). See the linked repositories in the reproduction commands for source terms. Independent portfolio project with AI assistance in implementation and analysis.
+
+## [What is one question worth?](https://prudhvi-netizen.github.io/case-studies/bank-review/challenger/clarification.html)
+
+This follow-up was designed after reading the holdout. Running train.py also regenerates audit.js via clarify.cjs, using the exact same inference and comparing queue totals to report.js. The three buckets are ordered as rate quote, PIN change and card decline. Transfer errors are a subset of wrong suggestions.
+
+The simulator enumerates Human, Direct and Ask for each bucket. Asking costs one prompt per issued suggestion. Given a retention rate k and interception rate c, the remaining counts for that bucket are k × correct, (1 − c) × wrong and (1 − c) × transfer errors. Unanswered requests return to manual review. Deferrals never add new correct suggestions. Precision is undefined for zero suggestions. Comparisons use integer hundredths of expected counts before rounding. Passing a scenario cannot authorize a release.
+
+The two-queue direct policy scores 45/47 on selection and 45/56 on holdout. The perfect-answer bound asks 27 rate and 29 PIN questions on holdout. It suppresses the 31 card suggestions. At 80% retention it recovers 36/72 eligible requests. At 79% it misses the recovery target. Even a 1% false confirmation rate leaves positive expected transfer errors for any prompted queue containing such mistakes. The imperfect preset (85% retention and 95% interception) is illustrative. No customer responses were observed.
+
+The offline suite checks 27 policies × 21 retention levels × 21 interception levels × 3 splits. The CSV uses full precision fractions and blank cells for undefined precision.

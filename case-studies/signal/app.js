@@ -52,7 +52,7 @@ function graph(){
 }
 function save(name,type,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('override').innerHTML=[0,1,2,3,4,5].map(i=>'<option value="'+i+'">'+label(i)+'</option>').join('');
-$('record').onclick=()=>{logs.push([$('query').value,label(choice),label(+$('override').value)]);$('history').textContent=logs.length+' reviews recorded for this session. Last decision: '+logs.at(-1)[2]+'. Included in the downloaded memo.'};
+$('record').onclick=()=>{logs.push([$('query').value,label(choice),label(+$('override').value)]);$('history').textContent=logs.length+(logs.length===1?' review':' reviews')+' recorded for this session. Last decision: '+logs.at(-1)[2]+'. Included in the downloaded memo.'};
 $('query').oninput=()=>trace();$('analyze').onclick=()=>trace();
 $('failure').onclick=()=>loadTicket((hard.find(bad)||hard[0]).text);
 ['event','double','partial','mix'].forEach((id,i)=>$(id).onclick=()=>loadTicket(samples[i]));
@@ -63,3 +63,21 @@ $('reset').onclick=()=>{$('threshold').value=40;$('review').value=50;$('wrong').
 $('save').onclick=()=>save('signal-decision.txt','text/plain',['SIGNAL / RELEASE DECISION','Synthetic exercise · Prudhvi Kolla',memo,'Assumed review cost: ₹'+$('review').value+' / Wrong queue: ₹'+$('wrong').value,'Reviewer rationale', $('note').value,'Challenge errors',...hard.filter(bad).map(x=>x.text+' | expected '+label(x.label)+' | proposed '+label(x.p)),'Session reviews: message | model | reviewer',...logs.map(l=>l.join(' | ')),'Shadow test: obtain fresh independent labels and check handling time, accuracy and unresolved cases before enabling suggestions.'].join('\n\n'));
 $('csv').onclick=()=>save('signal-evaluation.csv','text/csv',['set,message,expected,proposed,similarity,threshold',...[current.rows,hard].flatMap((group,k)=>group.map(x=>[k?'challenge':'development',x.text,label(x.label),label(x.p),x.m[0].score,t].map(s=>JSON.stringify(s)).join(',')))].join('\n'));
 $('query').value=samples[0];update();trace()
+
+function compareStudy(){
+ const cost=$('expense'),routine=$('owner').selectedIndex===1;
+ const out=$('contrast');out.replaceChildren();
+ if(!cost.value||!cost.validity.valid){$('takeaway').textContent='Use a whole number between 1 and 100,000.';return}
+ const options=researchRows.map(([name,t,sent,errors,routedRefund])=>{
+ const wrong=errors-Number(routine&&routedRefund);
+ return [name,fmt(t),sent,wrong,(12-sent)*50+wrong*cost.valueAsNumber]
+ });
+ options.push(['Review all','—',0,0,600]);
+ const min=Math.min(...options.map(o=>o[4]));
+ for(const row of options){const tr=out.insertRow();if(row[4]===min)tr.style.background='#e6f3dc';row.forEach((v,i)=>tr.insertCell().textContent=i===4?money(v):v)}
+ $('takeaway').textContent='Lowest cost: '+options.filter(o=>o[4]===min).map(o=>o[0]).join(' and ')+' at '+money(min)+'. '+(routine?'Only the label changed. Confirm ownership with operations before changing the benchmark.':'The original labels require escalation. A lower cost alone cannot authorize automatic routing.')
+}
+$('expense').oninput=compareStudy;$('owner').onchange=compareStudy;compareStudy()
+
+$('denial').onclick=()=>loadTicket('I never approved a new IPO mandate');
+$('neutral').onclick=()=>loadTicket('I recently approved a new IPO mandate');

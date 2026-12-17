@@ -1,0 +1,146 @@
+[
+  {
+    "base": "I requested a refund for the shirt",
+    "denial": "I never requested a refund for the shirt",
+    "control": "I recently requested a refund for the shirt",
+    "expected": [
+      0,
+      5,
+      0
+    ],
+    "methods": [
+      {
+        "votes": [
+          0,
+          5,
+          5
+        ],
+        "scores": [
+          0.42649587479001566,
+          0.3496315284424793,
+          0.3496315284424793
+        ]
+      },
+      {
+        "votes": [
+          5,
+          5,
+          5
+        ],
+        "scores": [
+          0.3975519417521555,
+          0.3618001916128954,
+          0.345182966564447
+        ]
+      },
+      {
+        "votes": [
+          0,
+          5,
+          5
+        ],
+        "scores": [
+          0.4120239082710856,
+          0.35571586002768735,
+          0.3474072475034632
+        ]
+      }
+    ]
+  },
+  {
+    "base": "I approved a new IPO mandate",
+    "denial": "I never approved a new IPO mandate",
+    "control": "I recently approved a new IPO mandate",
+    "expected": [
+      2,
+      5,
+      2
+    ],
+    "methods": [
+      {
+        "votes": [
+          2,
+          2,
+          2
+        ],
+        "scores": [
+          0.4909051222685595,
+          0.40923733920245964,
+          0.40923733920245964
+        ]
+      },
+      {
+        "votes": [
+          5,
+          5,
+          5
+        ],
+        "scores": [
+          0.34069933857430473,
+          0.3122567546432067,
+          0.29360832122010366
+        ]
+      },
+      {
+        "votes": [
+          2,
+          5,
+          5
+        ],
+        "scores": [
+          0.4158022304214321,
+          0.36074704692283316,
+          0.3514228302112816
+        ]
+      }
+    ]
+  },
+  {
+    "base": "I changed my salary bank account",
+    "denial": "I never changed my salary bank account",
+    "control": "I recently changed my salary bank account",
+    "expected": [
+      3,
+      5,
+      3
+    ],
+    "methods": [
+      {
+        "votes": [
+          3,
+          3,
+          3
+        ],
+        "scores": [
+          0.7827913948108739,
+          0.6477990482839733,
+          0.6477990482839733
+        ]
+      },
+      {
+        "votes": [
+          3,
+          3,
+          3
+        ],
+        "scores": [
+          0.6939509648557433,
+          0.5783043455987675,
+          0.6027573500821244
+        ]
+      },
+      {
+        "votes": [
+          3,
+          3,
+          3
+        ],
+        "scores": [
+          0.7383711798333086,
+          0.6130516969413704,
+          0.6252781991830488
+        ]
+      }
+    ]
+  }
+]

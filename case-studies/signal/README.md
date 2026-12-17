@@ -36,3 +36,16 @@ Run a blind comparison of this baseline, multilingual retrieval and an existing 
 ## Local use
 
 Open index.html with its two JavaScript files in the same folder. Run `node verify.cjs` to reproduce the threshold sweep. Input is processed locally. Use fictional examples because downloaded notes include session reviews.
+
+
+## Research supplement · Prudhvi Kolla
+
+[Manuscript](Signal.pdf) · [IEEEtran source](Signal.tex) · [Prediction ledger](predictions.csv) · [Sensitivity data](results.json) · [Paired probes](pairs.json) · [Neutral controls](controls.json)
+
+Run `node verify.cjs` and `node research.cjs --check` from this directory. The second command rebuilds the comparisons in memory and checks them against the published outputs. Running without --check regenerates the files. No external packages or hosted inference are required. The paper is an independent technical manuscript. Its PDF was separately typeset. The LaTeX version requires IEEEtran.
+
+The simulator uses the word model. The research panel compares three separately selected policies. Its price control holds the cutoffs fixed. The price arrays in results.json instead reselect the cutoff at each price. Each array records misroute cost, threshold, number routed, errors and total cost, in that order. The final panel's alternative refund owner changes only the displayed evaluation.
+
+The prediction ledger uses one-based IDs within each split in engine.js. Queue codes are 0 partial refunds, 1 repeat payments, 2 modified bids, 3 payout destinations, 4 deposit matching and 5 human review. Each reference deletion rebuilds document frequencies and keeps the original cutoff. Each development deletion reselects the cutoff on the remaining 34 messages. Deterministic synthetic checks cannot support population estimates.
+
+The three denial controls distinguish responding to an unfamiliar word from responding to a change in meaning. The labels express a hypothetical escalation policy. They are open to dispute. Do not use these examples as a future blind test set.

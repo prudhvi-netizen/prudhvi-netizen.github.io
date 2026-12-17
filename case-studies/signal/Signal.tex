@@ -1,0 +1,95 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\title{The Cost of Abstention in Support Ticket Routing: A Controlled Study of Lexical Retrieval}
+\author{\IEEEauthorblockN{Prudhvi Kolla}\IEEEauthorblockA{Independent Researcher\\Houston, TX, USA}}
+\maketitle
+\begin{abstract}When a customer denies requesting a refund, recognizing the word ``refund'' can send the complaint to the wrong team. This study compares three lexical routing rules under a fixed cost of human review. Thresholds selected on 35 constructed requests reduced modeled cost on those requests. On 12 challenge cases, all three rules cost more than manual triage. A controlled substitution showed that the word model assigned identical scores to denials and neutral statements in three contexts. A change in one ownership rule also reversed the economic ranking. The findings identify two distinct problems for a pilot, namely sensitivity to meaning and ambiguity in queue ownership.\end{abstract}
+\begin{IEEEkeywords}Selective classification, text retrieval, human review, intent detection.\end{IEEEkeywords}
+\section{Introduction}
+A support system can recognize the subject of a message and still choose the wrong destination. Consider a shopper who asks why a shirt was refunded without permission. A team that handles delays may know how to locate a payment. It may have no authority to investigate an action the shopper denies initiating.
+
+The decision to reject uncertain predictions has a long history in pattern recognition \cite{p1}. In selective classification, the error rate among accepted predictions must be read alongside the share accepted \cite{p2}. An application that rejects every input avoids automatic mistakes by assigning the entire task to people.
+
+Here the decision is whether to permit direct assignment to a queue. The experiment asks how costs change on difficult messages, whether the classifier reacts to intent rather than word overlap, and whether the decision survives a plausible alternative labeling policy.
+
+The quantity of interest is the total cost of a queue policy on a fixed batch. A lower error count is insufficient when it is achieved by declining most requests. Conversely, routing every ticket ignores the cost of passing a sensitive inquiry to an inappropriate desk.
+
+\section{Prior Work}
+Salton and Buckley examined how term weights affect retrieval \cite{p3}. The present comparison holds the ranking rule fixed and changes the units that carry weight. Larson et al. treated requests outside a supported set of intents as an explicit evaluation problem \cite{p4}. Accordingly, a manual label is available even when a message resembles one of the supported categories.
+
+Behavioral evaluation can reveal failures hidden by aggregate accuracy \cite{p5}. The controlled substitutions in Section V follow this approach. Work on learning to defer models expert decisions directly \cite{p6}. Here the reviewer is assumed correct, a simplification examined below.
+
+\section{Materials and Method}
+\subsection{Records and assignment}
+The Signal simulator \cite{p7} contains 20 fictional reference messages, four for each of five issues. The issues concern partial refunds, repeated payments, revised bids, redemption destinations and deposit matching. The 35 development messages include five per issue and ten requiring review. The 12 challenge messages include eight assigned to an issue and four requiring review. None came from customers.
+
+The challenge messages were already visible when the comparison was designed. Their labels were excluded from the threshold search. They form a diagnostic set, with no claim to independence from the design process.
+
+\subsection{Representation}
+The word rule takes distinct lowercase alphabetic tokens after removal of common words and a limited terminal-s rule. The character rule takes distinct three-character sequences after lowercasing, normalizing separators and padding the string with spaces. For feature j, let d denote the number of reference messages containing it. A present feature receives the weight
+
+\begin{equation}w_j=1+\ln(21/(1+d_j)).\end{equation}
+Each method computes cosine similarity to every reference. The blend averages the two similarities per reference before taking the maximum within a queue. An assignment requires a top score at least equal to the cutoff and a lead of at least 0.06 over the second queue. The scores have no probability interpretation.
+
+\subsection{Operating point}
+Each method searches 101 cutoffs from zero to one in steps of 0.01. If R requests are reviewed and W are incorrectly routed, the assumed cost in rupees is
+
+\begin{equation}C=50R+400W.\end{equation}
+Ties favor fewer errors and then a higher cutoff. Correct automatic decisions incur zero incremental cost. The error charge includes rework.
+
+\section{Results}
+\begin{table}[!t]\caption{Development and challenge results}\centering\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{cccccc}\hline
+Rule & Cutoff & Dev. cost & Routed & Wrong & Cost\\\hline
+Word & 0.40 & 1,150 & 7 & 2 & 1,050\\
+Character & 0.46 & 1,550 & 4 & 1 & 800\\
+Blend & 0.38 & 1,150 & 8 & 2 & 1,000\\
+Manual & --- & 1,750 & 0 & 0 & 600\\
+\hline\end{tabular}\end{table}
+Table I gives development cost for 35 messages. The final three columns refer only to the 12 challenge cases. All costs are in INR. The word rule routed 12 development messages without an error. On the challenge cases, its five reviews cost INR 250 and two errors cost INR 800. Relative to reviewing each set in full, the apparent INR 600 saving became an INR 450 excess. The sets differ in size and composition.
+
+The two word errors involved an unrequested refund and a repeated scan of an event ticket. The character rule deferred the event ticket. It also deferred three messages the word rule routed correctly. Its lower error count came with a decline in coverage from seven to four cases. At the fixed word cutoff, the break-even error cost is INR 175 because seven reviews are displaced by two errors.
+
+\begin{figure}[!t]\centering\footnotesize\begin{tabular}{lrr}
+Word & \rule{126.00000000000001pt}{6pt} & +450 INR\\
+Character & \rule{56.00000000000001pt}{6pt} & +200 INR\\
+Blend & \rule{112.00000000000001pt}{6pt} & +400 INR\\
+\end{tabular}\caption{Fixed-cutoff cost relative to manual review on 12 cases.}\end{figure}
+Across the entire cutoff grid, the largest number routed with zero challenge errors was one for each method. None met the illustrative requirement to route at least six with zero observed errors. This retrospective sweep serves as a diagnostic. It was not used to replace the selected cutoffs.
+
+\section{Controlled Substitutions}
+Nine pairs examined denial, surface changes and rewording. All methods preserved the correct queue across the three surface pairs. All deferred the second message in each rewording pair, including a Hindi phrase in Latin script. These cases were constructed after the initial inspection. They cannot measure multilingual performance.
+
+For the three denial pairs, an additional control replaced ``never'' with ``recently'' at the same position. The intended action was to review a denial and retain the ordinary queue for the neutral statement.
+
+For example, ``I approved a new IPO mandate'' was compared with ``I never approved a new IPO mandate'' and ``I recently approved a new IPO mandate.'' The first and third statements were assigned to the bid queue by convention. An explicit denial required investigation. The three contexts are probes of this convention, not estimates of the prevalence of unauthorized activity.
+
+\begin{table}[!t]\caption{Word similarity under controlled insertion}\centering\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{cccc}\hline
+Subject & Base & Never & Recently\\\hline
+Shirt refund & 0.4265 & 0.3496 & 0.3496\\
+Bid approval & 0.4909 & 0.4092 & 0.4092\\
+Bank change & 0.7828 & 0.6478 & 0.6478\\
+\hline\end{tabular}\end{table}
+Neither inserted word occurred in the reference vocabulary. Each increased the query norm by the same amount and contributed zero to every dot product. Consequently the score vectors were identical. The word rule deferred the refund denial, but it also deferred the neutral control. In the other two cases both versions were routed. No scalar cutoff can separate identical scores. The character and blended rules produced different scores but the same action for each denial and its control.
+
+\section{Sensitivity and Discussion}
+\subsection{Reference dependence}
+Removing one reference at a time and recomputing weights at fixed cutoffs changed 8, 16 and 8 decisions out of 240 comparisons for word, character and blend, respectively. The same 12 messages were reused in 20 runs. Leaving out one development message at a time changed the selected character cutoff over a range of 0.29 to 0.48. The word cutoff varied only from 0.40 to 0.41.
+
+\subsection{Ownership and cost}
+All methods sent the unrequested refund to the refund team. Suppose that team owns the investigation. Changing only this label reduces costs to INR 650, 400 and 600, respectively. Character retrieval then costs less than manual review. The exercise changes accountability, not predictive ability. The original labels remain in the released data.
+
+\section{Conclusion}
+A rollout requires an agreed escalation policy and fresh labels. A pilot should log predictions without redirecting tickets, obtain two independent judgments per request and measure reviewer delay and disagreement. The present study omits human errors, integration costs and customer harm. It supports retaining manual routing pending that evaluation.
+
+\begin{thebibliography}{00}
+\bibitem{p1}\href{https://doi.org/10.1109/TIT.1970.1054406}{C. K. Chow, ``On optimum recognition error and reject tradeoff,'' IEEE Trans. Inf. Theory, 1970.}
+\bibitem{p2}\href{https://papers.nips.cc/paper\_files/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html}{Y. Geifman and R. El-Yaniv, ``Selective classification for deep neural networks,'' in Proc. NeurIPS, 2017.}
+\bibitem{p3}\href{https://doi.org/10.1016/0306-4573(88)90021-0}{G. Salton and C. Buckley, ``Term-weighting approaches in automatic text retrieval,'' Inf. Process. Manage., 1988.}
+\bibitem{p4}\href{https://aclanthology.org/D19-1131/}{S. Larson et al., ``An evaluation dataset for intent classification and out-of-scope prediction,'' in Proc. EMNLP-IJCNLP, 2019.}
+\bibitem{p5}\href{https://aclanthology.org/2020.acl-main.442/}{M. T. Ribeiro et al., ``Beyond accuracy: Behavioral testing of NLP models with CheckList,'' in Proc. ACL, 2020.}
+\bibitem{p6}\href{https://proceedings.mlr.press/v119/mozannar20b.html}{H. Mozannar and D. Sontag, ``Consistent estimators for learning to defer to an expert,'' in Proc. ICML, 2020, pp. 7076--7087.}
+\bibitem{p7}\href{https://github.com/prudhvi-netizen/prudhvi-netizen.github.io/tree/main/case-studies/signal}{P. Kolla, ``Signal: Routing simulator and replication data,'' 2026.}
+\end{thebibliography}
+\end{document}

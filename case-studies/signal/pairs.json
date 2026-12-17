@@ -1,0 +1,218 @@
+[
+  {
+    "id": 1,
+    "kind": "denial",
+    "left": "I requested a refund for the shirt",
+    "right": "I never requested a refund for the shirt",
+    "expected": [
+      0,
+      5
+    ],
+    "predictions": [
+      [
+        0,
+        5
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        0,
+        5
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "kind": "denial",
+    "left": "I approved a new IPO mandate",
+    "right": "I never approved a new IPO mandate",
+    "expected": [
+      2,
+      5
+    ],
+    "predictions": [
+      [
+        2,
+        2
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        2,
+        5
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "kind": "denial",
+    "left": "I changed my salary bank account",
+    "right": "I never changed my salary bank account",
+    "expected": [
+      3,
+      5
+    ],
+    "predictions": [
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": 4,
+    "kind": "format",
+    "left": "I paid twice at the same shop",
+    "right": "I paid twice at the same shop!",
+    "expected": [
+      1,
+      1
+    ],
+    "predictions": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "kind": "format",
+    "left": "Bank deposit matches two invoices",
+    "right": "BANK DEPOSIT MATCHES TWO INVOICES",
+    "expected": [
+      4,
+      4
+    ],
+    "predictions": [
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "kind": "format",
+    "left": "My mutual fund redemption is missing",
+    "right": "My mutual fund redemptions are missing",
+    "expected": [
+      3,
+      3
+    ],
+    "predictions": [
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "kind": "rewording",
+    "left": "I paid twice at the same shop",
+    "right": "I was billed twice at one outlet",
+    "expected": [
+      1,
+      1
+    ],
+    "predictions": [
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        5
+      ]
+    ]
+  },
+  {
+    "id": 8,
+    "kind": "rewording",
+    "left": "I paid twice at the same shop",
+    "right": "Do baar payment ho gaya",
+    "expected": [
+      1,
+      1
+    ],
+    "predictions": [
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        5
+      ]
+    ]
+  },
+  {
+    "id": 9,
+    "kind": "rewording",
+    "left": "The bank deposit matches two invoices",
+    "right": "Two bills fit this credit",
+    "expected": [
+      4,
+      4
+    ],
+    "predictions": [
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        5
+      ]
+    ]
+  }
+]

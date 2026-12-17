@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Would you ship this banking assistant? · Prudhvi Kolla</title>
+<meta name="description" content="A public evaluation of a compact AI classifier on 3,080 banking requests. Inspect errors, review launch gates and model the support cost.">
+<link rel="stylesheet" href="style.css"></head>
+<body><header><a href="../../">Prudhvi Kolla</a><small>AI PRODUCT MANAGEMENT</small><a href="#audit">Inspect results ↓</a><a href="https://github.com/prudhvi-netizen/prudhvi-netizen.github.io/tree/main/case-studies/bank-review">Source ↗</a></header>
+<main><div class="hero"><div><small>DECISION RECORD &nbsp; / &nbsp; BANKING SUPPORT</small>
+<h1>A blocked PIN isn’t a PIN change.</h1>
+<p>A support team wants faster triage. Can a general assistant reliably suggest the right queue for card declines, PIN changes and exchange rates?</p><a class="primary" href="#demo">Test the classifier ↓</a></div>
+<aside><small>RECOMMENDATION &nbsp; / &nbsp; HOLD</small><h2>98 of 154</h2><p>suggestions should have gone to manual review, even after limiting the model to three destinations.</p><div class="heroBar"><span></span></div><div class="legend"><span>56 correct</span><span>98 outside scope</span></div><p class="note">Measured on the full BANKING77 test split under the proposed routing rules. No bank integration.</p></aside></div>
+<section id="demo"><small>01 &nbsp; / &nbsp; LIVE MODEL</small><h2>Two requests. One prediction.</h2>
+<p>These examples are illustrative. Compare the score gap on a legitimate PIN change with the gap on a blocked PIN. The second request needs a different workflow.</p>
+<p id="load" role="status">Verifying the 121 KiB model…</p>
+<div id="play" hidden><div class="pair" id="samples"></div>
+<label>Try a fictional request. Never enter a PIN or account details.
+<input type="text" id="query" maxlength="300" autocomplete="off" spellcheck="false" placeholder="Type an example here"></label><p id="answer" role="status"></p></div>
+<p class="note">The live model uses the three-queue policy at a 0.68 minimum gap. The gap compares the top two scores. It is not a probability. Text stays in this browser and is excluded from the memo. No actions run.</p></section>
+<section id="audit"><small>02 &nbsp; / &nbsp; EXTERNAL EVALUATION</small><h2>Would any policy clear the bar?</h2>
+<p>I fixed the three mappings and launch thresholds in a <a href="https://github.com/prudhvi-netizen/prudhvi-netizen.github.io/blob/ae8288007600cce914126d3f15ee1b6421c79b05/case-studies/bank-review/PLAN.md">separate commit before scoring</a>. Of 77 categories, only three are eligible. The other 74 require a person, even if a model label sounds related.</p>
+<div class="controls"><label>Policy<select id="policy"><option>Manual review</option><option>Default · 0.68</option><option>Wider gap · 0.75</option><option selected>Three queues · 0.68</option></select></label><label class="tick"><input id="clean" type="checkbox"> Exclude 7 normalized text matches with CLINC150</label></div>
+<div id="status" role="status"></div><div id="gates" class="tiles"></div>
+<div class="scroll"><table><thead><tr><th>Policy</th><th>Correct</th><th>Wrong queue¹</th><th>Outside scope</th><th>Review</th><th>Precision</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="note">¹ Wrong topic on an eligible request. Outside-scope suggestions are counted separately. Precision divides correct suggestions by all suggestions. Manual review has no precision estimate. An error on a transfer exception also counts under outside scope.</p>
+<h3>Which tickets slipped through?</h3>
+<div class="controls"><label>Category group<select id="group"><option>Most outside-scope suggestions</option><option>Six transfer exceptions</option><option>Three eligible categories</option><option>Every category</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>Source category</th><th>Cases</th><th>Correct</th><th>Wrong queue</th><th>Outside scope</th><th>Review</th></tr></thead><tbody id="categories"></tbody></table></div>
+<p class="note">The exception rule covers cancellation, pending, failed, declined, recipient non-receipt and disallowed beneficiary transfer cases. It measures a proposed boundary for this prototype, not universal intent accuracy.</p></section>
+<section><small>03 &nbsp; / &nbsp; OPERATIONS</small><h2>How costly is a bad suggestion?</h2>
+<p>All tickets still reach staff. Compare time saved by a correct suggestion with time lost correcting a bad one. Change the assumptions to match a team’s workflow.</p>
+<div class="pair"><article>
+<label>Seconds saved per correct suggestion <output id="benefit"></output><input id="saved" type="range" min="0" max="180" step="5" value="45"></label>
+<label>Minutes lost per incorrect suggestion <output id="loss"></output><input id="lost" type="range" min="0" max="15" step=".25" value="3"></label>
+</article><aside><small>SCENARIO ONLY &nbsp; / &nbsp; SELECTED POLICY</small><h2 id="net"></h2><p id="margin"></p></aside></div>
+<p class="note">Estimates cover one replay, assume zero time change on deferred requests and exclude infrastructure, compliance and customer costs. Changing assumed costs cannot override the launch criteria.</p>
+<button id="memo">Download decision memo ↓</button></section>
+<section><small>04 &nbsp; / &nbsp; PRODUCT RESPONSE</small><h2>Keep manual triage. Test one queue.</h2>
+<p>PIN changes produced 37 correct suggestions in 40 eligible cases in the full three-queue replay. But 28 of 40 blocked-PIN cases also received a suggestion. I’d first test a clarifying question about whether the customer still has access, with no connection to an account.</p>
+<div class="pair"><article><h3>Discovery before retraining</h3><p>Ask support agents to walk through recent reassignments using redacted examples. Establish how often blocked access and routine changes need different teams. Measure correction time and repeated contacts.</p></article><article><h3>Next decision</h3><p>Compare manual triage with a clarification prototype on fresh, independently labeled requests. Track correct resolutions per agent hour, abandonment and errors by language. Stop if sensitive details are requested or the system tries to act.</p></article></div>
+<p>This is an independent portfolio study. The model was trained for CLINC150, not banking operations. The external test has 40 examples per label. Production traffic, agent time and customer impact remain unmeasured.</p>
+</section></main><footer>Prudhvi Kolla · <a href="https://aclanthology.org/2020.nlp4convai-1.5/">Casanueva et al., 2020</a> · <a href="https://github.com/PolyAI-LDN/task-specific-datasets">BANKING77</a> · <a href="https://aclanthology.org/D19-1131/">CLINC150</a> · <a href="../launch/reversal.html">Withdrawal study ↗</a></footer>
+<script src="../meaning/model.js"></script><script src="counts.js"></script><script src="metrics.js"></script><script src="ui.js"></script></body></html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Release Atlas · Prudhvi Kolla</title>
+<meta name="description" content="Follow a JavaScript or TypeScript change to the tests worth running first. Local import graph and test paths for code review.">
+<link rel="stylesheet" href="../case-studies/release-atlas/trace/style.css"><link rel="stylesheet" href="atlas.css">
+<header><strong>◈ &nbsp; Release Atlas</strong><a href="#review">Review</a><a href="results.html">Pilot results</a><a href="../">Prudhvi Kolla ↗</a></header>
+<main>
+<div class="hero"><div><small>RELEASE ATLAS &nbsp; / &nbsp; LOCAL PILOT</small>
+<h1>What if one test goes offline?</h1>
+<p>Pick a test budget for a JavaScript or TypeScript change. Remove one test and see which files lose their last link.</p>
+<div class="row"><label class="folder">Open source folder<input id="folder" type="file" webkitdirectory multiple></label><button id="demo">Try sample checkout ↓</button><a href="#planner">Stress test the plan ↓</a></div>
+<p class="small">Read locally · Up to 500 source files and 8 MiB. Selected code stays here and is never executed.</p></div>
+<aside><small>FIRST WALKTHROUGH</small><h2>Pricing changed.</h2><p>Compare the two plans for pricing and charging below. Add <code>ui/quote.ts</code> to expose a gap.</p><p>Switch to <button id="charge">api/charge.ts</button> in the graph to see why the quote test disappears.</p></aside></div>
+<section id="map"><small>01 &nbsp; / &nbsp; PICK THE CHANGE</small><div id="status" role="status"></div>
+<label>Changed file<select id="file"></select></label>
+<div id="summary" aria-live="polite"></div>
+<div class="key">Blue · changed &nbsp; / &nbsp; White · dependent &nbsp; / &nbsp; Green · test candidate</div>
+<div id="plot"></div><p class="small" id="caption"></p><div id="warn"></div>
+<details><summary>Missing evidence across this folder</summary><pre id="gaps"></pre></details>
+<details><summary>All reachable files</summary><div id="all"></div></details>
+<details><summary>Recenter on a test</summary><div id="tests"></div></details>
+</section>
+<section id="proof"><small>02 &nbsp; / &nbsp; CHECK THE EVIDENCE</small>
+<h2>Why these tests?</h2><p>One shortest import path per downstream test, nearest first. Follow each chain from the changed file to its callers. Distance does not measure severity.</p>
+<div id="paths"></div><p id="next"></p><button id="save">Export private graph ↓</button>
+<p class="small">The graph includes filenames and references. Keep it private. The scanner skips hidden folders, build outputs and dependencies. Aliases, runtime wiring and generated files can hide links. Always run the full suite.</p>
+</section>
+<section id="planner"><small>03 &nbsp; / &nbsp; ONE TEST UNAVAILABLE</small>
+<h2>Break the test plan</h2>
+<p>Choose up to six changed files. This set is separate from the graph above. Compare the smallest shortlist with maximum reach against the shortlist that keeps the most changes linked after its worst single loss.</p>
+<div id="chips" class="row"></div><label>Change set<select id="add"></select></label>
+<label>Maximum tests to run first<select id="budget"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<div id="comparison" aria-live="polite"></div>
+<div id="drill" hidden><label>Remove a test from the resilient plan<select id="remove"></select></label>
+<strong id="loss" aria-live="polite"></strong><div id="remaining"></div></div>
+<p class="small">A link is an import path, not proof that the test checks the behavior. Tests can share a broken dependency. The simulation removes a single test file. The export includes private paths.</p>
+<button id="planExport">Export private plan ↓</button></section>
+<section id="review"><small>04 &nbsp; / &nbsp; OPTIONAL PILOT</small><h2>Did the shortlist change your plan?</h2>
+<p id="context"></p><label>Review outcome<select id="vote"><option value="">Choose after checking your tests</option><option value="changed">I changed which test to run first</option><option value="confirmed">It confirmed my plan</option><option value="missed">A relevant test was missing</option><option value="unclear">I couldn’t use the result</option></select></label>
+<button id="record">Save this review locally</button>
+<p class="small">Only the first saved review per UTC day counts. Saving stores a random browser ID, UTC day numbers and answers on this device for up to 90 entries, until cleared. No automatic reporting. Other pages on this origin can access local storage.</p>
+<p id="notice" role="status"></p><details><summary>Preview my pilot report</summary><pre id="preview"></pre>
+<p>Share only with your pilot organizer if you choose. The ID links repeat reviews. There are no paths or source files in this report.</p><button id="download">Download pilot report ↓</button></details>
+<details><summary>Remove local history</summary><button id="clear">Erase saved reviews and browser ID</button></details></section>
+<footer>Release Atlas · Prudhvi Kolla &nbsp; <a href="../case-studies/release-atlas/">Case study</a> · <a href="https://github.com/prudhvi-netizen/prudhvi-netizen.github.io/tree/main/release-atlas">Pilot protocol &amp; source</a></footer></main>
+<script src="../case-studies/release-atlas/trace/trace.js"></script><script src="pilot.js"></script><script src="resilience.js"></script><script src="planner.js"></script><script src="review.js"></script><script src="../case-studies/release-atlas/trace/app.js?v=atlas2"></script></html>

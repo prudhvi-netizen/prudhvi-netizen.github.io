@@ -1,11 +1,11 @@
 'use strict'
 const $=id=>document.getElementById(id)
-let g,report,version=0
+let g,report,version=0,localFolder=false
 function render(start){
  $('file').value=start
  report=impact(g,start)
  const {files,edges,gaps}=report
- const tests=files.filter(x=>x.test)
+ const tests=files.filter(x=>x.test&&x.hops>0)
  $('summary').textContent=(files.length-1)+' dependents · '+tests.length+' test candidates · '+gaps.length+' folder gaps'
  $('warn').textContent=gaps.length?'Check unresolved imports and skipped packages or aliases below. The impact map may be incomplete.':''
  $('gaps').textContent=gaps.map(x=>[x.file,x.ref,x.reason].join(' ')).join('\n')||'No gaps detected in scanned imports. Confirm coverage in CI.'
@@ -52,9 +52,11 @@ function render(start){
   }))
   if(!list.length)$(id).textContent='No linked tests found. Confirm coverage manually.'
  }
+ if(typeof reviewPaths==="function")reviewPaths(report,localFolder)
 }
 function load(files,title,start){
  g=graph(files)
+ localFolder=title==="Local folder"
  $('file').replaceChildren(...[...files.keys()].sort().map(p=>new Option(p,p)))
  $('status').textContent=title+' · '+files.size+' source files'
  render(start||[...g.users].sort((a,b)=>b[1].size-a[1].size)[0][0])

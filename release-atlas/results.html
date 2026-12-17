@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Release Atlas · Pilot results · Prudhvi Kolla</title>
+<link rel="stylesheet" href="../case-studies/release-atlas/trace/style.css"><link rel="stylesheet" href="atlas.css">
+<header><strong>◈ &nbsp; Release Atlas</strong><a href="./">← Open workspace</a><a href="../">Prudhvi Kolla ↗</a></header>
+<main><h1>Did reviewers come back?</h1>
+<p>Combine voluntary pilot reports on this device. No reports are preloaded. Each browser profile contributes once, even when several snapshots are selected.</p>
+<section><div class="row"><label class="folder">Choose pilot reports<input id="files" type="file" accept=".json" multiple></label><button id="sample">Explore synthetic example</button><button id="reset">Clear</button></div>
+<p class="small">Select all reports together. Up to 200 files of 8 KiB each. A new selection replaces the previous one. Files stay in memory on this page.</p>
+<h2 id="state" role="status">No reports loaded</h2><div id="metrics" class="metrics"></div><p id="action"></p></section>
+<section><small>HOW TO INTERPRET THE COUNTS</small><h2>Seven full days to return</h2>
+<p>A return means a second saved review on UTC days 1–7 after the first. Only profiles with seven complete follow-up days enter the denominator. An early export can miss later activity. Collect a final snapshot after the window closes.</p>
+<p>“Plan changed” uses the first answer. “Missing test” counts profiles reporting at least one omission. A changed plan can still be a poor decision. Check failures against full CI.</p>
+<p>These are self-reports from participating browsers. Devices can be shared, reset or replaced. Reports can be edited. The tool cannot measure unique people, visitors or unreported activity.</p></section>
+<a href="https://github.com/prudhvi-netizen/prudhvi-netizen.github.io/tree/main/release-atlas">Read the pilot protocol ↗</a></main>
+<script src="pilot.js"></script><script src="results.js"></script></html>

@@ -23,3 +23,21 @@ for(const o of decide(params).options){
  if(o.review)assert.equal(decide({...edge,slots:o.review-1}).extra,1)
 }
 console.log('Verified boundary conditions, slack and invalid inputs')
+const {stats,model}=require('./snapshot'),project=require('./shift')
+assert.equal(require('node:crypto').createHash('sha256').update(require('node:fs').readFileSync(require('node:path').join(__dirname,'../meaning/meaning.bin'))).digest('hex'),model)
+const fixture=project(stats,1000,2500,10,35)
+assert.deepEqual(fixture.policies.map(x=>[x.reviews,x.wrong,x.action]),[[2219,90,16],[2425,89,16],[2369,72,14],[2305,74,0]])
+assert.equal(fixture.pick.name,'Action review')
+assert.equal(project(stats,2000,2500,10,35).needed,2967)
+assert.equal(project(stats,1000,2500,20,2).pick.name,'Wider gap')
+let scenarios=0
+for(let u=0;u<=5500;u+=50)for(let c=0;c<=5500;c+=250)for(const l of [0,10,20,65])for(const w of [1,35,100]){
+ const {pick,needed,policies}=project(stats,u,c,l,w)
+ assert.equal(!!pick,needed<=c)
+ for(const p of policies){
+  assert(p.action<=p.wrong&&p.reviews+p.wrong<=5500.000001)
+  if(!p.reasons.length)assert(pick.cost<=p.cost)
+ }
+ scenarios++
+}
+console.log(scenarios,'mix and staffing scenarios verified')

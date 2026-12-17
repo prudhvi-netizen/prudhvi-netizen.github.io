@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Should we ship the filter? · Prudhvi Kolla</title>
+<meta name="description" content="A product decision based on 5,500 intent classification requests. Compare four routing policies, human review costs and errors under a changing traffic mix.">
+<link rel="stylesheet" href="review.css"></head>
+<body><header><a href="../../">Prudhvi Kolla</a><span>AI PRODUCT MANAGEMENT</span><a href="../meaning/batch/">Try the model ↗</a></header>
+<main>
+<div class="lead"><div><small>LAUNCH REVIEW &nbsp; / &nbsp; INTENT ROUTING</small>
+<h1>Should we ship the filter?</h1>
+<p>“Don’t call my mom” can score highly as a request to make a call. A wording filter catches that example. What happens when we turn it on for everyone?</p>
+<a href="#lab" class="cta">Make the launch decision ↓</a></div>
+<aside><small>MEASURED &nbsp; / &nbsp; 5,500 REQUESTS</small>
+<strong>206</strong> extra human reviews<br><strong>1</strong> wrong suggestion prevented
+<p>My call is to hold the blanket filter. Test a narrower review rule in shadow mode while keeping human confirmation for every action.</p></aside></div>
+<section><small>01 &nbsp; / &nbsp; THE EVIDENCE</small><h2>Where the extra work goes</h2>
+<p>On the same 5,500 requests, the filter withheld 205 correct suggestions and one wrong one. A narrower rule sends every proposed call, text or calendar update to a person. That adds 86 reviews and removes 16 wrong suggestions.</p>
+<div class="fixed"><div><b>Wording filter</b><div class="strip"><i></i><i></i></div>205 correct · 1 wrong</div><div><b>Action review</b><div class="strip"><i></i><i></i></div>70 correct · 16 wrong</div></div>
+<p class="note">Each bar shows previously accepted suggestions sent to review. Blue marks correct suggestions and orange marks wrong ones. Both bars use the same scale.</p>
+<p><b>What could invalidate the finding?</b> I chose the three categories after looking at mistakes. The rule removes wrong suggestions for those categories by withholding every suggestion in them. Other risky actions remain. The next test needs fresh data.</p></section>
+<section id="lab"><small>02 &nbsp; / &nbsp; DECISION LAB</small><h2>What if unfamiliar requests surge?</h2>
+<p>Keep volume at 5,500. Set the number of unsupported requests and the limits a support team can live with. Pick a scenario or move the controls.</p>
+<div class="actions"><button id="base">Benchmark mix</button><button id="shock">2,000 unsupported</button><button id="cheap">Lower cost, allow 20 action errors</button></div>
+<div class="panel"><div id="inputs">
+<label>Unsupported requests <output id="u"></output><input type="range" id="unknown" min="0" max="5500" step="50" value="1000"></label>
+<label>Review slots <output id="c"></output><input type="range" id="capacity" min="0" max="5500" step="25" value="2500"></label>
+<label>Allowed action errors <output id="l"></output><input type="range" id="limit" min="0" max="65" value="10"></label>
+<label>Cost per action error <output id="w"></output><input type="range" id="weight" min="1" max="100" value="35"></label>
+</div><aside aria-live="polite"><small id="mode"></small><h2 id="verdict"></h2><p id="why"></p><button id="save">Download decision memo ↓</button></aside></div>
+<div class="scroll"><table><thead><tr><th>Policy</th><th>Reviews</th><th>Wrong</th><th>Action errors</th><th>Cost units</th><th>Decision</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">Action errors are a subset of wrong suggestions. No action executes here. One human review costs one unit, an ordinary wrong suggestion costs ten. The slider sets the total cost of a wrong suggestion in the three action categories. Reviews are assumed perfect. The cheapest policy meeting both limits wins.</p>
+<details><summary>How the projection works</summary><p>Measured rates come from 4,500 supported requests and 1,000 unsupported requests. For each group, multiply the observed rate by the new group size, then add the two estimates. This assumes no change in language or difficulty within each group. Fractional counts are expectations. Decisions use unrounded numbers. Error limits constrain averages and offer no guarantee for a particular shift.</p></details></section>
+<section><small>03 &nbsp; / &nbsp; ERROR ANALYSIS</small><h2>Which mistakes survive?</h2>
+<label>Inspect benchmark policy <select id="inspect"></select></label><p id="description"></p><div class="errors" id="errors"></div>
+<p class="note">Up to five frequent mistakes per group on the original benchmark. The left label is the expected topic. The right is the model suggestion. “oos” means the request falls outside the 150 supported topics.</p></section>
+<section><small>04 &nbsp; / &nbsp; PILOT PLAN</small><h2>What would earn a rollout?</h2>
+<p>Freeze the policies before sampling new traffic. Start with read-only suggestions in shadow mode. Have two reviewers label the same requests without seeing model predictions. Resolve disagreements before scoring. Sample both unfamiliar requests and instructions that reverse an action.</p>
+<p>Track correct resolutions per reviewer hour, error severity, repeat contacts and the peak queue. Pause on any unconfirmed write or breached staffing limit. Keep the existing human workflow available. A benchmark alone cannot establish customer impact.</p>
+<a href="./">Compare nine thresholds ↗</a> &nbsp; <a href="https://github.com/prudhvi-netizen/prudhvi-netizen.github.io/tree/main/case-studies/launch">Reproduce the analysis ↗</a></section>
+</main><footer>Independent study by Prudhvi Kolla · <a href="https://aclanthology.org/D19-1131/">Larson et al., 2019</a> · <a href="https://github.com/clinc/oos-eval">CLINC150</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></footer>
+<script src="snapshot.js"></script><script src="shift.js"></script><script src="review.js"></script></body></html>

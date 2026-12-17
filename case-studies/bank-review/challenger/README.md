@@ -42,3 +42,9 @@ The simulator enumerates Human, Direct and Ask for each bucket. Asking costs one
 The two-queue direct policy scores 45/47 on selection and 45/56 on holdout. The perfect-answer bound asks 27 rate and 29 PIN questions on holdout. It suppresses the 31 card suggestions. At 80% retention it recovers 36/72 eligible requests. At 79% it misses the recovery target. Even a 1% false confirmation rate leaves positive expected transfer errors for any prompted queue containing such mistakes. The imperfect preset (85% retention and 95% interception) is illustrative. No customer responses were observed.
 
 The offline suite checks 27 policies × 21 retention levels × 21 interception levels × 3 splits. The CSV uses full precision fractions and blank cells for undefined precision.
+
+## [The second opinion](https://prudhvi-netizen.github.io/case-studies/bank-review/challenger/shift.html)
+
+The reviewer makes a first decision before seeing the classifier. A second choice confirms or replaces it. Undo revisits only the last final call. Each set includes a transfer correction or negation that the live model sends to a card queue. The review distinguishes changes toward the answer key, changes away from it and incorrect choices that stayed incorrect. It counts the model's negative scores as manual review. Decisions stay in memory and an optional Markdown export is created locally.
+
+The 16 fictional probes were selected after scoring to expose weaknesses. Never combine their scores with BANKING77 results. Recall, repetition and the second look itself can influence choices. A follow-up study should randomize agent access to suggestions, keep both arms on the same two-step workflow, use unseen tickets and compare final transfer errors and time to correct assignment. No study participants or measured productivity improvements are claimed.

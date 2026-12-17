@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>The second opinion · Prudhvi Kolla</title>
+<meta name="description" content="Try eight support tickets. See which decisions you change after a banking model weighs in.">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="shift.css"></head>
+<body><header><a href="../../../">Prudhvi Kolla</a><small>BANKING SUPPORT / 04</small><a href="./">Model study</a><a href="clarification.html">Policy lab</a></header>
+<main><div class="intro"><small>THE SECOND OPINION &nbsp; / &nbsp; 8 TICKETS</small>
+<h1>Would you overrule the model?</h1>
+<p>Route each ticket yourself. Then see the banking model’s suggestion and decide whether to change your call. At the end, find out which changes helped.</p></div>
+<div id="loading" role="status">Checking the model file…</div>
+<div id="play" hidden>
+<div class="desk">
+<article id="inbox">
+<div class="legend"><small id="step"></small><span id="stage"></span></div>
+<div id="progress" aria-hidden="true"></div>
+<h2 id="ticket" tabindex="-1"></h2>
+<div id="opinion" role="status"></div>
+<div id="choices"></div>
+<div class="legend"><span id="hint"></span><button class="link" id="undo">Undo last final call</button></div>
+</article>
+<aside><small>YOUR ROUTING RULES</small><h2>When in doubt, ask a person.</h2>
+<p><b>Rate quote</b> &nbsp; A new or current rate.</p><p><b>PIN change</b> &nbsp; A routine PIN update.</p><p><b>Card decline</b> &nbsp; A rejected card purchase.</p>
+<hr><p><b>Manual review</b> &nbsp; Transfers, blocked PINs, top-ups, disputed rates and anything unclear.</p>
+<p class="note">A transfer sent to any routine queue blocks a pilot, even if every other decision is right.</p></aside>
+</div></div>
+<div id="finish" hidden>
+<article><small>SHIFT REVIEW</small><h2 id="headline" tabindex="-1"></h2><p id="summary"></p>
+<div class="scroll"><table><thead><tr><th>Decision</th><th>Correct / 8</th><th>Wrong queue</th><th>Missed routine</th><th>Transfer errors</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p id="next"></p><div class="controls"><button id="again">Try the other eight tickets</button><button id="save">Save my review ↓</button></div></article>
+<section><small>DECISION LOG</small><h2>Where did your judgment change?</h2><div id="review"></div></section>
+</div>
+<details><summary>What does this exercise measure?</summary>
+<p>Each of two sets contains eight fictional tickets chosen after inspecting the model. The answer key follows the rules above. The local classifier uses the same zero cutoff as the exploratory banking study. Manual review means the model withheld a suggestion. Its score is a decision margin, not a probability.</p>
+<p>The review counts exact matches, including correct deferrals. A missed routine request is an unnecessary deferral. A wrong queue is any incorrect routine suggestion. Transfer errors are a subset of wrong queues.</p>
+<p>Changes after seeing a suggestion describe this session. A second look alone might also change a decision. A controlled study would randomize agents to a second look with or without a suggestion on fresh tickets. Track transfer errors, missed routine requests and time to correct routing. Keep all routing manual during that study.</p></details>
+<p class="note">Fictional tickets · No real accounts · Decisions stay in this tab · No production performance claims</p></main>
+<footer><a href="./">Read the 2,023-request evaluation →</a><a href="https://github.com/prudhvi-netizen/prudhvi-netizen.github.io/tree/main/case-studies/bank-review/challenger">Source and tests ↗</a></footer>
+<script src="report.js"></script><script src="engine.js"></script><script src="shift.js"></script><script src="desk.js"></script></body></html>

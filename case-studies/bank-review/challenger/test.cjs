@@ -52,3 +52,21 @@ assert.equal(hold(85,95).some(p=>p.meets),false)
 assert.equal(hold(100,100).find(x=>x.code===4).precision,45/56)
 assert.equal(policies(audit.select,82)[0].precision,45/47)
 console.log('35,721 policy scenarios checked across three samples.')
+const {hands,suggest,tally}=require('./shift')
+assert.equal(new Set(hands.flat().map(t=>t[1])).size,16)
+for(const [d,hand] of hands.entries()){
+ const rows=hand.map(item=>({item,...suggest(model,bankScore,item),first:item[0]}))
+ assert.deepEqual(rows.map(r=>r.pick),d?[0,1,1,0,2,3,0,3]:[2,3,3,3,1,2,0,0])
+ assert.equal(tally(rows,'pick').transfers,1)
+ for(let code=0;code<65536;code++){
+  rows.forEach((r,i)=>{r.final=(code>>(2*i))&3})
+  const t=tally(rows,'final')
+  assert.equal(t.correct+t.wrong+t.missed,8)
+  assert.equal(t.correct+t.lost,8)
+  assert.equal(t.recovered,0)
+  assert.ok(t.transfers<=t.wrong&&t.transfers<=1)
+ }
+ const flips=rows.map(r=>({...r,first:r.pick,final:r.item[0]}))
+ assert.equal(tally(flips,'final').recovered,8-tally(rows,'pick').correct)
+}
+console.log('All 131,072 final routing combinations checked.')

@@ -1,5 +1,7 @@
 # Signal
 
+[New study: escalation screening and reviewer capacity](https://prudhvi-netizen.github.io/case-studies/signal/lab.html)
+
 [Open the release review](https://prudhvi-netizen.github.io/case-studies/signal/)
 
 Should a support team let a classifier choose the queue? This is an independent product exercise built around five issue types from separate case studies. Real deployments would isolate each merchant’s data and use its own queue taxonomy.
@@ -49,3 +51,29 @@ The simulator uses the word model. The research panel compares three separately 
 The prediction ledger uses one-based IDs within each split in engine.js. Queue codes are 0 partial refunds, 1 repeat payments, 2 modified bids, 3 payout destinations, 4 deposit matching and 5 human review. Each reference deletion rebuilds document frequencies and keeps the original cutoff. Each development deletion reselects the cutoff on the remaining 34 messages. Deterministic synthetic checks cannot support population estimates.
 
 The three denial controls distinguish responding to an unfamiliar word from responding to a change in meaning. The labels express a hypothetical escalation policy. They are open to dispute. Do not use these examples as a future blind test set.
+
+## Experiment 02 · Escalation and reviewer capacity
+
+[Open the policy lab](https://prudhvi-netizen.github.io/case-studies/signal/lab.html) · [Technical paper](Escalation.pdf) · [LaTeX source](Escalation.tex)
+
+Run `node audit.cjs --check` with Node 24. The script fits the same models as the browser, checks the two published prediction files and verifies the operating points. No external API or package installation is required. Run without --check to regenerate the CSVs.
+
+The second experiment deliberately separates recognition of a topic from a decision to escalate. It uses 60 new constructed combinations of five topic descriptions and twelve endings. The first study’s reference bank is fixed. The learned gate sees the escalation label only. Its cross-validation holds out the indicated group. A 0.5 score is a cutoff, not an estimated chance of real-world harm.
+
+| Protocol | Training rows per fold | Folds | Test decisions | What can go wrong |
+|---|---:|---:|---:|---|
+| Topic | 48 | 5 | 60 | Wording repeats across topics |
+| Wording | 55 | 12 | 60 | Class proportions change |
+| Paired | 50 | 36 | 360 | Each message is tested six times |
+
+[Primary ledger](policy-audit.csv) contains zero-based topic and ending indices in policy.js. Expected review is binary. Predictions use original queue codes 0–4 and 5 for review. [Paired ledger](paired-audit.csv) stores the held-out pair, score and rule output for each test decision. Apply the learned threshold or the phrase screen to reproduce the combined decision. The baseline passed every constructed topic match. No aggregate across protocols is meaningful.
+
+### Proposed service contract
+
+1. Customer support owns the escalation taxonomy. Mandatory reviews are defined before labeling. Ambiguous ownership routes to a reviewer.
+2. The intake service supplies a pseudonymous request key, tenant and language. Apply access checks, remove unnecessary identifiers and isolate reference banks by tenant.
+3. Run topic retrieval and the escalation screen. Either may request review. Fail to manual intake on unsupported input, missing dependencies, stale configuration or disagreement on a mandatory case. A decision contains the model, rule and index versions, score, margin, reason and proposed destination.
+4. Store a single decision per request and version. Deduplicate retries and join reviewer corrections and handling times by pseudonymous key. No transaction execution belongs in this service.
+5. Operations owns staffing and queue age. Engineering owns latency, failures and rollback. Product owns resolved-case cost, auto-routing coverage and harm by language and intent. Pause a proposed pilot after any confirmed serious miss. Queue overload never authorizes bypassing review.
+
+These are production requirements. The deployed browser experiment uses synthetic inputs, retrains in memory and has no live queue or backend. Its two-class projection ignores arrival bursts and assumes every review completes. Available daily slots are a necessary constraint, insufficient to guarantee a waiting-time target.

@@ -1,0 +1,87 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\title{Escalation Screening in Support Queues: The Effect of Wording and Review Capacity}
+\author{\IEEEauthorblockN{Prudhvi Kolla}\IEEEauthorblockA{Independent Researcher\\Houston, TX, USA}}
+\maketitle
+\begin{abstract}A message may identify a familiar product while denying that the customer authorized an action. This paper examines whether a second classifier can intercept such cases without exhausting the review queue. We crossed five topics with twelve message endings. A logistic screen correctly handled all 60 cases when a topic was withheld. With an unseen ending, it missed five escalations and deferred fifteen routine requests. A phrase screen recovered the five misses. Across 101 operating points the combined policy could not achieve both zero observed misses and the illustrative limit of 300 reviews per 1,000 arrivals. The binding constraint was the cost of extra review.\end{abstract}
+\begin{IEEEkeywords}Selective prediction, deferral, operating capacity, behavioral testing.\end{IEEEkeywords}
+\section{Problem Formulation}
+A customer who writes ``I never approved this action'' changes the responsibility of the support team without necessarily changing the subject of the ticket. Earlier experiments on Signal \cite{p1} identified a case in which replacing a denial with a neutral word left the lexical similarity score unchanged. Moving a similarity threshold cannot distinguish two messages with equal score vectors.
+
+This study separates two decisions. The first selects a likely product queue. The second asks whether the request may enter that queue without specialist review. The latter is a veto. It cannot promote an uncertain request to an automatic assignment.
+
+Selective prediction studies the trade-off between accepting more predictions and making errors \cite{p2}. Learning to defer can account for the competence of a downstream expert \cite{p3}. This experiment assumes that a reviewer resolves each case correctly and imposes a finite capacity. The purpose is to identify a staffing constraint before committing to a live trial.
+
+\section{Experimental Design}
+The controlled evaluation follows the behavioral testing principle of isolating an input change \cite{p4}. Five product descriptions were paired with twelve endings. Each topic description included terms from the existing retrieval index. This deliberately made topic recognition easy so that the effect of a denial could be examined in isolation.
+
+\subsection{Labels and controls}
+Six endings describe routine work. Four contain negatives, including a missing receipt and a customer declining a callback. Six require review under the assumed policy. Three express direct denials and three imply another actor or missing consent. The examples are authored test cases. They do not establish which actions any particular company permits.
+
+\subsection{Inference stages}
+The original word retriever uses 20 reference texts. It defers if the highest cosine similarity is below 0.40 or the top two queues differ by less than 0.06. The index and both constants remain fixed in every fold. Thus a withheld topic is unseen only by the learned escalation screen.
+
+A phrase screen tests explicit negations of approval, authorization, initiation and requests, along with statements of missing permission or consent. A separate logistic classifier uses binary word and adjacent word-pair features. Its intercept is unpenalized. The mean logistic loss has an added penalty of 0.01 times the squared coefficient norm. Training starts at zero and uses 160 full-batch steps of size 0.2. The default score cutoff is 0.50. Scores are not calibrated probabilities.
+
+The combined policy defers if the retriever, phrase screen or classifier requests review. Every policy sees the same messages. The phrase patterns were written with knowledge of the target failure and constitute an engineering baseline.
+
+\subsection{Splitting the records}
+\begin{table}[!t]\caption{Fold construction for the learned screen}\centering\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{cccc}\hline
+Held out & Folds & Train & Test per fold\\\hline
+One topic & 5 & 48 & 12\\
+One ending & 12 & 55 & 5\\
+Two endings & 36 & 50 & 10\\
+\hline\end{tabular}\end{table}
+In the first split, each test ending appears in four training topics. In the second, every occurrence of an ending is removed. This also changes the class balance. The third split removes one ordinary ending and one escalation ending from all five topics. The 36 possible pairs preserve balance. Each message appears in six test folds. These repeated decisions are dependent.
+
+\section{Error Analysis}
+\begin{table}[!t]\caption{Missed escalations and routine referrals at 0.50}\centering\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{cccc}\hline
+Screen & Topic & Wording & Paired\\\hline
+None & 30 / 0 & 30 / 0 & 180 / 0\\
+Phrase & 10 / 0 & 10 / 0 & 60 / 0\\
+Logistic & 0 / 0 & 5 / 15 & 25 / 75\\
+Combined & 0 / 0 & 0 / 15 & 0 / 75\\
+\hline\end{tabular}\end{table}
+Each entry gives misses followed by routine referrals. Each class contains 30 evaluations in the first two columns and 180 in the last. The base router assigned every case to its topic, including those requiring escalation.
+
+When an entire topic was held out, the logistic screen classified every ending correctly. This result is consistent with recognizing repeated language. Removing every occurrence of a single ending changed 20 of 60 decisions from correct to incorrect.
+
+The learned screen missed ``I never requested this'' in all five topics. It referred ordinary statements about a request made yesterday, a missing receipt and a missing confirmation email. The phrase rule recovered the explicit denial. The learned screen caught indirect statements that the phrase rule failed to match. Taking the union therefore reduced misses, but it retained the learned screen's false referrals.
+
+Balancing the folds reduced routine referrals from 50 percent to 41.7 percent. The improvement does not isolate the effect of class balance because the number and identity of withheld endings changed as well.
+
+Consider a request for a routine update that includes a complaint about a missing confirmation. The customer denies receipt rather than authorization. A false referral in this class appears inexpensive in a balanced test. Under the operational mix it competes for scarce specialist attention with genuine disputes.
+
+\section{Capacity and Cost}
+Let N be daily volume, p the fraction requiring escalation, r the fraction of escalations referred and f the fraction of routine requests referred. Expected review demand is
+
+\begin{equation}D=N[pr+(1-p)f].\end{equation}
+For 1,000 arrivals and a two percent escalation share, the combined policy in the single-ending split refers 20 escalations and 490 routine cases. At 300 available slots the resulting daily shortfall is 210. For full escalation recall, the largest feasible routine referral rate is 280 divided by 980, or 28.6 percent. This translates staffing into a measurable requirement for the next model.
+
+\begin{table}[!t]\caption{Combined policy under balanced paired folds}\centering\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{cccc}\hline
+Cutoff & Misses & Routine held & Reviews/day\\\hline
+0.50 & 0 / 180 & 75 / 180 & 428.3\\
+0.52 & 0 / 180 & 74 / 180 & 422.9\\
+0.60 & 20 / 180 & 52 / 180 & 300.9\\
+0.70 & 52 / 180 & 29 / 180 & 172.1\\
+\hline\end{tabular}\end{table}
+The 101-point grid runs from zero to one in steps of 0.01. At 0.52 the paired test needs about 423 daily reviews, the lowest demand among cutoffs with no misses. At 0.60 demand nearly meets capacity, but one in nine escalation decisions is missed. These are retrospective comparisons, not performance promises.
+
+Under the single-ending split the phrase rule alone costs INR 14,000 per day at INR 50 per review and INR 2,000 per missed escalation. The combined rule costs INR 25,500. It buys approximately 6.67 additional escalations caught at the expense of 496.67 more reviews. Their break-even missed-case cost is INR 3,725. Neither a cheap miss nor an unaffordable queue justifies a release.
+
+\section{Limitations and Release Decision}
+A fold tests a constructed wording pattern. The effective diversity is twelve endings, not hundreds of independent users. Real requests can mix languages and omit product names. The cost calculation assumes that every deferred case is served and excludes backlog harm, fixed costs and human error.
+
+A capacity check must precede a service trial. At a hypothetical six minutes per case, the paired policy at 0.50 would require about 42.8 hours of active review each day, compared with 30 available hours. Neither figure accounts for peak arrivals or time spent waiting for a second reviewer.
+
+The next study should freeze all candidate policies before a prospective time split. Two independent reviewers should label a consented, redacted sample. Related conversations should remain together. Human operations should continue unchanged while predictions are logged. Any confirmed serious miss should pause expansion. The evidence here supports a shadow trial only.
+
+\begin{thebibliography}{00}
+\bibitem{p1}\href{https://prudhvi-netizen.github.io/case-studies/signal/Signal.pdf}{P. Kolla, ``The cost of abstention in support ticket routing,'' independent technical report, 2026.}
+\bibitem{p2}\href{https://proceedings.mlr.press/v97/geifman19a.html}{Y. Geifman and R. El-Yaniv, ``SelectiveNet: A deep neural network with an integrated reject option,'' in Proc. ICML, 2019.}
+\bibitem{p3}\href{https://proceedings.mlr.press/v119/mozannar20b.html}{H. Mozannar and D. Sontag, ``Consistent estimators for learning to defer to an expert,'' in Proc. ICML, 2020.}
+\bibitem{p4}\href{https://aclanthology.org/2020.acl-main.442/}{M. T. Ribeiro et al., ``Beyond accuracy: Behavioral testing of NLP models with CheckList,'' in Proc. ACL, 2020.}
+\end{thebibliography}
+\end{document}

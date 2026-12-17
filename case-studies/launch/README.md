@@ -13,6 +13,23 @@ For a pilot, start on read-only requests with no automatic writes. First label a
 
 Run `node test.cjs` for the constraint checks. The estimator does not score individual messages. Use the adjacent batch audit to inspect examples.
 
+## [When a customer changes their mind](https://prudhvi-netizen.github.io/case-studies/launch/reversal.html)
+
+**Updated decision** · Keep classification separate from permission to act. The targeted rule was chosen after inspecting test errors, and the original training pipeline used validation to select the threshold. This is a sensitivity check on two different splits. Neither is an untouched external evaluation.
+
+At a 0.68 gap the targeted policy removed 16 wrong suggestions and added 86 reviews on the test split. It removed zero wrong suggestions and added 46 reviews on validation. Validation has a different traffic mix and fewer unsupported messages. The difference cannot establish its cause.
+
+The separate stress test pairs 32 original requests with four withdrawal patterns each. It uses eight topics and fixed templates. Expected behavior is to defer all withdrawals. The default policy allowed 60 of 128 through, versus 16 with both checks. In exchange, correct suggestions on the original requests fell from 20 to 12. Topic suggestions are not executions. These correlated, deliberately constructed probes do not estimate real-world incidence. One base phrase matches a normalized CLINC150 example.
+
+Use the dataset command below, then run from the repository root
+
+```sh
+node case-studies/launch/replay-check.cjs clinc.json > /tmp/atlas-splits.js
+cmp /tmp/atlas-splits.js case-studies/launch/split-results.js
+```
+
+The interactive page runs the verified browser model on the template probes and optional text locally. Its export excludes custom input. The split table is precomputed with the same classifier.
+
 ## [Should we ship the filter?](https://prudhvi-netizen.github.io/case-studies/launch/review.html)
 
 The comparison uses the current JavaScript model and rule set on both test partitions of CLINC150. A wrong suggestion means a proposed topic other than the target. Any proposal on an unsupported request is wrong. A deferral consumes a review and does not count as a correct suggestion. No action runs.

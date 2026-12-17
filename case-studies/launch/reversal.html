@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>When the customer changes their mind · Prudhvi Kolla</title>
+<meta name="description" content="A routing rule saved 16 errors in one benchmark split and none in another. Reproduce the decision and challenge a live local model.">
+<link rel="stylesheet" href="review.css"><link rel="stylesheet" href="reversal.css"></head>
+<body><header><a href="../../">Prudhvi Kolla</a><span>AI PRODUCT MANAGEMENT</span><a href="review.html">Staffing simulator ↗</a></header>
+<main><div class="lead"><div><small>MODEL EVALUATION &nbsp; / &nbsp; DECISION RECORD</small>
+<h1>What if the customer changes their mind?</h1>
+<p>A support assistant can recognize a transfer request even after the customer takes it back. When should it stop and ask?</p>
+<a class="cta" href="#live">Try the model ↓</a></div>
+<aside><small>RELEASE DECISION &nbsp; / &nbsp; HOLD</small><h2>Keep actions behind confirmation.</h2>
+<p>The model predicts topics. It has no authority to act. I’d keep suggestions in shadow mode until the team can show a benefit on fresh traffic.</p></aside></div>
+<section id="live"><small>01 &nbsp; / &nbsp; RUN THE MODEL LOCALLY</small>
+<h2>Change the last few words.</h2>
+<p id="loading" role="status">Checking model integrity…</p>
+<div id="work" hidden>
+<label for="phrase">Choose a request or type your own. Use fictional details.</label>
+<input id="phrase" type="text" maxlength="450" autocomplete="off" value="send money to my brother" spellcheck="false">
+<div class="actions"><button id="bill">Utility bill</button><button id="phone">Phone call</button><button id="transfer">Transfer</button></div>
+<label>Review policy <select id="policy"><option>Default</option><option>Wording filter</option><option>Wider gap</option><option>Action review</option><option selected>Both checks</option></select></label>
+<div id="pair" aria-live="polite"></div>
+<p class="note">A suggestion means the review rule allowed a topic through. No money moves, no message is sent and no command runs. The score gap is the distance between the top two topics, not a probability. The examples below assume an actionable starting sentence.</p>
+<h2>Where do the rules fail?</h2><p>32 requests × four withdrawals each. The grid shows all 128 withdrawal tests for the selected policy. Choose a square to inspect the exact wording.</p>
+<div id="score"></div><div id="grid"></div><p class="note">Orange × means a suggestion passed. Green · means the message went to review. Columns follow the same 32 requests in each row.</p>
+<div id="detail" role="status"></div>
+<div class="scroll"><table><thead><tr><th>Policy</th><th>Withdrawals passed ↓</th><th>Originals correct ↑</th><th>Reviews</th></tr></thead><tbody id="policies"></tbody></table></div>
+<p class="note">These synthetic probes test a conservative rule that every withdrawal should defer. A broad topic label can still be linguistically correct. A passed withdrawal is a warning for an automation designer, not an executed action or a measured customer incident.</p>
+<button id="download">Download 160 probe results ↓</button></div></section>
+<section><small>02 &nbsp; / &nbsp; THE DECISION THAT CHANGED</small><h2>Sixteen fewer errors. Then zero.</h2>
+<p>The first replay suggested a cheaper way to catch mistakes. Route every proposed call, text or calendar update to a person. Those three topics stood out in the error logs. That choice made the first result optimistic.</p>
+<div class="fixed"><div><small>TEST &nbsp; / &nbsp; 5,500 REQUESTS</small><h2>90 → 74</h2>wrong suggestions<br><b>86 more reviews</b></div><div><small>VALIDATION &nbsp; / &nbsp; 3,100 REQUESTS</small><h2>29 → 29</h2>wrong suggestions<br><b>46 more reviews</b></div></div>
+<p>These comparisons use the same default threshold of 0.68. On validation, every extra review displaced a correct suggestion. The split contains only 100 unsupported requests versus 1,000 in the test split. Its threshold was tuned on validation. Neither result estimates performance on new customers.</p>
+<details><summary>See all policies and how the counts were obtained</summary>
+<div class="scroll"><table><thead><tr><th>Policy</th><th>Test wrong</th><th>Test reviews</th><th>Validation wrong</th><th>Validation reviews</th></tr></thead><tbody id="bench"></tbody></table></div>
+<p>Default uses a 0.68 minimum gap. Wording adds a list of negations and qualifiers. Wider gap uses 0.75 alone. Action review holds three proposed topics at 0.68. Both checks combines wording and action review at 0.68. All requests outside the 150 supported topics are supposed to defer.</p>
+<p>The browser recomputes the synthetic probes. The table reports offline replays of the published CLINC150 splits. One original shopping-list probe also matches a normalized dataset sentence. The test phrases reuse four templates, so the rows are correlated.</p></details></section>
+<section><small>03 &nbsp; / &nbsp; NEXT RELEASE GATE</small><h2>What would change the decision?</h2>
+<p><b>Support lead.</b> Compare the current queue with shadow suggestions on the same fresh, consented requests. Track correct resolutions per reviewer hour and peak backlog by language.</p>
+<p><b>Model owner.</b> Freeze the policy before scoring. Have two reviewers independently label intent, withdrawal and severity. Resolve disagreements without seeing predictions. Report errors by category and counts of correct suggestions lost.</p>
+<p><b>Release owner.</b> Keep the current human workflow if benefits fail to repeat or staffing runs short. Disable the integration on any unconfirmed write. No threshold can grant permission.</p>
+<a href="review.html">Model the staffing decision ↗</a> &nbsp; <a href="https://github.com/prudhvi-netizen/prudhvi-netizen.github.io/tree/main/case-studies/launch">Reproduce both runs ↗</a></section></main>
+<footer>Prudhvi Kolla · Independent study · <a href="https://aclanthology.org/D19-1131/">Larson et al., 2019</a> · <a href="https://github.com/clinc/oos-eval">CLINC150</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></footer>
+<script src="../meaning/model.js"></script><script src="challenge.js"></script><script src="split-results.js"></script><script src="reversal.js"></script></body></html>

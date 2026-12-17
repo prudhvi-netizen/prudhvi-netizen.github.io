@@ -41,3 +41,5 @@ for(let u=0;u<=5500;u+=50)for(let c=0;c<=5500;c+=250)for(const l of [0,10,20,65]
  scenarios++
 }
 console.log(scenarios,'mix and staffing scenarios verified')
+
+require('./replay-check.cjs')

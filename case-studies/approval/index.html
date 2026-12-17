@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AETHER · Print release lab</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f4ee;color:#1a3737;margin:0;font:16px/1.5 system-ui}main,header div{max-width:1010px;margin:auto;padding:0 5%}header{background:#112f31;color:white;padding:17px 0}header div,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}a{color:#156053}header a{color:#cdebe1}h1{font:normal clamp(34px,5vw,55px)/1.1 Georgia;letter-spacing:-1px;margin:15px 0}h2{font:normal 26px Georgia;margin:8px 0}small{color:#296357;display:block;letter-spacing:1px;font:600 13px monospace}section{border:1px solid #d7ded6;border-radius:14px;background:white;padding:22px;margin:20px 0}button,select{background:#eef4ef;color:#154d45;border:1px solid #b6cbc2;border-radius:8px;font:600 14px system-ui;padding:11px;margin:3px 0;cursor:pointer}button:hover{border-color:#142f30}.primary{background:#13584e;color:white}#rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;margin:20px 0}#rail span{border-top:4px solid #e5eae4;padding-top:5px;font-size:14px}#rail .past{border-color:#72b4a3}#rail .active{border-color:#12564d;font-weight:bold}#result{padding:15px;background:#e0f3ea;border-radius:8px}#result.bad{background:#ffebd9;color:#823515}.scroll{overflow:auto}table{font-size:14px;text-align:left;border-collapse:collapse;width:100%}td,th{padding:9px;border-bottom:1px solid #d3e5da;min-width:95px}td:last-child{min-width:170px}footer{font-size:14px;padding:20px 0 36px}p{max-width:760px}#state{font-weight:bold;color:#165947}
+</style>
+<header><div><b>AETHER &nbsp; / &nbsp; RELEASE DESK</b><a href="/case-studies/">Product research ↗</a></div></header>
+<main><br><small>HUMAN REVIEW · FICTIONAL PRINT BATCH</small>
+<h1>Five more letters. Same approval?</h1>
+<p>A mail agent prepares 420 shareholder letters. A human signs off. Then the recipient list changes. See why the print desk needs fresh permission before release.</p>
+<button id="incident" class="primary">Replay the changed roster</button>
+<button id="self">Try self-approval</button>
+<button id="duplicate">Try duplicate release</button>
+<button id="reset">Start empty</button>
+<section>
+<div class="row"><div><small id="batch"></small><h2 id="cost"></h2></div><span id="state"></span></div>
+<div id="rail"></div>
+<p id="result" aria-live="polite"></p>
+<label>Act as <select id="person"></select></label>
+<p id="hint"></p><div id="buttons"></div>
+</section>
+<section>
+<div class="row"><h2>Decision log</h2><button id="download">Export JSON ↓</button></div>
+<p id="summary"></p>
+<div class="scroll"><table><thead><tr><th>Step</th><th>Actor</th><th>Request</th><th>Outcome</th><th>Evidence</th></tr></thead><tbody id="log"></tbody></table></div>
+</section>
+<h2>What would justify a pilot?</h2>
+<p>First run beside an existing print desk. Count version mismatches caught, valid batches delayed and time to reapproval. Stop the pilot if a stale or duplicate release clears. Ask operators to review the blocked cases before changing policy.</p>
+<footer>Local simulation · $0.40 per letter assumed. No real identities, signatures, print orders or persistent storage. Simplified rules inspired by <a href="https://github.com/prudhvi-netizen/aether-platform">AETHER</a>. <a href="/aether-platform/">Open platform demo ↗</a></footer></main>
+<script src="engine.js"></script><script>
+const $=id=>document.getElementById(id)
+let s
+$('person').innerHTML=people.map(x=>'<option>'+x+'</option>').join('')
+function render(){
+ const rows=s.history,last=rows.at(-1)
+ $('batch').textContent='BATCH 042 / REV '+s.revision+' / '+s.count+' LETTERS'
+ $('cost').textContent='$'+(s.count*.4).toFixed(2)+' estimated'
+ $('state').textContent=s.hold?'Hold active':s.used?'Approval consumed':s.approval?'Approved by '+s.approval.by:'Awaiting approval'
+ $('rail').innerHTML=stages.map((x,i)=>'<span class="'+(s.step===i?'active':s.step>i?'past':'')+'">'+x+'</span>').join('')
+ $('result').className=last?.decision==='Blocked'?'bad':''
+ $('result').textContent=last?last.decision+' · '+last.note:'Ready for a new proposal.'
+ const next=s.hold?'Toggle hold':s.step===6?null:events[s.step]
+ const who=s.hold?'Alex':s.step<2?'Mail agent':s.step===2?(s.proposer==='Alex'?'Sam':'Alex'):'Sam'
+ $('person').value=who
+ $('hint').textContent=next?'Next step · '+who+' → '+next+'. Change the actor to challenge the rule.':'Complete. Try another release to check replay protection.'
+ $('buttons').innerHTML=events.map(x=>'<button class="'+(x===next?'primary':'')+'">'+x+'</button>').join(' ')
+ $('buttons').querySelectorAll('button').forEach(b=>b.onclick=()=>{act(s,b.textContent,$('person').value);render()})
+ $('summary').textContent=rows.length+' attempts · '+rows.filter(x=>x.decision==='Blocked').length+' blocked · newest first'
+ $('log').innerHTML=rows.slice().reverse().map(r=>'<tr>'+['#'+r.id+' / v'+r.revision,r.actor,r.action,r.decision,r.note].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')
+}
+function preset(commands){
+ s=start()
+ for(const [a,b] of commands)act(s,events[a],people[b])
+ render()
+}
+const approved=[[0,0],[1,0],[2,2]]
+$('reset').onclick=()=>preset([])
+$('self').onclick=()=>preset([[0,1],[1,0],[2,1]])
+$('incident').onclick=()=>preset([...approved,[6,1],[3,1]])
+$('duplicate').onclick=()=>preset([...approved,[3,1],[4,1],[4,1]])
+$('download').onclick=()=>{
+ const a=document.createElement('a')
+ a.download='print-replay.json'
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({simulation:true,...s},null,2)],{type:'application/json'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+$('incident').click()
+</script></html>

@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal · Capacity under stress</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="../pilot.html">← Signal pilot</a><b>PRUDHVI KOLLA</b></header>
+<main>
+<small>OPERATIONS / RELEASE PLANNING</small>
+<h1>How many reviewers cover a rough shift?</h1>
+<p>Replay the same 945 demand scenarios under two schedules. Each shift starts empty. Set the fraction of scenarios that should finish with no backlog.</p>
+<section id="controls"></section>
+<article>
+<small>STAFFING DECISION</small>
+<h2 id="decision" aria-live="polite"></h2>
+<p id="impact"></p>
+<div class="cards" id="cards"></div>
+</article>
+<h2>Where does the schedule break?</h2>
+<p>Each cell shows the share of modeled shifts ending with work left over, plus the largest closing queue. Darker rust means more failures. The percentages are scenario counts, not forecast probabilities.</p>
+<div id="grid"></div>
+<p id="contrast"></p>
+<button id="export">Export 1,890 scenario rows ↓</button>
+<h2>What this test assumes</h2>
+<p>Flat staffing keeps every reviewer on duty for eight hours. Midday staffing moves two seats from hours 1 and 2 to hours 4 and 5 at the same total hours. It assumes flexible coverage. Staffing estimates are equivalent seats, not a roster of individual workers.</p>
+<p>Each arrival shape uses nine equally spaced volumes around your baseline, seven review times within ±25%, and five false-positive rates within ±20% relative. All combinations get equal weight. The default 41.67% is rounded from the pilot’s 75 of 180 negatives. Identical combinations can occur at extreme inputs.</p>
+<p>All actual escalations reach a reviewer by assumption. Fractional cases represent workload in the original hourly fluid queue. Closing empty allows earlier waits. Check response times, missed escalations and actual arrival frequencies before making a hiring decision.</p>
+<footer><a href="../pilot.html">Inspect the hourly queue</a> · <a href="README.md">Replication notes</a></footer></main>
+<script src="../planning.js"></script><script src="risk.js"></script><script src="app.js"></script></html>

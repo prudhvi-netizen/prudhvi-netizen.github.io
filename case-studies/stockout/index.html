@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stockout simulator · Prudhvi Kolla</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#163533;font:16px/1.55 system-ui;max-width:980px;margin:auto;padding:4%}a,small{color:#086553}header,nav,.row{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}small,header{font:600 13px monospace}h1{font:normal clamp(38px,6vw,64px)/1.1 Georgia;letter-spacing:-.035em;margin:40px 0 15px}h2{font:26px Georgia}p{max-width:680px}.panel{background:white;padding:clamp(14px,3vw,26px);border:1px solid #d2dbd4;border-radius:18px;margin:22px 0}#metrics{background:#103d39;color:#f3ffef}#metrics b{display:block;font:36px Georgia;color:#d4ffbc}label{font-size:14px;font-weight:bold}input,button{border-radius:7px;font:inherit;padding:8px;border:1px solid #b5cabc}input{display:block;max-width:100%;width:108px;color:inherit;background:#f6f9f5}button{cursor:pointer;color:white;background:#086553;border:none;padding:10px 14px}button:hover{background:#0e3836}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;margin:22px 0;font-size:15px;text-align:left}th,td{padding:7px;border-bottom:1px solid #d1dedb}td input{width:82px}.chart{display:flex;align-items:center;gap:12px;margin:12px 0}.track{flex:1;background:#e4ebe7;display:flex;height:22px;border-radius:5px;overflow:hidden}.saved{background:#14816c}.lost{background:#d67746}.chart span{min-width:92px;text-align:right;font-variant-numeric:tabular-nums}summary{cursor:pointer;font-weight:bold}footer,details{margin:24px 0;color:#47605b;font-size:14px}#result{font-weight:600}#error{color:#a33116}
+</style>
+<header><a href="/#decision">← Prudhvi Kolla</a> SUPPLY PLANNING / 04 WEEKS</header>
+<h1>Can Friday’s stock save Monday’s sale?</h1>
+<p>Try a four-week supply plan. An aggregate forecast pools every delivery. The weekly plan counts only units available when the customer orders. How much should you spend to close the gap?</p>
+<div id="error" role="alert"></div>
+<div id="report" aria-live="polite">
+<div class="panel" id="metrics"></div>
+<div class="panel"><small>WEEKLY SHORTAGES</small><h2 id="headline"></h2>
+<div id="chart"></div>
+<p>Green shows emergency units. Orange shows unmet demand. Bars share the same unit scale.</p>
+<p id="result"></p></div></div>
+<form class="panel" id="inputs">
+<nav><small>EDIT THE SCENARIO</small><button type="reset">Reset example</button></nav>
+<div class="row">
+<label>Opening units<input type="number" min="0" max="9999" value="30" required></label>
+<label>Budget ($)<input type="number" min="0" max="99999" value="300" required></label>
+<label>Fill target (%)<input type="number" min="1" max="100" value="95" required></label></div>
+<div class="scroll"><table><thead><tr><th>Week</th><th>Demand</th><th>Arrivals</th><th>Rush $/unit</th><th>Rush units</th><th>Lost</th></tr></thead><tbody id="table"></tbody></table></div>
+<nav><button type="button" id="export">Export plan CSV ↓</button><button type="button" id="fund">Fund target exactly</button></nav>
+</form>
+<details open><summary>What counts as a good plan?</summary>
+<p>Spend the least needed for the four-week fill target. If the budget falls short, rescue as many units as possible and break ties by cost. A rush order costs $40 per active week plus the weekly price. Tied plans favor more rush units in the latest week where the plans differ.</p>
+<p>Arrivals precede demand. Unsold inventory carries over. Lost sales expire. Emergency purchases cover only that week’s shortage and cannot be stocked. This scenario assumes known future demand and immediate backup supply. It ignores holding costs and lost margin. Validate supplier capacity before approving an order.</p></details>
+<footer>Independent, synthetic scenario. No orders are placed. This extension illustrates timing risk separately from the <a href="https://github.com/prudhvi-netizen/supply-chain-planning-agent/blob/main/reports/planning_eval.json">original ten-network evaluation</a>.</footer>
+<script src="plan.js"></script><script src="ui.js"></script></html>

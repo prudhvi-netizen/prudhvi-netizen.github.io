@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM gateway · Outage replay | Prudhvi Kolla</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:32px 5%;max-width:1060px;color:#102e31;background:#f7f7f0;font:16px/1.52 system-ui}a{color:#106457}header,.stats,.head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}header,small{font:600 13px monospace;letter-spacing:.07em}h1,h2{font:normal clamp(39px,6vw,70px)/1.04 Georgia;letter-spacing:-.04em;margin:42px 0 12px}h2{font-size:32px;margin:18px 0}p{max-width:710px}section{padding:24px;border-radius:16px;background:white;border:1px solid #d8dfd8;margin:24px 0}.stats label{flex:1 1 180px}input[type=range]{width:100%;accent-color:#167e6d}output{font-weight:700;display:block;font-size:22px}#result{background:#10383a;color:white}#result b{color:#beedb6}#result p{margin-bottom:0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:12px 8px;white-space:nowrap;border-bottom:1px solid #dde3dd;text-align:right}td:first-child,th:first-child{text-align:left}tr.win{background:#e3f6de}button{border:none;border-radius:8px;background:#12675a;color:white;padding:12px;cursor:pointer;font:600 14px system-ui}.line{display:grid;grid-template-columns:repeat(100,1fr);gap:1px;background:#f1f3ee;height:22px;margin:4px 0 12px}.line i{background:#268572}.line i.down{border-bottom:4px solid #132e33}summary{cursor:pointer;font-weight:600}.note,footer{font-size:14px;color:#476161}footer{margin-top:34px}label{cursor:pointer}@media(max-width:600px){section{padding:15px}.line{gap:0}}
+</style>
+<header><a href="../">← Product research</a><span>PRUDHVI KOLLA / GATEWAY</span></header>
+<h1>What is a saved request worth?</h1>
+<p>Your cheapest model goes offline halfway through a launch. Decide how far to escalate each failed call before the response arrives too late to help.</p>
+<section><div class="stats">
+<label>Primary outage<output id="outageV"></output><input id="outage" type="range" min="0" max="100" value="34"></label>
+<label>Response deadline<output id="deadlineV"></output><input id="deadline" type="range" min="100" max="800" step="25" value="500"></label>
+<label>Loss per miss<output id="lossV"></output><input id="loss" type="range" min="0" max="5" step=".01" value=".50"></label>
+</div><label><input type="checkbox" id="shared"> All providers share the outage</label></section>
+<section id="result" aria-live="polite"></section>
+<div class="head"><h2>2,000 requests · synthetic replay</h2><div><button id="export">Export CSV ↓</button></div></div>
+<div class="scroll"><table><thead><tr><th>Policy</th><th>Calls</th><th>On time</th><th>Misses</th><th>API spend</th><th>Total cost</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">Total cost combines API spend with your assumed loss from late or failed responses. Ties favor fewer calls. Values in USD.</p>
+<section><small>01 — 2,000 / REQUEST ORDER</small>
+<h2>Where service breaks</h2>
+<p class="note">Each strip contains 100 groups of 20 requests. Orange darkens as more requests miss the deadline. The dark underline marks the outage.</p>
+<div id="chart"></div></section>
+<h2>Would you switch providers?</h2>
+<p>Try a shared outage. Three providers can depend on the same infrastructure. If none can respond, queue deferrable jobs and offer a retry window for interactive users. Before launch, measure completion and abandonment separately from provider uptime.</p>
+<details><summary>Inspect assumptions and policy rules</summary>
+<p>This seeded simulation adapts the <a href="https://github.com/prudhvi-netizen/llm-gateway/blob/main/bench/bench.py">gateway benchmark</a>. Every policy faces the same potential outcomes. Each request uses 1,000 input and 200 output tokens. The primary, backup and large model cost $0.27, $0.45 and $6 per thousand successful calls. Successful responses are billed even when late. Failed attempts are free in this scenario.</p>
+<p>Primary latency is 80 ± 25 ms with 15% failure. Backup latency is 110 ± 30 ms with 10% failure. Large model latency is 250 ± 60 ms with no failures outside shared outages. Sequential retries wait 50 and 100 ms. Failover tries each provider once in order. The breaker skips the primary for 40 requests after five consecutive primary failures. No new attempt starts at or after the deadline.</p>
+<p>Results exclude queueing, semantic quality differences, infrastructure costs and production traffic. All requests are independent outside the modeled outages and breaker state.</p></details>
+<footer>Independent simulation · <a href="https://github.com/prudhvi-netizen/llm-gateway">Gateway source</a> · No API keys or network calls.</footer>
+<script src="replay.js"></script><script src="app.js"></script></html>

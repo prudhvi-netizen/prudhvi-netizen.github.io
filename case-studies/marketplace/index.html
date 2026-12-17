@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>eFarm · Order planning</title><link rel="stylesheet" href="style.css">
+<nav><a href="../">← Product research</a><span>EFARM / MARKETPLACE DESIGN</span></nav>
+<h1>Which farms can fill one order?</h1><p>A canteen buys tomatoes by the kilogram. The lowest listed price may require a second pickup. Change the order and compare the full cost of buying from one farm or several.</p>
+<section><div class="row"><label>Order · <output id="qtyOut"></output> kg<input type="range" id="qty" min="1" max="250" value="80"></label><label>Pickup radius · <output id="kmOut"></output> km<input type="range" id="km" min="1" max="50" value="30"></label></div>
+<div class="scroll"><table><thead><tr><th>Farm</th><th>Stock (kg)</th><th>₹ / kg</th><th>Pickup ₹</th><th>Allocation</th></tr></thead><tbody id="offers"></tbody></table></div>
+<div id="decision" aria-live="polite"></div><p id="compare"></p>
+<button id="export">Export proposed split ↓</button><button id="reset">Reset offers</button></section>
+<h2>Would buyers accept a split order?</h2>
+<p>Show one checkout with a separate quantity and pickup fee for each farm. Ask sellers to confirm availability. If any quantity changes, show a revised total and require buyer approval before checkout.</p>
+<p>Test split orders against single-farm search in markets with limited supply. Measure complete deliveries per order attempt, seller cancellations and buyer complaints about extra pickups.</p>
+<footer>Fictional offers and fees. The solver maximizes whole kilograms filled, then minimizes cost with one fixed pickup fee per participating farm. It assumes comparable quality, no discounts and independent pickups. No orders are placed. <a href="https://github.com/prudhvi-netizen/efarm-ai-marketplace">eFarm source</a></footer>
+<script src="engine.js"></script><script src="app.js"></script></html>

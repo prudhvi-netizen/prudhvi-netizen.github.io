@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intent audit · Prudhvi Kolla</title><link rel="stylesheet" href="style.css">
+<header><a href="../">← Intent model</a><b>PRUDHVI KOLLA</b></header>
+<main><h1>Which requests slip through?</h1>
+<p>Replay a labeled batch in your browser. Change the minimum gap between the top two scores and inspect the mistakes. The gap is not a probability.</p>
+<section><label>Import CSV <input id="file" type="file" accept=".csv" disabled></label>
+<button id="sample" disabled>Restore example</button>
+<details><summary>Format and supported labels</summary>
+<p>UTF-8 CSV up to 1 MB. Use <code>text,intent</code> as the header. Use <code>oos</code> for unknown requests. Long messages over 512 characters and unsupported characters defer automatically. No data leaves the browser. Use anonymized text.</p>
+<button id="template">Download sample</button><p id="labels"></p></details>
+<p id="msg" role="alert">Loading model…</p></section>
+<div id="report" hidden>
+<section><label>Minimum gap <output id="gap"></output><input id="gate" type="range" min="0" max="3" value="0.68" step=".01"></label>
+<label><input type="checkbox" id="veto"> Defer wording with negation or qualifiers</label>
+<p id="summary" aria-live="polite"></p>
+<div id="chart"></div><p class="key">Green = correct · Orange = wrong · Gray = deferred<br>Select a label to inspect its messages.</p>
+<button id="reset">All labels</button> <button id="save">Export audit CSV</button></section>
+<h2 id="filter"></h2><label><input type="checkbox" id="miss"> Show mistakes only</label>
+<div class="scroll"><table><thead><tr><th>Message</th><th>Expected</th><th>Leading topic</th><th>Gap</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="key">Showing up to 100 records. The export includes all decisions and record numbers, with message text omitted. A deferred unknown is counted as deferred. Only accepted suggestions enter precision.</p></div>
+</main><script src="../model.js"></script><script src="audit.js"></script><script src="app.js"></script></html>

@@ -1,0 +1,21 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),{parse,evaluate,csv}=require('./audit')
+const base=process.argv[2]||'..'
+const b=fs.readFileSync(base+'/meaning.bin')
+const predict=require(require('path').resolve(base,'model.js'))(b.buffer.slice(b.byteOffset,b.byteOffset+b.length))
+const labels=JSON.parse(b.subarray(4,4+b.readUInt32LE())).labels.concat('oos')
+const sample=fs.readFileSync('app.js','utf8').split('`')[1]
+const data=parse(sample,labels).map(r=>({...r,...predict(r.text)}))
+assert.equal(data.length,13)
+assert.throws(()=>parse('text,intent\na,nonsense',labels))
+assert.throws(()=>parse('text,intent\n"abc',labels))
+assert.equal(parse('text,intent\r\n"line ""1""\nnext",oos',labels)[0].text,'line "1"\nnext')
+const a=evaluate(data,.68,false)
+assert(a.wrong>0)
+assert(evaluate(data,.68,true).unknown<a.unknown)
+assert.equal(csv(a,.68,false).split('\n').length,14)
+for(let t=0;t<=300;t++){
+ const r=evaluate(data,t/100,false)
+ assert.equal(r.correct+r.wrong+r.deferred,13)
+ assert(r.deferred<=evaluate(data,(t+1)/100,false).deferred)
+}
+console.log(a.correct,a.wrong,a.deferred)

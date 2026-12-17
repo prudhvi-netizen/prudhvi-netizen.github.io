@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search decisions · Prudhvi Kolla</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#163639;font:16px/1.55 system-ui}main{max-width:990px;margin:auto;padding:30px 5% 60px}nav,.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}a{color:#12685b}small,nav{font:600 13px monospace;letter-spacing:.06em}h1,h2{font:normal clamp(36px,5vw,56px)/1.1 Georgia;letter-spacing:-1px;margin:35px 0 15px}h2{font-size:31px}p{max-width:74ch}section{background:white;padding:clamp(16px,3vw,30px);border:1px solid #d8e2dd;border-radius:16px;margin:24px 0}.row>*{flex:1;min-width:min(215px,100%)}input,select{width:100%;margin-top:8px;accent-color:#177967}select,button{font:inherit;background:white;color:inherit;border:1px solid #bdd2cc;padding:9px;border-radius:7px}button{background:#163639;color:#fff;cursor:pointer}#result{background:#153d3b;padding:20px;color:#dcf8d4;margin:24px 0 8px;border-radius:10px;font:24px/1.4 Georgia}.scroll{overflow:auto}table{border-collapse:collapse;text-align:right;width:100%;font-size:14px}td,th{padding:11px 8px;border-bottom:1px solid #dfebe5;white-space:nowrap}td:first-child,th:first-child{text-align:left}tr.pick{background:#e4f6e9;font-weight:650}td.dim{color:#647576}td i{display:inline-block;height:7px;background:#278878;border-radius:6px;margin-right:8px}.fine,footer{font-size:14px;color:#526c6a}details{padding:12px 0;border-top:1px solid #dae4e0}summary{cursor:pointer}summary b{display:block;font:600 13px monospace;color:#12685b;margin-bottom:6px}.loss b{color:#a44218}footer{margin:28px 0}input[type=range]{min-height:24px}
+</style><main>
+<nav><a href="../../">← Prudhvi Kolla</a>DEEP RESEARCH AGENT</nav>
+<h1>What does another 126 ms buy?</h1>
+<p>Two search systems found a relevant Python proposal in the top five for exactly the same 54 of 57 questions. One took 7.9 ms per query. The other took 133.5 ms and ranked relevant documents higher on average.</p>
+<section>
+<div class="row"><label>Goal<select id="goal"><option value="recall@5">Browse five results</option><option value="mrr@10">Find a relevant result early</option><option value="ndcg@10">Rank all relevant results</option></select></label>
+<label>Mean latency budget · <b id="limit"></b><input id="ms" type="range" min="5" max="160" value="140" step=".5"></label></div>
+<div id="result" aria-live="polite"></div>
+<p class="fine">Best measured score within budget. Ties favor speed. Change the goal to see when reranking earns its cost.</p>
+<div class="scroll"><table><thead><tr><th>Pipeline</th><th>Hits / 57</th><th>MRR@10</th><th>nDCG@10</th><th>Mean ms</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="fine">A hit means at least one labeled document in the top five. MRR rewards the first correct result. nDCG credits each correct result, with more weight near the top. Timings are from a recorded offline benchmark.</p>
+</section>
+<h2>Which questions changed?</h2>
+<label>Compare the recommendation against<select id="base"></select></label>
+<p id="changes"></p><div id="questions"></div><p class="fine" id="stats"></p>
+<h2>Release decision</h2>
+<p>Start with keyword search and headings for browsing. For an assistant that answers from the first result, test reranking in a limited pilot. Track verified answers per session, time to a useful answer and p95 latency. Stop if the extra wait reduces completion. Offline ranking alone cannot prove a customer benefit.</p>
+<button id="save">Export decision and misses ↓</button>
+<footer>Source · <a href="https://github.com/prudhvi-netizen/deep-research-agent/blob/7fea14bb0ce52d681099b74b77114c3bd281f47b/reports/retrieval_ablation.json">Measured results</a> · <a href="https://github.com/prudhvi-netizen/deep-research-agent/blob/7fea14bb0ce52d681099b74b77114c3bd281f47b/evals/questions.jsonl">Questions</a> · Independent portfolio study</footer>
+</main>
+<script src="data.js"></script><script src="decision.js"></script><script src="ui.js"></script></html>

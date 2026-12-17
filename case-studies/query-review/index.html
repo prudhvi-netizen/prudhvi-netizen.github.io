@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Query review · Prudhvi Kolla</title><link rel="stylesheet" href="style.css">
+<nav><a href="../">← Product research</a><span>OPERATIONS / 730 SYNTHETIC QUERIES</span></nav>
+<h1>Can a faster queue leave more old work behind?</h1>
+<p>A data operations lead has one shift to review a backlog of administrative records. The fastest policy clears the most rows. See how much aging work it leaves for tomorrow.</p>
+<section><div class="row"><label>Reviewer hours · <output id="hoursOut"></output><input type="range" min="1" max="100" value="8" id="hours"></label><label>Age threshold · <output id="daysOut"></output> days<input type="range" min="15" max="120" step="5" value="90" id="days"></label></div>
+<div class="scroll"><table><thead><tr><th>Review order</th><th>Reviewed</th><th>Old left</th><th>Oldest left</th><th>Old work removed</th></tr></thead><tbody id="compare"></tbody></table></div>
+<div id="decision" aria-live="polite"></div>
+<label>Inspect a queue <select id="pick"><option value="priority">Old group first</option><option value="oldest">Oldest first</option><option value="quick">Shortest first</option></select></label>
+<div class="scroll"><table><thead><tr><th>First five</th><th>Form</th><th>Age</th><th>Minutes</th></tr></thead><tbody id="preview"></tbody></table></div>
+<button id="download">Export review list ↓</button><button id="reset">Reset</button></section>
+<h2>What I would measure</h2><p>Compare the number of old records left and the age of the oldest remaining record. If long tasks keep waiting across shifts, reserve the first review block for the oldest items. Measure repeat deferrals before adopting any policy.</p>
+<details><summary>Data and scheduling assumptions</summary><p id="assume"></p><p>Age is measured on 30 September 2026. Each policy takes the next whole task that fits the remaining time. The old group includes the threshold day and uses shortest duration first within each age group. A review is assumed to clear one item. There are no new arrivals in the shift.</p></details>
+<footer>Administrative workload simulation only. No patient information, clinical decisions or safety prioritization. <a href="https://github.com/prudhvi-netizen/clinical-trial-operations-dashboard/blob/main/data/Queries.csv">Synthetic query table</a> · <a href="/clinical-trial-operations-dashboard/live.html">Dashboard</a></footer>
+<script src="data.js"></script><script src="engine.js"></script><script src="app.js"></script></html>

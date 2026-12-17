@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Change impact · Release Atlas</title><link rel="stylesheet" href="style.css">
+<header><a href="../">← Release Atlas</a><span>Local analysis · JS / TS</span></header>
+<main>
+<h1>What depends on this file?</h1>
+<p>Pick a changed file. Follow its callers to the tests worth running first.</p>
+<div class="row"><label class="folder">Open source folder<input id="folder" type="file" webkitdirectory multiple></label>
+<button id="demo">Load example</button><button id="save">Export trace ↓</button></div>
+<p class="small">Up to 500 source files or 8 MiB. Analysis runs in this tab. Nothing is uploaded or executed. Export includes paths, edges and unresolved references.</p>
+<section><div id="status" role="status"></div><label>Changed file<select id="file"></select></label>
+<div id="summary" aria-live="polite"></div>
+<div class="key">Blue · selected &nbsp; / &nbsp; White · dependent &nbsp; / &nbsp; Green · test candidate</div>
+<div id="plot"></div><p class="small" id="caption"></p>
+<div id="warn"></div>
+<details open><summary>Test candidates</summary><div id="tests"></div></details>
+<details><summary>All reachable files</summary><div id="all"></div></details>
+<details><summary>Missing evidence across this folder</summary><pre id="gaps"></pre></details>
+</section>
+<h2>Before shipping</h2>
+<p>Open each test to check its assertions. Confirm coverage with CI. A test path only shows a dependency. This tool cannot verify that a test passed.</p>
+<p class="small">Heuristic static scan of relative imports, re-exports and literal require calls. Aliases, generated files, runtime wiring, templates, regex literals and custom resolution rules can cause misses or false positives. Excludes hidden directories, node_modules, coverage, build and dist. No release is automatically approved.</p>
+</main><script src="trace.js"></script><script src="app.js"></script></html>

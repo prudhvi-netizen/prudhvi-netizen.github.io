@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Launch review · Prudhvi Kolla</title><link rel="stylesheet" href="style.css">
+<header><a href="../../">Prudhvi Kolla &nbsp; / &nbsp; AI product portfolio</a><a href="../">All experiments ↗</a></header>
+<main><small>LAUNCH REVIEW &nbsp; / &nbsp; 01</small>
+<h1>Should we let the model route this queue?</h1>
+<p>A support lead has 5,500 requests and a fixed review budget. A stricter model sends more work to people. Set the limits, then decide whether the team can support a pilot.</p>
+<div class="shell"><aside><h2>Your constraints</h2>
+<label>Available reviews <output id="cap"></output><input type="range" id="slots" min="0" max="5500" value="2500" step="50"></label>
+<label>Wrong routes allowed <output id="err"></output><input type="range" id="limit" min="0" max="1500" value="100"></label>
+<label>Cost of a mistake <output id="loss"></output><input type="range" id="penalty" min="1" max="160" value="20"></label>
+<p>One review costs one unit. Include downstream rework when pricing a mistake.</p>
+<button id="tight">Cut staffing</button><button id="risk">Raise error cost</button><button id="reset">Reset</button></aside>
+<section><small id="mode"></small><h2 id="decision" aria-live="polite"></h2><div id="graph"></div><p id="reason"></p><button id="export">Download decision memo ↓</button></section></div>
+<h2>Where does the decision change?</h2>
+<p>The local model ranks 150 topics. It defers when the score gap between the top two is too small. This replay compares nine gaps and a manual queue on the same held-out requests.</p>
+<div class="scroll"><table><thead><tr><th>Min. gap</th><th>Correct local</th><th>Wrong local</th><th>For review</th><th>Cost units</th><th>Constraint</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>What could overturn this recommendation?</h2>
+<p>A calendar lookup misread as an edit is more expensive than a misplaced FAQ. The model groups both as one mistake. I would keep all write actions behind confirmation and compare resolution time, repeat contacts and severe mistakes in a read-only pilot.</p>
+<p>Try the <a href="../meaning/batch/">batch audit</a> to examine specific mistakes. Use the <a href="../signal/stress/">staffing stress test</a> to see how arrival patterns can invalidate a daily capacity estimate.</p>
+<footer>Measured counts from the <a href="https://github.com/prudhvi-netizen/llm-gateway/blob/9ccc29e1f00738587186daa4059baa73eea19e44/reports/meaning.json">CLINC150 evaluation</a>. Costs and capacity are assumptions. Each deferral takes one slot. The model assumes perfect human review and ignores fixed costs, outages and timing. Selecting a gap here requires fresh validation before launch. <a href="https://github.com/prudhvi-netizen/prudhvi-netizen.github.io/tree/main/case-studies/launch">Method and tests ↗</a></footer></main>
+<script src="model.js"></script><script src="app.js"></script></html>

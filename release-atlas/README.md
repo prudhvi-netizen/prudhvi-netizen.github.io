@@ -3,6 +3,26 @@
 
 [Open workspace](https://prudhvi-netizen.github.io/release-atlas/) · [Review pilot results](https://prudhvi-netizen.github.io/release-atlas/results.html) · [Scanner and limitations](../case-studies/release-atlas/trace/)
 
+## [Take the two-test challenge](https://prudhvi-netizen.github.io/release-atlas/decision.html)
+
+A product team can start two tests immediately. The rest wait for full CI. Choose before seeing the failures. Then change the business assumptions without changing the code.
+
+**The result that changed the product decision** · Every pair catches four of the same six seeded faults in total, but the identity of the missed faults differs. A product that ranks only by fault count would treat the pairs as interchangeable.
+
+| First tests | Missed faults | Price guarantee | Payments outage |
+| --- | --- | ---: | ---: |
+| Charge + Retry | Rounding, discount | $3,100 | $600 |
+| Charge + Quote | Duplicate retry, discount | $800 | $3,500 |
+| Retry + Quote | Free item, discount | $1,400 | $1,400 |
+
+These are illustrative rework costs across six separate exercises. Each fault occurs once. Early detection has zero incremental rework cost by assumption. The discount is a shared blind spot worth $500 in both examples. In the price guarantee scenario, switching from Charge + Retry to Charge + Quote reduces modeled late rework by $2,300. The same switch increases it by $2,900 in the outage scenario. A third immediate slot can recover only the costs of faults detected by the full suite.
+
+**Product decision** · Keep the graph planner advisory. Let the reviewer see why the tool values redundant paths and flag customer-critical behavior that the graph does not represent. The lowest-cost pair is a retrospective comparison with knowledge of the six bugs. It cannot predict future failures. The exercise uses a fixed checkout graph and a deterministic optimizer, with no model calls.
+
+**Pilot before rollout** · Randomize review order across matched historical changes. Compare the existing graph view against a view that asks reviewers to identify a customer-critical action before picking two tests. Hide CI outcomes until the choices are locked. Measure the share of known severe failures detected early, median selection time, and extra CI minutes. Report counts and uncertainty. Hold expansion if a previously caught critical failure moves to the late queue. Estimate actual remediation cost separately with incident owners. No production savings or adoption are claimed.
+
+The browser runs the same checkout checks as the fault replay. The test suite compares 729 combinations of three possible costs over six faults with the extra assertion both on and off. [Decision logic](strategy.js) · [Checks](test.cjs)
+
 ## Decision under test
 
 A reviewer gets a pricing change from a coding agent. The patch looks small. Which downstream tests should get attention while the full build runs? Release Atlas follows relative imports in reverse and shows one shortest chain to each candidate. Reviewers can check the chain against their own code. A deterministic scan keeps source local and makes the suggestion inspectable. No model evaluates the code.

@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Two tests before checkout · Release Atlas · Prudhvi Kolla</title>
+<meta name="description" content="Pick two tests for an agent-written checkout patch. See which faults they miss and how the business decision changes.">
+<link rel="stylesheet" href="decision.css"></head><body>
+<header><a href="./"><b>◈ &nbsp; Release Atlas</b></a><a href="./#evidence">Fault replay ↗</a><a href="../">Prudhvi Kolla ↗</a></header>
+<main>
+<div class="hero"><div><small>PRODUCT DECISION &nbsp; / &nbsp; CHECKOUT</small>
+<h1>Three tests.<br>Two open slots.</h1>
+<p>A coding agent changed checkout pricing and charging. Two tests can run immediately. The full suite runs later. Which two would you put first?</p>
+</div>
+<aside><small>YOUR BRIEF &nbsp; / &nbsp; SIMULATION</small><h2>Prices must match.</h2><p>The store promised to honor the displayed price. A mismatch now requires manual review. A second charge is expensive too, but the payment team can reverse it quickly.</p><b>Goal &nbsp; · &nbsp; Minimize the cost of finding problems late.</b></aside></div>
+<section id="choice"><small>01 &nbsp; / &nbsp; MAKE THE CALL</small>
+<div class="cards">
+<button class="pick" aria-pressed="false"><span>01 &nbsp; / &nbsp; API</span><strong>Charge</strong>Check the price of a free item and a two-item order.<i>＋ Select</i></button>
+<button class="pick" aria-pressed="false"><span>02 &nbsp; / &nbsp; WORKER</span><strong>Retry</strong>Check the billed amount after a payment retry.<i>＋ Select</i></button>
+<button class="pick" aria-pressed="false"><span>03 &nbsp; / &nbsp; UI</span><strong>Quote</strong>Check the displayed total for three items priced at half-cent increments.<i>＋ Select</i></button>
+</div>
+<div class="row"><button id="run" disabled>Reveal the results →</button><span id="state" role="status">Choose two tests</span></div>
+</section>
+<div id="results" hidden>
+<section><small>02 &nbsp; / &nbsp; YOUR DECISION</small><h2 id="headline" tabindex="-1"></h2>
+<p id="readout"></p><div id="bars"></div>
+<p class="note">Shorter bars mean less modeled rework. Dollars are illustrative. Each of six faults occurs once in a separate exercise. A missed fault incurs the amount below. Early detection costs zero in this model.</p>
+<h3>What your pair missed</h3><div id="misses"></div>
+</section>
+<section><small>03 &nbsp; / &nbsp; CHALLENGE THE RECOMMENDATION</small>
+<h2>What would change your mind?</h2>
+<p>Keep your original pair. Change the business conditions and watch the ranking move.</p>
+<div id="presets" class="row"></div>
+<div id="scenario"></div>
+<details><summary>Edit the cost of a late discovery</summary><div id="inputs"></div></details>
+<label class="patch"><input type="checkbox" id="extra"> Add a ten-item discount check to Quote</label>
+<div id="impact" aria-live="polite"></div>
+<h3>How much is a third slot worth?</h3><p id="threshold"></p>
+<div class="row"><button id="export">Download decision memo ↓</button><button id="again">Choose again</button></div>
+</section></div>
+<section><h3>What the exercise measures</h3>
+<p>Release Atlas chooses a pair that preserves connections to both changed files if either test goes offline. This exercise compares that rule with the cost of finding six known checkout bugs late. Choosing the cheapest pair after seeing the bugs is a hindsight benchmark. On a real release, keep full CI and validate on unseen changes.</p>
+<a href="./#planner">Inspect the graph and run planner ↗</a> &nbsp; <a href="https://github.com/prudhvi-netizen/prudhvi-netizen.github.io/tree/main/release-atlas">Source and methods ↗</a></section>
+</main><footer>Release Atlas &nbsp; / &nbsp; Prudhvi Kolla &nbsp; · &nbsp; No account or tracking required.</footer>
+<script src="evidence.js"></script><script src="resilience.js"></script><script src="strategy.js"></script><script src="decision.js"></script></body></html>

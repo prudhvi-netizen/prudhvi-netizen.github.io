@@ -59,3 +59,25 @@ assert.deepEqual(matches,{untested:[retry],failures:[charge,quote],skipped:1,unm
 assert.throws(()=>readCases([],[]))
 assert.throws(()=>readCases(Array(10001).fill({}),[]))
 console.log('Checkout assertions, fault replay and CI case matching passed')
+const {strategy,cases}=require('./strategy')
+for(const [i,c] of cases.entries()){
+ const result=strategy(faultRuns,optimize,c.cost)
+ assert.deepEqual(result.plans.map(p=>p.count),[4,4,4])
+ assert.equal(result.winners.length,1)
+ assert.equal(result.winners[0],result.plans[i])
+ assert.equal(result.planner,result.plans[0])
+}
+assert.deepEqual(strategy(faultRuns,optimize,cases[1].cost).plans.map(p=>p.cost),[3100,800,1400])
+assert.equal(strategy(faultRuns,optimize,Array(6).fill(0)).winners.length,3)
+assert.throws(()=>strategy(faultRuns,optimize,[1,1,1,1,-1,1]))
+let rounds=0
+for(let mask=0;mask<729;mask++)for(const extra of [false,true]){
+ const w=Array.from({length:6},(_,i)=>Math.floor(mask/3**i)%3)
+ const r=strategy(faultRuns,optimize,w,extra)
+ const expected=[w[0]+w[5],w[4]+(extra?0:w[5]),w[2]+(extra?0:w[5])]
+ assert.deepEqual(r.plans.map(p=>p.cost),expected)
+ assert.equal(r.min,Math.min(...expected))
+ assert.equal(r.full.cost,extra?0:w[5])
+ rounds++
+}
+console.log(rounds,'checkout cost scenarios verified')

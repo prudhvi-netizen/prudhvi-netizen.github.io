@@ -1,5 +1,9 @@
 # Signal
 
+[Start with the product decision](https://prudhvi-netizen.github.io/case-studies/signal/pilot.html) · [Pilot protocol](pilot-kit.md) · [Blank scorecard](scorecard.csv)
+
+The pilot simulator replays eight hourly demand buckets against fixed staffing. Run `node pilot-check.cjs` for 360 deterministic scenarios checking conservation, staffing budgets and break-even fees. The assumptions are editable. No customer data or realized ROI is claimed.
+
 [New study: escalation screening and reviewer capacity](https://prudhvi-netizen.github.io/case-studies/signal/lab.html)
 
 [Open the release review](https://prudhvi-netizen.github.io/case-studies/signal/)

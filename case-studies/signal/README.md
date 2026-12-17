@@ -1,5 +1,13 @@
 # Signal
 
+## When the Escalation Queue Outlasts the Shift
+
+[Manuscript for author review](Signal-Author-Review.docx) · [Replication package](Signal-Replication.zip)
+
+This draft has not been submitted to IEEE or peer reviewed. Authorship remains unconfirmed. The simulation compares 38,165 staffing schedules per service time using synthetic inputs. The ZIP preserves the original review notes and includes the scripts and expected results.
+
+## Interactive study
+
 [Start with the product decision](https://prudhvi-netizen.github.io/case-studies/signal/pilot.html) · [Pilot protocol](pilot-kit.md) · [Blank scorecard](scorecard.csv)
 
 The pilot simulator replays eight hourly demand buckets against fixed staffing. Run `node pilot-check.cjs` for 360 deterministic scenarios checking conservation, staffing budgets and break-even fees. The assumptions are editable. No customer data or realized ROI is claimed.

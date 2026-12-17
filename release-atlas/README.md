@@ -42,3 +42,29 @@ Try the pricing and charging sample with a two-test budget. One test links both 
 For each subset of up to four test files, count how many selected changes have a downstream test. Remove each test in turn and keep the smallest surviving count. Maximize that count, then initial reach, then the number of changes with two or more linked tests. Prefer shorter lists and break remaining ties by sorted path order. The comparison policy maximizes initial reach and then minimizes test count. The search includes the empty plan and stops before optimization if more than 24 candidates are found.
 
 The solver is exact for the detected graph under these assumptions. Tests have equal cost and changes equal weight. Path reachability cannot establish assertion quality or failure independence. The regression suite independently enumerates 512 three-change relationship matrices at three budgets. The plan export contains filenames and must stay separate from pilot feedback.
+
+## Replay before expanding the pilot
+
+[Open failure replay](https://prudhvi-netizen.github.io/release-atlas/#evidence). The default two-file change set optimizes resilience to losing a test. It does not optimize fault detection. This makes it useful to ask a second question before trusting the shortlist.
+
+| Default selection | Files | Seeded faults detected | After adding a ten-item assertion |
+| --- | ---: | ---: | ---: |
+| Minimum reach-maximizing list | 1 | 3/6 | 3/6 |
+| Resilient list | 2 | 4/6 | 4/6 |
+| Full toy suite | 3 | 5/6 | 6/6 |
+
+The browser runs a separate checkout implementation in [evidence.js](evidence.js). It applies one fault at a time to the same example inputs. The clean control has to pass. The six hand-built faults cover fractional cents, quantity, zero pricing, a fee, duplicate retries and a bulk discount. Each fault counts once if at least one selected check detects it. For the discount, add an assertion that ten items at 100 cents should cost 900 cents. The import graph does not change. These fixtures intentionally reveal failure modes. They are too small and deliberately chosen to support any estimate of general performance.
+
+### Local CI comparison
+
+1. Open a source folder. Select the files changed in one revision and a budget before inspecting failures.
+2. Run the full suite separately for that revision. Supply a UTF-8 JUnit XML report with a testsuite or testsuites root. Example case below.
+3. Review unmatched cases, skipped cases and tests without results. Download the private comparison before changing the plan. Never send this private report as pilot feedback.
+
+```xml
+<testsuite name="checkout"><testcase file="tests/quote.spec.ts" name="round"><failure/></testcase></testsuite>
+```
+
+Only testcase file paths matching detected test files are attributed. A leading ./ and Windows path separators are normalized. No suffix guessing. A failure or error in any case marks that file failed, including a failed retry followed by a pass. The comparison counts failing files, not failed assertions. A clean run contains no evidence of sensitivity. The importer cannot verify the revision, completeness, flaky status or truth of a report. Reruns and custom reporter status attributes need review. All processing is local.
+
+For external validation, use multiple historical revisions with held-back outcomes. Include a baseline selected by reviewers at the same budget. Record first-failure time and which severe failures would have been delayed. Preserve full CI regardless of graph reach.

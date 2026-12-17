@@ -44,3 +44,18 @@ for(let seed=0;seed<512;seed++){
 console.log(checked,'independent plan comparisons passed')
 const start=optimize(make([3,3,1]).map(r=>({...r,paths:r.paths.slice(0,2)})),2,2)
 assert.deepEqual([start.baseline.worst,start.best.worst],[0,2])
+const {faultRuns,measured,readCases}=require('./evidence')
+const charge='tests/charge.test.ts',retry='tests/retry.test.ts',quote='tests/quote.spec.ts'
+for(const extra of [false,true]){
+ const runs=faultRuns(extra)
+ assert.deepEqual(runs[0].failures,[])
+ assert.equal(measured(runs,[charge]).caught,3)
+ assert.equal(measured(runs,[charge,retry]).caught,4)
+ assert.equal(measured(runs,[charge,retry,quote]).caught,extra?6:5)
+ assert.equal(measured(runs,[]).caught,0)
+}
+const matches=readCases([{file:'./'+charge,failed:true},{file:charge,failed:false},{file:retry,skipped:true},{file:quote.replace('/','\\'),failed:true},{file:'elsewhere/'+quote,failed:true},{file:null}], [charge,retry,quote])
+assert.deepEqual(matches,{untested:[retry],failures:[charge,quote],skipped:1,unmatched:2,unknownFailures:1})
+assert.throws(()=>readCases([],[]))
+assert.throws(()=>readCases(Array(10001).fill({}),[]))
+console.log('Checkout assertions, fault replay and CI case matching passed')

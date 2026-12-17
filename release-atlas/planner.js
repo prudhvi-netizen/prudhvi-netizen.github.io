@@ -12,6 +12,7 @@ function setupPlanner(start,local){
  plan()
 }
 function plan(){
+ resetReplay()
  const out=$('comparison')
  out.replaceChildren();$('drill').hidden=true;$('planExport').disabled=true
  $('chips').replaceChildren(...selected.map(p=>{
@@ -32,6 +33,7 @@ function plan(){
  if(tests.size>24){out.textContent=tests.size+' linked tests. Narrow the change set to 24 tests or fewer. No partial shortlist is shown.';return}
  const budget=+$('budget').value
  const {best,baseline,count}=optimize([...tests.values()],selected.length,budget)
+ replay(best,baseline,budget)
  function line(parent,tag,text){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
  line(out,'p',count+' possible shortlists checked, including the empty plan. '+g.gaps.length+' folder gaps. Only detected import links count.')
  const grid=line(out,'div','');grid.className='metrics'

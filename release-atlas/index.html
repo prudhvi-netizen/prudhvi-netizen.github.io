@@ -3,15 +3,15 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Release Atlas · Prudhvi Kolla</title>
 <meta name="description" content="Follow a JavaScript or TypeScript change to the tests worth running first. Local import graph and test paths for code review.">
-<link rel="stylesheet" href="../case-studies/release-atlas/trace/style.css"><link rel="stylesheet" href="atlas.css">
-<header><strong>◈ &nbsp; Release Atlas</strong><a href="#review">Review</a><a href="results.html">Pilot results</a><a href="../">Prudhvi Kolla ↗</a></header>
+<link rel="stylesheet" href="../case-studies/release-atlas/trace/style.css"><link rel="stylesheet" href="atlas.css?v=3">
+<header><strong>◈ &nbsp; Release Atlas</strong><a href="#evidence">Failure replay</a><a href="#review">Review</a><a href="results.html">Pilot results</a><a href="../">Prudhvi Kolla ↗</a></header>
 <main>
 <div class="hero"><div><small>RELEASE ATLAS &nbsp; / &nbsp; LOCAL PILOT</small>
-<h1>What if one test goes offline?</h1>
-<p>Pick a test budget for a JavaScript or TypeScript change. Remove one test and see which files lose their last link.</p>
-<div class="row"><label class="folder">Open source folder<input id="folder" type="file" webkitdirectory multiple></label><button id="demo">Try sample checkout ↓</button><a href="#planner">Stress test the plan ↓</a></div>
+<h1>Which bugs would you miss?</h1>
+<p>Plan the first tests for a JavaScript or TypeScript change. Challenge the shortlist with six checkout bugs or compare it with your own CI results.</p>
+<div class="row"><label class="folder">Open source folder<input id="folder" type="file" webkitdirectory multiple></label><button id="demo">Reset sample ↓</button><a href="#evidence">Replay six faults ↓</a></div>
 <p class="small">Read locally · Up to 500 source files and 8 MiB. Selected code stays here and is never executed.</p></div>
-<aside><small>FIRST WALKTHROUGH</small><h2>Pricing changed.</h2><p>Compare the two plans for pricing and charging below. Add <code>ui/quote.ts</code> to expose a gap.</p><p>Switch to <button id="charge">api/charge.ts</button> in the graph to see why the quote test disappears.</p></aside></div>
+<aside><small>CHECKOUT LAB &nbsp; / &nbsp; SYNTHETIC</small><h2>Two tests miss a rounding bug.</h2><p>Both default tests can reach pricing. Neither checks the displayed quote. <a href="#evidence">Find the rounding error →</a></p><p>Switch to <button id="charge">api/charge.ts</button> in the graph to see why the quote test disappears.</p></aside></div>
 <section id="map"><small>01 &nbsp; / &nbsp; PICK THE CHANGE</small><div id="status" role="status"></div>
 <label>Changed file<select id="file"></select></label>
 <div id="summary" aria-live="polite"></div>
@@ -36,7 +36,29 @@
 <strong id="loss" aria-live="polite"></strong><div id="remaining"></div></div>
 <p class="small">A link is an import path, not proof that the test checks the behavior. Tests can share a broken dependency. The simulation removes a single test file. The export includes private paths.</p>
 <button id="planExport">Export private plan ↓</button></section>
-<section id="review"><small>04 &nbsp; / &nbsp; OPTIONAL PILOT</small><h2>Did the shortlist change your plan?</h2>
+<section id="evidence"><small>04 &nbsp; / &nbsp; FAILURE REPLAY</small>
+<h2>Would the shortlist catch the bug?</h2>
+<p id="unavailable">Choose a valid change set in the <a href="#planner">test planner</a> to unlock replay.</p>
+<div id="replayBody" hidden>
+<div id="toy">
+<p>Six deliberately introduced faults. One at a time, the same checkout checks run against each faulty version. Compare both shortlists with all three test files. This exercise runs built-in examples only.</p>
+<div id="finding" role="status"></div>
+<div id="board" tabindex="0" aria-label="Scrollable comparison of the six faults"></div>
+<p id="lesson"></p>
+<label class="patch"><input type="checkbox" id="extra"> Add a quote check for 10 items at 100¢ each with a 10% discount</label>
+<label>Inspect an individual run<select id="inspect"></select></label>
+<div id="assertions"></div>
+<p class="small">Each row is one assertion. A fault counts once when any selected assertion fails. These examples share filenames with the graph and use a separate toy implementation. The scores do not estimate production accuracy.</p></div>
+<h3>Compare with your own CI run</h3>
+<p id="ciIntro"></p>
+<label>JUnit XML <input type="file" accept=".xml" id="ciFile" disabled></label>
+<p class="small">Up to 2 MB and 10,000 cases. Each testcase needs a file attribute relative to the folder you opened. Failures and errors count as failed. Unmatched paths and skips limit the evidence. Reimport after changing the plan.</p>
+<button id="exampleCI">Check a sample XML report</button>
+<strong id="ciStatus" role="status"></strong><div id="ciResults"></div>
+<button id="memo" disabled>Download private comparison ↓</button>
+<p class="small">Includes file paths. Keep private. The pilot report is separate.</p>
+</div></section>
+<section id="review"><small>05 &nbsp; / &nbsp; OPTIONAL PILOT</small><h2>Did the shortlist change your plan?</h2>
 <p id="context"></p><label>Review outcome<select id="vote"><option value="">Choose after checking your tests</option><option value="changed">I changed which test to run first</option><option value="confirmed">It confirmed my plan</option><option value="missed">A relevant test was missing</option><option value="unclear">I couldn’t use the result</option></select></label>
 <button id="record">Save this review locally</button>
 <p class="small">Only the first saved review per UTC day counts. Saving stores a random browser ID, UTC day numbers and answers on this device for up to 90 entries, until cleared. No automatic reporting. Other pages on this origin can access local storage.</p>
@@ -44,4 +66,4 @@
 <p>Share only with your pilot organizer if you choose. The ID links repeat reviews. There are no paths or source files in this report.</p><button id="download">Download pilot report ↓</button></details>
 <details><summary>Remove local history</summary><button id="clear">Erase saved reviews and browser ID</button></details></section>
 <footer>Release Atlas · Prudhvi Kolla &nbsp; <a href="../case-studies/release-atlas/">Case study</a> · <a href="https://github.com/prudhvi-netizen/prudhvi-netizen.github.io/tree/main/release-atlas">Pilot protocol &amp; source</a></footer></main>
-<script src="../case-studies/release-atlas/trace/trace.js"></script><script src="pilot.js"></script><script src="resilience.js"></script><script src="planner.js"></script><script src="review.js"></script><script src="../case-studies/release-atlas/trace/app.js?v=atlas2"></script></html>
+<script src="../case-studies/release-atlas/trace/trace.js"></script><script src="pilot.js"></script><script src="resilience.js"></script><script src="evidence.js"></script><script src="replay.js"></script><script src="planner.js?v=3"></script><script src="review.js"></script><script src="../case-studies/release-atlas/trace/app.js?v=atlas2"></script></html>
